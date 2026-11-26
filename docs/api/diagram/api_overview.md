@@ -11,10 +11,12 @@ description: You can have an overview of Diagram API in the documentation of the
 | Name                                     | Description                                     |
 | :--------------------------------------- | :---------------------------------------------- |
 | [](api/diagram/addshape_method.md)       | @getshort(api/diagram/addshape_method.md)       |
+| [](api/diagram/announce_method.md)       | @getshort(api/diagram/announce_method.md)       |
 | [](api/diagram/autoplace_method.md)      | @getshort(api/diagram/autoplace_method.md)      |
 | [](api/diagram/collapseitem_method.md)   | @getshort(api/diagram/collapseitem_method.md)   |
 | [](api/diagram/destructor_method.md)     | @getshort(api/diagram/destructor_method.md)     |
 | [](api/diagram/expanditem_method.md)     | @getshort(api/diagram/expanditem_method.md)     |
+| [](api/diagram/focusitem_method.md)      | @getshort(api/diagram/focusitem_method.md)      |
 | [](api/diagram/getscrollstate_method.md) | @getshort(api/diagram/getscrollstate_method.md) |
 | [](api/diagram/locate_method.md)         | @getshort(api/diagram/locate_method.md)         |
 | [](api/diagram/paint_method.md)          | @getshort(api/diagram/paint_method.md)          |
@@ -60,6 +62,7 @@ description: You can have an overview of Diagram API in the documentation of the
 
 | Name                                         | Description                                         |
 | :------------------------------------------- | :-------------------------------------------------- |
+| [](api/diagram/arialabel_property.md)        | @getshort(api/diagram/arialabel_property.md)        |
 | [](api/diagram/autoplacement_property.md)    | @getshort(api/diagram/autoplacement_property.md)    |
 | [](api/diagram/defaults_property.md)         | @getshort(api/diagram/defaults_property.md)         |
 | [](api/diagram/defaultshapetype_property.md) | @getshort(api/diagram/defaultshapetype_property.md) |

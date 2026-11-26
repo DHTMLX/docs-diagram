@@ -8,14 +8,14 @@ description: You can learn about the shapeIconClick event in the documentation o
 
 ### Description
 
-@short: Fires on clicking an icon of the shape toolbar
+@short: Fires on clicking an icon of the shape toolbar or choosing its command in the item actions menu
 
 ### Usage
 
 ~~~jsx
 "shapeIconClick": (
-    id: string | number,
-    event: MouseEvent
+    id: string,
+    event: MouseEvent | KeyboardEvent
 ) => void;
 ~~~
 
@@ -23,8 +23,8 @@ description: You can learn about the shapeIconClick event in the documentation o
 
 The callback of the event is called with the following parameters:
 
-- `id` - the id of the icon
-- `event` - a native HTML event object
+- `id` - the id of the icon. A command from the [`items`](api/diagram/toolbar_property.md) of the icon comes as `"<icon id>/<command id>"`
+- `event` - a native HTML event object: `MouseEvent` for a click on the icon, `KeyboardEvent` for a command chosen in the item actions menu (`Shift+F10`, the context-menu key or `Alt+Enter` on a focused item)
 
 ### Example
 
@@ -69,6 +69,8 @@ diagram.events.on("shapeIconClick", function (action) {
     }
 });
 ~~~
+
+**Change log**: The `KeyboardEvent` type of `event` and the ids of nested commands are added in v6.2
 
 **Related article**: [Event handling](guides/event_handling.md)
 
