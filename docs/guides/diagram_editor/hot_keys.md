@@ -37,6 +37,8 @@ The following keys move focus and the selection in the editor. They don't depend
 
 `Tab` and `Shift+Tab` move focus between the toolbar, the shapebar, the grid area and the editbar. The toolbar, the shapebar and the grid area are one tab stop each; in the editbar, `Tab` moves through its fields.
 
+The keys of the diagram without the editor, such as `Home` and `End`, are described in the [Keyboard navigation](accessibility.md#keyboard-navigation) section of the Accessibility guide.
+
 ### Grid area
 
 In the grid area, the selection follows keyboard focus: the newly focused item becomes the selected item.

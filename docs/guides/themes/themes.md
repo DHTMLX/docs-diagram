@@ -13,7 +13,7 @@ DHTMLX Diagram library provides 4 predefined themes:
 - [light high contrast theme](#light-high-contrast-theme) (`"contrast-light"`)
 - [dark high contrast theme](#dark-high-contrast-theme) (`"contrast-dark"`)
 
-The Diagram themes are developed in accordance with international standards. The high contrast themes will be helpful for users who have vision impairment. For more detail, read the [Accessibility support](https://docs.dhtmlx.com/suite/common_features/accessibility_support/) article.
+The Diagram themes are developed in accordance with international standards. The high contrast themes will be helpful for users who have vision impairment. For more detail, read the [High-contrast themes](accessibility.md#highcontrastthemes) section of the Accessibility guide.
 
 You can try all themes in the example below:
 

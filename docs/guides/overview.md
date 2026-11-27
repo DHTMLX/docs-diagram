@@ -58,6 +58,11 @@ Learn how to adapt the diagram to various languages and edit the text elements.
 - [Localization](guides/localization.md)
 - [Inline Editing](guides/inline_editing.md)
 
+Learn how the diagram and the editor work with a keyboard, screen readers and high-contrast themes, and check the conformance with accessibility standards.
+
+- [Accessibility](accessibility.md)
+- [Accessibility Conformance Report](accessibility_conformance_report.md)
+
 ## Integration guides
 
 The articles give you examples of using Diagram with different client-side frameworks.

@@ -25,6 +25,18 @@ module.exports = {
         "migration",
       ],
     },
+    // Accessibility
+    {
+      type: "category",
+      label: "Accessibility",
+      link: {
+        type: 'doc',
+        id: "accessibility",
+      },
+      items: [
+        "accessibility_conformance_report",
+      ],
+    },
     // API
     {
       type: "category",
