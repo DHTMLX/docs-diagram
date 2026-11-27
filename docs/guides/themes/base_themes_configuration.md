@@ -195,9 +195,11 @@ In the `"contrast-light"` and `"contrast-dark"` themes, the following variables 
 
 The match with the default color is exact and case-sensitive: a color written in a different way, such as `#ccc`, is kept. A color set through the data that differs from the default one is kept as well.
 
-~~~css
-[data-dhx-theme] {
-    --dhx-diagram-border-color: #6B85A3;
-}
+~~~html
+<style>
+    [data-dhx-theme='light'] {
+        --dhx-diagram-border-color: #6B85A3;
+    }
+</style>
 ~~~
 

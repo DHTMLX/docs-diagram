@@ -35,7 +35,7 @@ In this section you will find a set of standard hotkeys you can use while creati
 
 The following keys move focus and the selection in the editor. They don't depend on the [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md) property and work with `hotkeys: false`.
 
-`Tab` and `Shift+Tab` move focus between the toolbar, the shapebar, the grid area and the editbar. Each of them is one tab stop.
+`Tab` and `Shift+Tab` move focus between the toolbar, the shapebar, the grid area and the editbar. The toolbar, the shapebar and the grid area are one tab stop each; in the editbar, `Tab` moves through its fields.
 
 ### Grid area
 
@@ -43,10 +43,10 @@ In the grid area, the selection follows keyboard focus: the newly focused item b
 
 | Hotkey | Description |
 |--------|-------------|
-| `Ctrl+Arrow` (Win), `CMD+Arrow` (macOS) | Moves focus to the next item in that direction. In the default mode, focus moves to the nearest shape or line inside the same group, project or swimlane, and leaves the container at its edge. In the org chart mode, `Arrow-Up` and `Arrow-Down` move to the previous and next visible card; `Arrow-Right` expands a card or moves to its first child; `Arrow-Left` collapses a card or moves to its parent. In the mindmap mode, `Arrow-Up` and `Arrow-Down` move to the previous and next topic on the same side, in the order they are drawn; the arrow pointing away from the root expands a topic or moves to its first child, and the arrow pointing toward the root collapses a topic or moves to its parent |
+| `Ctrl+Arrow` (Win), `CMD+Arrow` (macOS) | Moves focus to the next item in that direction. In the default mode, focus moves to the nearest shape or line inside the same group or swimlane, and leaves the container at its edge. In the org chart mode, `Arrow-Up` and `Arrow-Down` move to the previous and next visible card; `Arrow-Right` expands a card or moves to its first child; `Arrow-Left` collapses a card or moves to its parent. In the mindmap mode, `Arrow-Up` and `Arrow-Down` move to the previous and next sibling topic on the same side, in the order they are drawn; the arrow pointing away from the root expands a topic or moves to its first child, and the arrow pointing toward the root collapses a topic or moves to its parent |
 | `Ctrl+Shift+Arrow` (Win), `CMD+Shift+Arrow` (macOS) | Moves focus as `Ctrl+Arrow` does and adds the newly focused item to the selection |
-| `Enter` | Expands a collapsed item. Otherwise moves focus into a group, project or swimlane, or to the first child of a card or topic |
-| `Shift+Enter` | Collapses an expanded item. Otherwise moves focus to the group, project or swimlane that holds the item, or to its parent card or topic |
+| `Enter` | Expands a collapsed item. Otherwise moves focus into a group or swimlane, or to the first child of a card or topic |
+| `Shift+Enter` | Collapses an expanded item. Otherwise moves focus to the group or swimlane that holds the item, or to its parent card or topic |
 | `Space` | Makes the focused item the only selected item |
 | `Shift+Space` | Adds the focused item to the selection |
 | `F2`, `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Opens the [inline text editor](guides/inline_editing.md) of the focused item |
@@ -66,6 +66,7 @@ In the grid area, the selection follows keyboard focus: the newly focused item b
 |--------|-------------|
 | `Arrow-Left`, `Arrow-Right`, `Home`, `End` | Moves focus between the toolbar items, including the zoom buttons |
 | `Enter`, `Space` | Opens the menu of an item and moves focus to its first command, or activates a button |
+| `Arrow-Down` | Opens the menu of an item and moves focus to its first command |
 | `Arrow-Up` | Opens the menu of an item and moves focus to its last command |
 | `Escape` | Closes the menu and returns focus to its item |
 
@@ -78,5 +79,5 @@ The following hotkeys are available when the [inline text editor](guides/inline_
 | `F2`, `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Opens the inline text editor of the focused item. Works as an alternative to double-clicking. Applicable only to items with editable text. |
 | `Shift+Enter` | Inserts a line break (`\n`) while keeping the editor open. |
 | `Delete` (`Del`), `Backspace` | Deletes the character at the cursor position. Does not delete the element itself. |
-| `Enter` | Confirms the current text and closes the editor. Because the editor applies changes dynamically as you type, pressing Enter marks a successful completion of editing. Focus returns to the edited item. |
-| `Escape` | Discards all unsaved changes and closes the editor, restoring the element's text to the value it had before editing began. Focus returns to the edited item. |
+| `Enter` | Confirms the current text and closes the editor. Because the editor applies changes dynamically as you type, pressing Enter marks a successful completion of editing. Focus returns to the edited item, and from a line title to its line. |
+| `Escape` | Discards all unsaved changes and closes the editor, restoring the element's text to the value it had before editing began. Focus returns to the edited item, and from a line title to its line. |

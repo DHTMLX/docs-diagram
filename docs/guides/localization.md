@@ -301,11 +301,11 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-If you call `setLocale()` after the editor is created, call the editor [`paint()`](api/diagram_editor/editor/methods/paint_method.md) method: the toolbar and the shapebar take the new strings when they are repainted, the editbar at the next selection, and the toolbar of an item when it is drawn. A partial `toolbar`, `hotkey` or `editbar` object replaces the whole object, so include all its keys.
+If you call `setLocale()` after the editor is created, call the editor [`paint()`](api/diagram_editor/editor/methods/paint_method.md) method: the toolbar and the shapebar take the new strings when they are repainted, the editbar at the next selection, and the toolbar of an item when it is drawn. A partial `shapebar`, `toolbar`, `hotkey` or `editbar` object replaces the whole object, so include all its keys.
 
 ## Announcements
 
-The editor announces to screen readers the changes that keyboard focus doesn't show, and the diagram announces the commands of the swimlane row and column menus. You translate these messages through the locale like any other label.
+The editor announces to screen readers the changes that keyboard focus doesn't show, and the diagram announces the commands of the swimlane row and column menus. The `"addRowLast"` and `"addColumnLast"` controls of the swimlane toolbar in the editor announce a new row or column with the same messages. You translate these messages through the locale like any other label.
 
 ### Editor commands
 

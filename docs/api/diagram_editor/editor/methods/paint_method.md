@@ -10,7 +10,7 @@ description: You can learn about the paint method of editor in the documentation
 
 @short: Repaints the editor
 
-The method also repaints the shapebar and reads the texts of the toolbar and the shapebar from the current locale, so the editor follows a `setLocale()` call made after it is created.
+The method also reads the texts of the toolbar and the shapebar from the current locale, so the editor follows a `setLocale()` call made after it is created.
 
 ### Usage
 
@@ -27,6 +27,6 @@ editor.parse(data);
 editor.paint();
 ~~~
 
-**Change log**: Repainting the shapebar and reading the current locale are added in v6.2
+**Change log**: Reading the current locale is added in v6.2
 
 **Related article**: [Localization](guides/localization.md)
