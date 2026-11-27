@@ -18,7 +18,7 @@ Conformance is reported criterion by criterion. The detailed **Accessibility Con
 
 | Area | Support |
 | ---- | ------- |
-| Keyboard operation | Diagram: the arrow keys, `Home` / `End`, `Enter` / `Shift+Enter`, `Space`, `F2` and the item actions menu. Editor: focus and selection with `Ctrl`+arrow keys, moving with the arrow keys, connecting with `Alt+Shift`+arrow keys, adding shapes from the shapebar with `Enter`, and the toolbar, the shapebar and the editbar from the keyboard |
+| Keyboard operation | Diagram: the arrow keys, `Home` / `End`, `Enter` / `Shift+Enter` and `F2`, and with selection on, `Space` and the item actions menu. Editor: focus and selection with `Ctrl`+arrow keys, moving with the arrow keys, connecting with `Alt+Shift`+arrow keys, adding shapes from the shapebar with `Enter`, and the toolbar, the shapebar and the editbar from the keyboard |
 | WAI-ARIA semantics | A `listbox` of `option` shapes in the default and PERT modes, a `tree` of `treeitem` shapes in the org chart and mindmap modes, named `group`s for groups, projects and swimlanes, and named editor regions; always rendered |
 | Focus model | The diagram is one tab stop with a roving focus over its items. In the editor, the toolbar, the shapebar and the grid area are one tab stop each, and `Tab` moves through the editbar fields |
 | Screen readers | Tested with NVDA and Firefox on Windows |
@@ -209,7 +209,7 @@ The editbar is a form named "Properties" (with `ariaLabel`, "Properties, Order p
 
 ### Hidden and decorative elements
 
-The diagram hides its decorative parts with `aria-hidden="true"`: SVG `defs`, the outline `svg` of flow shapes, the header bar of cards, the expand and collapse icons (their state is `aria-expanded` on the item), the header and menu icons of groups and swimlanes, and the line layer outside the default editor. The editor also hides the resize and rotate grips, the connection points, the magnetic guides, the selection box and the drag shadow. Screen readers don't read markup that means nothing on its own.
+The diagram hides its decorative parts with `aria-hidden="true"`: SVG `defs`, the outline `svg` of flow shapes, the header bar of cards, the expand and collapse icons (their state is `aria-expanded` on the item), the menu icons of swimlane subheaders, and the line layer outside the default editor. The editor also hides the resize and rotate grips, the connection points, the magnetic guides, the selection box and the drag shadow. Screen readers don't read markup that means nothing on its own.
 
 ## Screen-reader support
 
@@ -313,7 +313,7 @@ The following keys act while an item of the diagram has focus. In the editor, th
 | `Space` | Selects the focused item, as a click does (requires [`select`](api/diagram/select_property.md)) |
 | `Shift+Space` | Adds the focused item to the selection, as `Shift`+click does (requires `select`) |
 | `F2` | Opens the [inline text editor](guides/inline_editing.md) of the focused item: the shape text, the image card title, or the header of a group or swimlane |
-| `Shift+F10`, the context-menu key, `Alt+Enter` (Win), `Option+Return` (macOS) | Opens the item actions menu: the commands of the toolbar of the focused item. On a swimlane subheader, opens its row or column commands |
+| `Shift+F10`, the context-menu key, `Alt+Enter` (Win), `Option+Return` (macOS) | Opens the item actions menu: the commands of the toolbar of the focused item (requires `select`). On a swimlane subheader, opens its row or column commands |
 
 Inside a swimlane, the arrow keys move over the column and row subheaders and the items of all its cells. `Enter` on an open swimlane moves focus to its first column subheader.
 
@@ -321,7 +321,7 @@ Expanding and collapsing from the keyboard fire the same `beforeExpand`, `afterE
 
 ### Editor
 
-In the grid area of the editor, the selection follows keyboard focus: the newly focused item becomes the selected item, and the editbar shows its fields without taking focus. The navigation keys belong to the diagram and work with `hotkeys: false`. The editing keys are [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md), so you can override them.
+In the grid area of the editor, the selection follows keyboard focus: the newly focused item becomes the selected item, and the editbar shows its fields without taking focus. The keys that move focus and select, `Enter`, `Shift+Enter`, `F2`, `Ctrl+Enter` and the keys of the item actions menu belong to the diagram: they work with `hotkeys: false` and aren't changed through it. The keys that move, connect and delete items, `Escape`, undo and redo, and `Ctrl+A` are [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md), so you can override them.
 
 #### Grid area
 
@@ -390,7 +390,6 @@ Every operation that uses dragging has a single-pointer or keyboard alternative:
 | Resizing and rotating a shape | The Width, Height and Angle fields of the editbar |
 | Changing the shape of a line | The Straight and Elbow options of the editbar |
 | Selecting several items with a selection box | `Shift+Space`, `Ctrl+Shift`+arrow keys, `Ctrl+A` |
-| Dragging swimlane rows and columns | The add, move and delete commands of the row and column menus, also opened by `Shift+F10` on a focused subheader |
 
 Moving an item into another group or under another parent, and placing line points and the line title, are pointer features. For a non-drag alternative, bind the public data API to your own controls or shortcuts: [`data.update()`](api/data_collection/update_method.md) with `parent` (org chart and mindmap shapes, PERT tasks and projects), `groupChildren` (groups and swimlane cells), `points` (lines) or `distance` (line titles). It takes a small customization:
 
@@ -427,7 +426,7 @@ The themes recolor items drawn with the default colors at render. Diagrams saved
 ### Other low-vision support
 
 - **Color is never the only signal.** Selection is shown by a dashed outline and exposed as `aria-selected`, keyboard focus by a ring, and the expanded state by the expand icon and `aria-expanded`.
-- **Visible focus in every theme.** The focus ring is 2 px wide. It's drawn in the theme focus color outside the edge of the focused shape, group or swimlane header, and measures at least 4.9:1 against the diagram background. The selection outline measures at least 3.3:1, and the zoom button icons at least 3.9:1. Toolbar buttons, shapebar buttons, fields and menu items show the focus indicator of the Suite controls.
+- **Visible focus in every theme.** The focus ring is 2 px wide. It's drawn in the theme focus color outside the edge of a focused shape, group or swimlane, and inside the edge of a focused row or column header, and measures at least 4.9:1 against the diagram background. The selection outline measures at least 3.3:1, and the zoom button icons at least 3.9:1. Toolbar buttons, shapebar buttons, fields and menu items show the focus indicator of the Suite controls.
 - **Text contrast in every theme.** The text of flow shapes, cards, mindmap topics, lines, groups, swimlanes and PERT projects, the PERT task dates, the inline text editor, and the toolbar, shapebar, editbar and menu text measure at least 5.8:1.
 - **Focus is not obscured.** After every keyboard move, the focused item is scrolled into view and is not covered by the editor panels, the toolbar of an item or a menu.
 - **Zoom and reflow.** Text is HTML text sized in CSS units and scales with browser zoom; at 200% no content or function is lost, and the diagram scrolls in both directions. The editor zoom scales the diagram as well, and the editor keeps its toolbar, shapebar and editbar in view while the diagram is edited.
