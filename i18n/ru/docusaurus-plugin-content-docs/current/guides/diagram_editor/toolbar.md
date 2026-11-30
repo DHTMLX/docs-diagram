@@ -434,6 +434,43 @@ const editor = new dhx.DiagramEditor("editor_container", {
 checkIcon?: (editor: IDiagramEditor) => string; // Используйте только для базовых элементов, содержащих иконку
 ~~~
 
+- `isChecked` - (необязательный) - обработчик, который возвращает, включен ли переключаемый элемент. Он вызывается со следующим аргументом:
+    - `editor` - объект Diagram Editor
+
+~~~jsx
+isChecked?: (editor: IDiagramEditor) => boolean;
+~~~
+
+Элемент с `isChecked` в меню показывает отметку (иконку чекбокса) и считывается скринридерами как отмеченный или неотмеченный; на верхнем уровне панели инструментов он отображается в нажатом стиле. Состояние меняет `handler` элемента. Так же работают встроенные переключатели групп `view`, `theme` и `layoutMode`.
+
+~~~jsx {15-16}
+let isLocked = false;
+
+const editor = new dhx.DiagramEditor("editor_container", {
+    type: "default",
+    view: {
+        toolbar: {
+            items: [
+                {
+                    type: "view",
+                    items: [
+                        "grid",
+                        {
+                            id: "lock",
+                            value: "Lock",
+                            isChecked: () => isLocked,
+                            handler: () => { isLocked = !isLocked; }
+                        }
+                    ]
+                },
+                "spacer",
+                "scale"
+            ]
+        }
+    }
+});
+~~~
+
 - `handler` - (необязательный) - обработчик, который запускается при возникновении события `click` или `inputChange`. Он вызывается со следующими аргументами:
     - `editor` - объект Diagram Editor
     - `event` - [нативное событие](https://developer.mozilla.org/en-US/docs/Web/API/Event)

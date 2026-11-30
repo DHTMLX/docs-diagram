@@ -89,15 +89,23 @@ editor = new dhx.DiagramEditor("editor_container", {
 | `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| Применяет скопированный стиль к выбранному элементу (применимо для элементов одного типа)| `"alt+ctrl+v"` |
 | `Ctrl+A` (Win), `CMD+A` (macOS)| Выбирает все элементы                                 | `"ctrl+a"`              |
 | `Ctrl+Shift+A` (Win), `CMD+Shift+A` (macOS)| Снимает выделение со всех выбранных элементов | `"ctrl+shift+a"`        |
+| `Escape`                       | Снимает выделение со всех выбранных элементов; фокус остается на элементе | `"escape"`              |
 | `Shift+Left Click`             | Добавляет элемент в список выбранных элементов        | (Не является параметром `hotkeys` напрямую) |
 | `Alt+Left Click`               | Снимает выделение с выбранного элемента               | (Не является параметром `hotkeys` напрямую) |
 | `Delete` (`Del`), `Backspace`  | Удаляет элемент(ы)                                    | `"delete"`, `"backspace"` |
-| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| Перемещает выбранные элементы  | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| Перемещает выбранные элементы на один шаг сетки. Если ничего не выбрано, клавиша сохраняет свое стандартное действие в браузере | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| `Shift+Arrow-Left`, `Shift+Arrow-Right`, `Shift+Arrow-Up`, `Shift+Arrow-Down` | Перемещает выбранные элементы на десять шагов сетки | `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"` |
+| `Alt+Shift+Arrow-Left`, `Alt+Shift+Arrow-Right`, `Alt+Shift+Arrow-Up`, `Alt+Shift+Arrow-Down` | Соединяет сфокусированную фигуру с ближайшей фигурой в указанном направлении; фокус и выделение перемещаются на эту фигуру (только в режиме по умолчанию, при включенных [точках соединения](api/diagram_editor/editor/config/connectionpoints_property.md)) | `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"`, `"alt+shift+arrowDown"` |
 | `Ctrl+Mousewheel` (Win), `CMD+Mousewheel` (macOS)| Увеличивает/уменьшает значение масштаба | (Не является параметром `hotkeys` напрямую) |
+
+:::note
+Клавиши, которые перемещают фокус, выбирают элемент в фокусе, открывают встроенный текстовый редактор и открывают меню действий элемента, относятся к диаграмме. Они не входят в объект `hotkeys` и работают при `hotkeys: false`. См. [список горячих клавиш](guides/diagram_editor/hot_keys.md#navigation-and-selection-keys).
+:::
 
 **Журнал изменений**:
 
 - Свойство `hotkeys` добавлено в v6.1
+- Горячие клавиши `"escape"`, `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"`, `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"` и `"alt+shift+arrowDown"` добавлены в v6.2
 
 **Связанный пример**:
 

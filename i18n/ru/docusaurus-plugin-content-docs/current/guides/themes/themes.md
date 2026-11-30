@@ -13,7 +13,7 @@ description: Из документации библиотеки DHTMLX JavaScrip
 - [светлая высококонтрастная тема](#light-high-contrast-theme) (`"contrast-light"`)
 - [тёмная высококонтрастная тема](#dark-high-contrast-theme) (`"contrast-dark"`)
 
-Темы Diagram разработаны в соответствии с международными стандартами. Высококонтрастные темы будут полезны пользователям с нарушениями зрения. Подробнее читайте в статье [Поддержка специальных возможностей](https://docs.dhtmlx.com/suite/common_features/accessibility_support/).
+Темы Diagram разработаны в соответствии с международными стандартами. Высококонтрастные темы будут полезны пользователям с нарушениями зрения. Подробнее читайте в разделе [Высококонтрастные темы](accessibility.md#highcontrastthemes) руководства по доступности.
 
 Вы можете опробовать все темы в примере ниже:
 
@@ -195,7 +195,17 @@ description: Из документации библиотеки DHTMLX JavaScrip
 	/* переменные DHTMLX Diagram*/
 	--dhx-selected-border: 1px solid var(--dhx-color-primary);
 	--dhx-selected-border-dashed: 1px dashed var(--dhx-color-primary);
-	--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+	--dhx-diagram-border-color: #B8C6D6;
+	--dhx-diagram-line-color: #CCC;
+	--dhx-diagram-card-border-color: #E4E4E4;
+	--dhx-diagram-toggle-icon-color: var(--dhx-color-white);
+
+	--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #4672FA);
+	--dhx-shape-pert-milestone-background: #C550EC;
+	--dhx-pert-link-color: #555D63;
+	--dhx-pert-project-border-color: #20B56D;
+
+	--dhx-diagram-editbar-field-border-color: var(--dhx-border-color);
 
 	--dhx-shapebar-item-font-color: #4C4C4C;
 	--dhx-shapebar-item-background: #EEF1F6;
@@ -246,6 +256,21 @@ description: Из документации библиотеки DHTMLX JavaScrip
 	/* служебные переменные DHTMLX Slider*/
 	--dhx-s-tick-font-size: var(--dhx-font-size-small);
 	/* конец служебных переменных DHTMLX Slider*/
+
+	/* переменные DHTMLX Diagram*/
+	--dhx-diagram-border-color: #7E97B4;
+	--dhx-diagram-line-color: #949494;
+	--dhx-diagram-card-border-color: #949494;
+	--dhx-diagram-toggle-icon-color: var(--dhx-color-black);
+
+	--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #3A69F9);
+	--dhx-shape-pert-milestone-background: #BA2FE8;
+	--dhx-pert-project-border-color: #1C9C5E;
+
+	--dhx-diagram-editbar-field-border-color: #8F8F8F;
+
+	--dhx-shapebar-item-border-color: #768AA2;
+	/* конец переменных DHTMLX Diagram*/
 }
 ~~~
 
@@ -308,6 +333,8 @@ description: Из документации библиотеки DHTMLX JavaScrip
 	--dhx-shapebar-item-font-color: var(--dhx-font-color-primary);
 	--dhx-shapebar-item-background: #212329;
 	--dhx-shapebar-item-border-color: #6c6e74;
+
+	--dhx-pert-project-border-color: #20B56DB3;
 	/* конец переменных DHTMLX Diagram*/
 }
 ~~~
@@ -375,7 +402,14 @@ description: Из документации библиотеки DHTMLX JavaScrip
 	/* переменные DHTMLX Diagram*/
 	--dhx-shapebar-item-font-color: var(--dhx-font-color-primary);
 	--dhx-shapebar-item-background: #212329;
-	--dhx-shapebar-item-border-color: #6c6e74;
+	--dhx-shapebar-item-border-color: #9EA2AC;
+
+	--dhx-diagram-toggle-icon-color: var(--dhx-color-black);
+
+	--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+	--dhx-shape-pert-milestone-background: #D071EF;
+	--dhx-pert-link-color: #717C84;
+	--dhx-pert-project-border-color: #1CA061;
 	/* конец переменных DHTMLX Diagram*/
 }
 ~~~

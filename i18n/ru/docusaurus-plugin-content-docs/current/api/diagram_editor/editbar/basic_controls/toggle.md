@@ -22,6 +22,7 @@ description: Изучите элемент управления Toggle пане�
     full?: boolean, // по умолчанию false
 
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -52,6 +53,7 @@ description: Изучите элемент управления Toggle пане�
 - `disabled` - (необязательный) определяет, включён (*false*) или отключён (*true*) элемент управления. По умолчанию *false*
 - `full` - (необязательный) определяет, будет ли toggle растянут на ширину, заданную свойством `width`. По умолчанию *false*
 - `text` - (необязательный) задаёт текст внутри toggle. При инициализации вместе со свойством `offText` указанный текст будет отображаться в выбранном (нажатом) состоянии
+- `ariaLabel` - (необязательный) доступное имя toggle, которое считывается скринридерами. Toggle получает имя из `text`, поэтому `ariaLabel` следует задавать, если toggle показывает только иконку. При смене нажатого состояния имя не меняется
 - `offText` - (необязательный) задаёт текст, который будет отображаться в невыбранном (ненажатом) состоянии toggle
 - `icon` - (необязательный) задаёт CSS-класс иконки, отображаемой внутри toggle. При инициализации вместе со свойством `offIcon` указанные CSS-классы иконок будут отображаться в выбранном (нажатом) состоянии toggle
 - `offIcon` - (необязательный) задаёт CSS-класс иконки, которая будет отображаться в невыбранном (ненажатом) состоянии toggle
@@ -91,7 +93,7 @@ description: Изучите элемент управления Toggle пане�
 
 ## Пример {#example}
 
-~~~jsx {7-14} title="Применение значения типа boolean для toggle"
+~~~jsx {7-13} title="Применение значения типа boolean для toggle"
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
      view: {
@@ -103,8 +105,7 @@ const editor = new dhx.DiagramEditor("editor_container", {
                         key: ["header", "enable"],
                         icon: "dxi dxi-eye",
                         offIcon: "dxi dxi-eye-off",
-                        text: "Visible",
-                        offText: "Invisible"
+                        text: "Visible"
                     }
                 ]
             }

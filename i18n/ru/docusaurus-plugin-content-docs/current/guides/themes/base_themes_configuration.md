@@ -163,9 +163,43 @@ description: Из документации библиотеки DHTMLX JavaScrip
 Внешний вид задач [Diagram в режиме PERT-диаграммы](/#diagram-in-the-pert-mode) определяется CSS-переменной `--dhx-shape-pert-header-background`. Она задаётся в теме [по умолчанию](guides/themes.md#light-theme-default) следующим образом:
 
 ~~~jsx
---dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #4672FA);
 ~~~
 
 - когда Diagram в режиме PERT-диаграммы используется вместе с DHTMLX Gantt, к задачам Diagram будет применена текущая цветовая схема диаграммы Ганта
-- когда Diagram используется отдельно, указанная выше CSS-переменная будет установлена в значение по умолчанию, равное `#537CFA`
+- когда Diagram используется отдельно, указанная выше CSS-переменная будет установлена в значение по умолчанию, равное `#4672FA`
+
+Остальные цвета PERT задаются следующими CSS-переменными:
+
+- `--dhx-shape-pert-milestone-background` - фон вех, по умолчанию `#C550EC`
+- `--dhx-pert-link-color` - цвет связей, по умолчанию `#555D63`
+- `--dhx-pert-project-border-color` - рамка проектов с `stroke` по умолчанию, `#20B56D` по умолчанию (`#20B56DB3` в тёмной теме)
+
+Значения для каждой темы перечислены в статье [Встроенные темы](guides/themes/themes.md).
+
+## Настройка цветов элементов диаграммы {#adjusting-the-colors-of-diagram-items}
+
+Цвета элементов диаграммы по умолчанию задаются CSS-переменными. Следующие переменные применяются в каждой теме:
+
+- `--dhx-diagram-border-color` - контур групп, дорожек и ячеек дорожек с `stroke` по умолчанию (`#B8C6D6`)
+- `--dhx-diagram-card-border-color` - рамка невыбранной карточки в режиме организационной диаграммы
+- `--dhx-diagram-toggle-icon-color` - иконка разворачивания/сворачивания фигур в режиме организационной диаграммы и в режиме интеллект-карты
+- `--dhx-pert-project-border-color` - рамка проектов PERT с `stroke` по умолчанию
+- `--dhx-diagram-editbar-field-border-color` - граница полей панели редактирования
+
+В темах `"contrast-light"` и `"contrast-dark"` следующие переменные также перекрашивают элементы, отрисованные цветом по умолчанию:
+
+- `--dhx-diagram-border-color` - контур фигур блок-схемы с `stroke` по умолчанию (`#B8C6D6`)
+- `--dhx-diagram-line-color` - линии в режиме организационной диаграммы и в режиме интеллект-карты с `stroke` по умолчанию (`#CCC`)
+- `--dhx-pert-link-color` - связи PERT с `stroke` по умолчанию (`#555D63`)
+
+Совпадение с цветом по умолчанию точное и учитывает регистр: цвет, записанный иначе, например `#ccc`, сохраняется. Цвет, заданный через данные и отличающийся от цвета по умолчанию, также сохраняется.
+
+~~~html
+<style>
+    [data-dhx-theme='light'] {
+        --dhx-diagram-border-color: #6B85A3;
+    }
+</style>
+~~~
 
