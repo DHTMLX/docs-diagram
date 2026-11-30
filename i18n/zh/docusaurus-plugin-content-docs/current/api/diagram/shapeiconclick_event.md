@@ -8,14 +8,14 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 shapeI
 
 ### 描述 {#description}
 
-@short: 点击形状工具栏图标时触发
+@short: 点击形状工具栏图标或在项目操作菜单中选择其命令时触发
 
 ### 用法 {#usage}
 
 ~~~jsx
 "shapeIconClick": (
-    id: string | number,
-    event: MouseEvent
+    id: string,
+    event: MouseEvent | null
 ) => void;
 ~~~
 
@@ -23,8 +23,8 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 shapeI
 
 该事件的回调函数将使用以下参数调用：
 
-- `id` - 图标的 id
-- `event` - 原生 HTML 事件对象
+- `id` - 图标的 id。图标的 [`items`](api/diagram/toolbar_property.md) 中的命令以 `"<icon id>/<command id>"` 的形式给出
+- `event` - 原生 HTML 事件对象：点击图标或项目操作菜单中的命令时（该菜单可在聚焦的项目上按 `Shift+F10`、上下文菜单键或 `Alt+Enter` 打开），以及通过 `Enter` 或 `Space` 选择命令时为 `MouseEvent`；在打开的菜单中通过按键文本运行命令时为 `null`
 
 ### 示例 {#example}
 
@@ -69,6 +69,8 @@ diagram.events.on("shapeIconClick", function (action) {
     }
 });
 ~~~
+
+**更新日志**：项目操作菜单命令的触发、嵌套命令的 id 以及 `event` 的 `null` 值已在 v6.2 中新增
 
 **相关文章：**[事件处理](guides/event_handling.md)
 
