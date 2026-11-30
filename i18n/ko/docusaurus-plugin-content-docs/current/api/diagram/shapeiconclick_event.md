@@ -8,14 +8,14 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 shapeIconCli
 
 ### 설명 {#description}
 
-@short: 도형 툴바의 아이콘을 클릭할 때 발생합니다
+@short: 도형 툴바의 아이콘을 클릭하거나 항목 작업 메뉴에서 해당 명령을 선택할 때 발생합니다
 
 ### 사용법 {#usage}
 
 ~~~jsx
 "shapeIconClick": (
-    id: string | number,
-    event: MouseEvent
+    id: string,
+    event: MouseEvent | null
 ) => void;
 ~~~
 
@@ -23,8 +23,8 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 shapeIconCli
 
 이벤트의 콜백은 다음 매개변수와 함께 호출됩니다:
 
-- `id` - 아이콘의 id
-- `event` - 네이티브 HTML 이벤트 객체
+- `id` - 아이콘의 id입니다. 아이콘의 [`items`](api/diagram/toolbar_property.md)에 있는 명령은 `"<icon id>/<command id>"` 형태로 전달됩니다
+- `event` - 네이티브 HTML 이벤트 객체입니다: 아이콘을 클릭하거나 항목 작업 메뉴(포커스된 항목에서 `Shift+F10`, 컨텍스트 메뉴 키 또는 `Alt+Enter`로 열림)의 명령을 클릭할 때, 그리고 `Enter` 또는 `Space`로 명령을 선택할 때는 `MouseEvent`이고, 열린 메뉴 안에서 키 텍스트로 명령을 실행할 때는 `null`입니다
 
 ### 예제 {#example}
 
@@ -69,6 +69,8 @@ diagram.events.on("shapeIconClick", function (action) {
     }
 });
 ~~~
+
+**변경 로그**: 항목 작업 메뉴의 명령에 대한 발생, 중첩된 명령의 id, `event`의 `null` 값은 v6.2에서 추가되었습니다
 
 **관련 문서**: [이벤트 처리](guides/event_handling.md)
 

@@ -17,6 +17,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 T
     type: "toggleGroup",
     options: object[],
     key?: string | string[],
+    ariaLabel?: string,
 
     full?: boolean, // 기본값: false
     gap?: number, // 기본값: 0
@@ -45,6 +46,7 @@ ToggleGroup 내부의 Toggle 구성 객체:
     disabled?: boolean,
     full?: boolean,
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -62,6 +64,7 @@ ToggleGroup 내부의 Toggle 구성 객체:
 
 - `type` - (required) 컨트롤의 유형입니다. `"toggleGroup"`으로 설정하세요
 - `key` - (optional) Diagram 항목의 객체에서 지정되거나 수정된 속성의 이름 또는 해당 경로
+- `ariaLabel` - (optional) 스크린 리더가 읽는 그룹의 접근 가능한 이름입니다
 - `options` - (required) ToggleGroup 옵션의 배열이며, 각 옵션은 `key:value` 쌍의 집합을 가진 *object*로 설정됩니다 - [옵션의 속성 및 값](#toggle-properties)
 - `hidden` - (optional) ToggleGroup의 숨김 여부를 정의합니다. 기본값은 *false*
 - `disabled` - (optional) 컨트롤의 활성화(*false*) 또는 비활성화(*true*) 여부를 정의합니다. 기본값은 *false*
@@ -107,6 +110,7 @@ ToggleGroup 내부의 Toggle 구성 객체:
 - `disabled` - (optional) 옵션의 활성화(*false*) 또는 비활성화(*true*) 여부를 정의합니다. 기본값은 *false*
 - `full` - (optional) 옵션이 `width` 속성에 지정된 너비까지 확장되는지 여부를 정의합니다. 기본값은 *false*
 - `text` - (optional) 옵션 내부의 텍스트를 설정합니다. `offText` 속성과 함께 초기화되면 지정된 텍스트는 선택(눌림) 상태에서 표시됩니다
+- `ariaLabel` - (optional) 스크린 리더가 읽는 옵션의 접근 가능한 이름입니다. 옵션은 `text`로 이름이 지정되므로, 아이콘만 표시하는 옵션에는 `ariaLabel`을 설정하세요
 - `icon` - (optional) 옵션 내부에 표시되는 아이콘의 CSS 클래스를 설정합니다. `offIcon` 속성과 함께 초기화되면 지정된 아이콘의 CSS 클래스는 옵션의 선택(눌림) 상태에서 표시됩니다
 - `offText` - (optional) 옵션의 선택 해제(눌리지 않은) 상태에서 표시될 텍스트를 설정합니다
 - `offIcon` - (optional) 옵션의 선택 해제(눌리지 않은) 상태에서 표시될 아이콘의 CSS 클래스를 설정합니다

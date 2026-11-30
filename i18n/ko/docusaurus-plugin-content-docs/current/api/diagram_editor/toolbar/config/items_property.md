@@ -43,6 +43,7 @@ items: [
         css?: string | string[],
         items?: (string | object)[],
         checkIcon?: (editor: object) => string,
+        isChecked?: (editor: object) => boolean,
         handler?: (editor: object, event: Event) => void
     }, {...}
 ];
@@ -63,6 +64,10 @@ items: [
 - `items` - (선택 사항) - 하위 요소의 구조를 정의합니다
 - `checkIcon` - (선택 사항) - 아이콘 css 클래스를 반환하는 핸들러입니다. 다음 인수와 함께 호출됩니다:
     - `editor` - Diagram Editor 객체
+- `isChecked` - (선택 사항) - 토글 항목이 켜져 있는지 여부를 반환하는 핸들러입니다. 다음 인수와 함께 호출됩니다:
+    - `editor` - Diagram Editor 객체
+
+  Toolbar는 editor가 생성될 때, 메뉴가 열릴 때, `isChecked` 또는 `checkIcon`이 지정된 항목을 클릭한 후 이 핸들러를 호출합니다. 메뉴에서는 항목에 체크 아이콘이 표시되고 `aria-checked`가 노출됩니다. `group`이 없는 항목은 `menuitemcheckbox`이고, `group`이 있는 항목은 `menuitemradio`입니다. Toolbar 최상위 레벨에서는 항목에 눌림 스타일이 표시되고 `aria-pressed`가 노출됩니다. 항목의 `handler`는 `isChecked`가 반환하는 상태를 변경합니다. `checkIcon`은 아이콘만 변경합니다
 - `handler` - (선택 사항) - `click` 또는 `inputChange` 이벤트가 발생할 때 실행되는 핸들러입니다. 다음 인수와 함께 호출됩니다:
     - `editor` - Diagram Editor 객체
     - `event` - [네이티브 이벤트](https://developer.mozilla.org/en-US/docs/Web/API/Event)
@@ -139,7 +144,10 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-**변경 로그**: v6.0에서 추가
+**변경 로그**:
+
+- v6.0에서 추가
+- `isChecked` 매개변수는 v6.2에서 추가되었습니다
 
 **관련 문서**:  [Toolbar 구성](guides/diagram_editor/toolbar.md)
 

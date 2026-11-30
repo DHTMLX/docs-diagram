@@ -44,6 +44,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 C
 
     // `wrap:true`인 경우 Fieldset의 레이블 속성을 확인하세요
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 기본값: "top"
 
@@ -92,6 +93,7 @@ Combo 내부의 옵션 구성 객체:
 - `template` - (선택 사항) 팝업 목록에서 옵션을 표시하는 템플릿을 설정합니다
 - `virtual` - (선택 사항) 옵션 목록을 스크롤할 때 데이터를 동적으로 로드할 수 있도록 합니다. 기본값은 *false*입니다
 - `label` - (선택 사항) 컨트롤의 레이블을 지정합니다
+- `ariaLabel` - (선택 사항) 스크린 리더가 읽는 컨트롤의 접근 가능한 이름입니다. 표시되는 `label`이 있는 컨트롤은 그 레이블로 이름이 지정되므로, 레이블이 없는 컨트롤에는 `ariaLabel`을 설정하세요
 - `labelPosition` - (선택 사항) 레이블의 위치를 정의합니다: `"left"` | `"top"`. 기본값은 `"top"`입니다
 - `labelWidth` - (선택 사항) 컨트롤 레이블의 너비를 설정합니다
 

@@ -54,6 +54,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editor API�
 
 | 이름                                                          	| 설명                                                       	   	|
 | :---------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| [](api/diagram_editor/editor/config/arialabel_property.md)       | @getshort(api/diagram_editor/editor/config/arialabel_property.md)     	|
 | [](api/diagram_editor/editor/config/autoplacement_property.md)   	| @getshort(api/diagram_editor/editor/config/autoplacement_property.md) 	|
 | [](api/diagram_editor/editor/config/connectionpoints_property.md) | @getshort(api/diagram_editor/editor/config/connectionpoints_property.md) 	|
 | [](api/diagram_editor/editor/config/defaults_property.md)         | @getshort(api/diagram_editor/editor/config/defaults_property.md)       	|
