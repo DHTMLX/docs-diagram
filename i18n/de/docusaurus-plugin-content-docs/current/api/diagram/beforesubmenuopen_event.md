@@ -15,7 +15,7 @@ description: Erfahren Sie mehr über das beforeSubmenuOpen-Event in der Dokument
 ~~~jsx
 beforeSubmenuOpen: (
     id: string | number,
-    event: MouseEvent,
+    event: MouseEvent | KeyboardEvent,
     subHeaderId?: string
 ) => boolean | void;
 ~~~
@@ -25,7 +25,7 @@ beforeSubmenuOpen: (
 Der Callback des Events verwendet die folgenden Parameter:
 
 - `id` - (erforderlich) die ID einer Swimlane
-- `event` - (erforderlich) ein natives HTML-Event-Objekt
+- `event` - (erforderlich) ein natives HTML-Event-Objekt: `MouseEvent` bei einem Klick auf das Menüsymbol einer Unterkopfzeile, `KeyboardEvent`, wenn `Shift+F10`, die Kontextmenütaste oder `Alt+Enter` bei einer fokussierten Unterkopfzeile deren Befehle öffnet
 - `subHeaderId` - (optional) die ID einer Unterkopfzeile einer Swimlane
 
 ### Rückgabewert {#returns}
@@ -49,6 +49,9 @@ diagram.events.on("beforeSubmenuOpen", (id, event, subheaderId) => {
 });
 ~~~
 
-**Changelog**: Hinzugefügt in v4.0
+**Changelog**:
+
+- Hinzugefügt in v4.0
+- Der Typ `KeyboardEvent` von `event` wurde in v6.2 hinzugefügt
 
 **Verwandter Artikel**: [Event-Handling](guides/event_handling.md)

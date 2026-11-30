@@ -41,6 +41,7 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek könn
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // standardmäßig "top"
 
@@ -79,6 +80,7 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek könn
 - `weekNumbers` - (optional) legt fest, ob die Wochennummern angezeigt werden, standardmäßig *false*
 - `weekStart` - (optional) legt den ersten Tag der Woche fest: `"saturday"` | `"monday"` | `"sunday"`. Standardmäßig `"sunday"`
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelWidth` - (optional) legt die Label-Breite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

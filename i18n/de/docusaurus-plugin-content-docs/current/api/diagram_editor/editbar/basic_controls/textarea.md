@@ -32,6 +32,7 @@ description: Entdecken Sie das Textarea-Steuerelement der Editbar in der Dokumen
 
     // Bei `wrap:true` die Label-Eigenschaften für Fieldset prüfen
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // Standardmäßig "top"
 
@@ -61,6 +62,7 @@ description: Entdecken Sie das Textarea-Steuerelement der Editbar in der Dokumen
 - `placeholder` - (optional) ein Hinweis für das Textarea-Feld
 - `readOnly` - (optional) legt fest, ob das Textarea-Feld schreibgeschützt ist. Standardmäßig *false*
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelWidth` - (optional) legt die Label-Breite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

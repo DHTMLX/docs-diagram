@@ -35,6 +35,7 @@ description: Sie können das CheckboxGroup-Steuerelement von Editbar in der Doku
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // Standardmäßig "top"
 
@@ -88,6 +89,7 @@ Die Objekte mit der `checkbox`-Konfiguration innerhalb des Steuerelements könne
 - `width` - (optional) die Breite eines Steuerelements. Standardmäßig `"content"`
 - `padding` - (optional) legt den Abstand zwischen einer Zelle und dem Rand eines CheckboxGroup-Steuerelements fest
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name der Gruppe, der von Screenreadern vorgelesen wird. Eine Gruppe mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für eine Gruppe ohne Label fest
 - `labelWidth` - (optional) legt die Breite des Labels des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

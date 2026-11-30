@@ -36,6 +36,7 @@ description: Sie können das Colorpicker-Steuerelement von Editbar in der Dokume
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // Standardmäßig "top"
 
@@ -69,6 +70,7 @@ description: Sie können das Colorpicker-Steuerelement von Editbar in der Dokume
 - `pickerOnly` - (optional) legt fest, ob der Colorpicker nur im Picker-Modus angezeigt wird. Standardmäßig *false*
 - `placeholder` - (optional) ein Hinweis für die Eingabe
 - `label` - (optional) legt ein Label für ein Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 - `labelWidth` - (optional) legt die Breite des Labels eines Steuerelements fest
 

@@ -8,14 +8,14 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek erfah
 
 ### Beschreibung {#description}
 
-@short: Wird beim Klicken auf ein Symbol der Form-Symbolleiste ausgelöst
+@short: Wird beim Klicken auf ein Symbol der Form-Symbolleiste oder beim Auswählen seines Befehls im Aktionsmenü des Elements ausgelöst
 
 ### Verwendung {#usage}
 
 ~~~jsx
 "shapeIconClick": (
-    id: string | number,
-    event: MouseEvent
+    id: string,
+    event: MouseEvent | null
 ) => void;
 ~~~
 
@@ -23,8 +23,8 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek erfah
 
 Der Callback des Events wird mit den folgenden Parametern aufgerufen:
 
-- `id` - die ID des Symbols
-- `event` - ein natives HTML-Event-Objekt
+- `id` - die ID des Symbols. Ein Befehl aus den [`items`](api/diagram/toolbar_property.md) des Symbols wird als `"<icon id>/<command id>"` übergeben
+- `event` - ein natives HTML-Event-Objekt: `MouseEvent` bei einem Klick auf das Symbol oder auf einen Befehl des Aktionsmenüs des Elements (`Shift+F10`, der Kontextmenütaste oder `Alt+Enter` bei einem fokussierten Element), auch wenn `Enter` oder `Space` den Befehl auswählt; `null`, wenn der Befehl über seinen Tastentext innerhalb des geöffneten Menüs ausgeführt wird
 
 ### Beispiel {#example}
 
@@ -69,6 +69,8 @@ diagram.events.on("shapeIconClick", function (action) {
     }
 });
 ~~~
+
+**Changelog:** Das Auslösen für die Befehle des Aktionsmenüs des Elements, die IDs verschachtelter Befehle und der Wert `null` von `event` wurden in v6.2 hinzugefügt
 
 **Verwandter Artikel**: [Event-Handling](guides/event_handling.md)
 

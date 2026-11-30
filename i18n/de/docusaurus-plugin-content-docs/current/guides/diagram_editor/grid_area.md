@@ -8,7 +8,7 @@ description: Erfahren Sie in der Dokumentation der DHTMLX-JavaScript-Diagram-Bib
 
 Der Rasterbereich ist der Bereich, der für die Bearbeitung eines Diagramms vorgesehen ist. Sie können neue Elemente hinzufügen, ihr Aussehen und ihre Positionierung ändern oder sie entfernen.
 
-In diesem Abschnitt erfahren Sie, welche Oberflächenelemente für jedes Diagrammelement je nach dem Modus, in dem der Editor initialisiert wird, verfügbar sind. Außerdem wird erläutert, wie Sie die Gestaltung eines Diagramms durch die Verwendung von Tastenkombinationen oder das gleichzeitige Bearbeiten mehrerer ausgewählter Elemente vereinfachen können.
+In diesem Abschnitt erfahren Sie, welche Oberflächenelemente für jedes Diagrammelement je nach dem Modus, in dem der Editor initialisiert wird, verfügbar sind. Außerdem wird erläutert, wie Sie die Gestaltung eines Diagramms durch die Verwendung von Tastenkombinationen oder das gleichzeitige Bearbeiten mehrerer ausgewählter Elemente vereinfachen können. Die vollständige Liste der Tasten finden Sie in der [Hotkey-Liste](guides/diagram_editor/hot_keys.md).
 
 :::note
 Der Abstand zwischen den Punkten im Rasterbereich hängt vom Wert des [Rasterschritts](api/diagram_editor/editor/config/gridstep_property.md) ab.
@@ -31,9 +31,9 @@ Wenn Sie auf eine beliebige Form klicken, wird diese bearbeitbar und erhält eig
 - Ziehpunkte zur Größenänderung (ziehen Sie an den Anfassern der bearbeitbaren Form, um ihre Größe zu ändern)
 - ein Dreh-Symbol (klicken Sie auf das Symbol, um die Form zu drehen)
 
-Wenn der Verbindungsmodus für eine Form aktiviert ist, können Sie Verbindungen zu anderen Formen herstellen, deren Position und Form anpassen sowie nicht mehr benötigte Verbindungen über das Toolbar-Steuerelement `"remove"` löschen.
+Wenn der Verbindungsmodus für eine Form aktiviert ist, können Sie Verbindungen zu anderen Formen herstellen, deren Position und Form anpassen sowie nicht mehr benötigte Verbindungen über das Toolbar-Steuerelement `"remove"` löschen. Ein Klick auf eine andere Form fügt ihr eine Linie hinzu, solange der Modus aktiv ist; `Escape` oder ein Klick auf eine leere Fläche deaktiviert den Modus. Über die Tastatur verbindet `Alt+Shift+Arrow` die fokussierte Form mit der nächstgelegenen Form in dieser Richtung.
 
-Doppelklicken Sie auf den Text einer Form, um ihn zu bearbeiten.
+Doppelklicken Sie auf den Text einer Form, oder drücken Sie `F2` auf der fokussierten Form, um ihn zu bearbeiten.
 
 ### Oberflächenelemente im Organigramm-Modus {#interface-elements-in-the-org-chart-mode}
 
@@ -49,11 +49,13 @@ Wenn Sie auf eine beliebige Form klicken, wird diese bearbeitbar und erhält eig
 
 - eine Toolbar, die folgende Steuerelemente enthalten kann:
     - `"add"` - fügt der ausgewählten Form ein neues Kind hinzu
-    - *„add assistant“* - fügt der ausgewählten Form einen Assistenten hinzu
-    - *„add partner“* - fügt der ausgewählten Form einen Partner hinzu
-    - *„align vertically“* - ordnet die untergeordneten Elemente der Form vertikal an
-    - *„align horizontally“* - ordnet die untergeordneten Elemente der Form horizontal an
-    - `"remove"` - löscht die ausgewählte Form (außer der Wurzelform) mitsamt ihren untergeordneten Elementen
+    - `"menu"` - öffnet das Menü der Form mit folgenden Optionen:
+        - *„Add partner“* - fügt der ausgewählten Form einen Partner hinzu
+        - *„Add assistant“* - fügt der ausgewählten Form einen Assistenten hinzu
+        - *„Align children vertically“* oder *„Align children horizontally“* - ordnet die untergeordneten Elemente der Form an (bei einer Form mit untergeordneten Elementen)
+        - *„Delete“* - löscht die ausgewählte Form (außer der Wurzelform) mitsamt ihren untergeordneten Elementen
+
+    `Shift+F10`, die Kontextmenütaste oder `Alt+Enter` öffnet bei einer fokussierten Form dieselben Befehle, wobei die Optionen des Formmenüs im Untermenü *„Menu“* liegen
 - Ziehpunkte zur Größenänderung (ziehen Sie an den Anfassern der bearbeitbaren Form, um ihre Größe zu ändern)
 - ein Symbol zum Ein-/Ausklappen untergeordneter Formen (sofern vorhanden)
 
@@ -61,7 +63,7 @@ Wenn Sie auf eine Assistenten- oder Partnerform klicken, wird diese bearbeitbar 
 
 - `"remove"` - löscht die ausgewählte Form
 
-Doppelklicken Sie auf den Text einer Form, um ihn zu bearbeiten.
+Doppelklicken Sie auf den Text einer Form, oder drücken Sie `F2` auf der fokussierten Form, um ihn zu bearbeiten.
 
 ### Oberflächenelemente im Mindmap-Modus {#interface-elements-in-the-mindmap-mode}
 
@@ -79,7 +81,7 @@ Wenn Sie auf eine beliebige Form klicken, wird diese bearbeitbar und erhält eig
 - Ziehpunkte zur Größenänderung (ziehen Sie an den Anfassern der bearbeitbaren Form, um ihre Größe zu ändern)
 - ein Symbol zum Ein-/Ausklappen untergeordneter Formen
 
-Doppelklicken Sie auf den Text einer Form, um ihn zu bearbeiten.
+Doppelklicken Sie auf den Text einer Form, oder drücken Sie `F2` auf der fokussierten Form, um ihn zu bearbeiten.
 
 ## Linien verwalten {#managing-lines}
 
@@ -87,7 +89,7 @@ Im Standardmodus können Sie Verbindungen zu anderen Formen herstellen, deren Po
 
 ![](/img/line_with_toolbar.png)
 
-Im Standardmodus können Sie einer Linie außerdem durch Doppelklick Text hinzufügen. Klicken Sie auf den Text, um seine Richtung festzulegen oder ihn zu löschen. Doppelklicken Sie auf den Text, um ihn zu bearbeiten.
+Im Standardmodus können Sie einer Linie außerdem durch Doppelklick Text hinzufügen. Klicken Sie auf den Text, um seine Richtung festzulegen oder ihn zu löschen. Doppelklicken Sie auf den Text, um ihn zu bearbeiten. Bei einer fokussierten Linie öffnet `F2` den ersten Linientitel oder fügt einen hinzu.
 
 ![](/img/line_with_text.png)
 
@@ -104,7 +106,7 @@ Wenn Sie auf eine beliebige Gruppe klicken, wird diese bearbeitbar und erhält e
     - `"remove"` - löscht die ausgewählte Gruppe;
 - Ziehpunkte zur Größenänderung (ziehen Sie an den Anfassern der bearbeitbaren Gruppe, um ihre Größe zu ändern).
 
-Doppelklicken Sie auf den Text in der Kopfzeile der Gruppe, um ihn zu bearbeiten.
+Doppelklicken Sie auf den Text in der Kopfzeile der Gruppe, oder drücken Sie `F2` auf der fokussierten Gruppe, um ihn zu bearbeiten.
 
 ## Swimlanes verwalten {#managing-swimlanes}
 
@@ -121,7 +123,7 @@ Wenn Sie auf eine beliebige Swimlane klicken, wird diese bearbeitbar und erhält
     - `"remove"` - löscht die ausgewählte Swimlane
 - Ziehpunkte zur Größenänderung (ziehen Sie an den Anfassern der bearbeitbaren Swimlane, um ihre Größe zu ändern)
 
-Sie können außerdem Spalten oder Zeilen der Swimlane über die Optionen des Kontextmenüs hinzufügen, verschieben oder entfernen. Das Kontextmenü wird angezeigt, nachdem der Benutzer auf das Symbol einer Swimlane-Unterüberschrift geklickt hat.
+Sie können außerdem Spalten oder Zeilen der Swimlane über die Optionen des Kontextmenüs hinzufügen, verschieben oder entfernen. Das Kontextmenü wird angezeigt, nachdem der Benutzer auf das Symbol einer Swimlane-Unterüberschrift geklickt hat, oder nachdem er `Shift+F10`, die Kontextmenütaste oder `Alt+Enter` auf einer fokussierten Unterüberschrift gedrückt hat.
 
 ![](/img/swimlane_contextmenu.png)
 
@@ -147,7 +149,7 @@ Wenn Sie die Breite und Farbe der Linien ändern oder sie vollständig ausblende
 
 ## Mehrere Elemente bearbeiten {#manipulating-multiple-items}
 
-Sie können mehrere Diagrammelemente auswählen, indem Sie bei gedrückter linker Maustaste über sie fahren. Sie können die benötigten Elemente auch über die Tastenkombination Shift+Left Click auswählen.
+Sie können mehrere Diagrammelemente auswählen, indem Sie bei gedrückter linker Maustaste über sie fahren. Sie können die benötigten Elemente auch über die Tastenkombination Shift+Left Click auswählen. Über die Tastatur fügt `Shift+Space` das fokussierte Element der Auswahl hinzu, und `Ctrl+Shift+Arrow` (`CMD+Shift+Arrow` unter macOS) verschiebt den Fokus und fügt das nächste Element hinzu.
 
 Sie können alle ausgewählten Elemente gleichzeitig bearbeiten, und zwar:
 
