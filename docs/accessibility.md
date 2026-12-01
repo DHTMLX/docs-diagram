@@ -73,7 +73,7 @@ editor.parse(data);
 dhx.setTheme("contrast-light"); // or "contrast-dark"
 ~~~
 
-You can also apply the theme through the `data-dhx-theme` attribute of the container or of the root element. Editor users can switch it in **View → Theme** of the editor toolbar. See [Built-in themes](guides/themes/themes.md) for all the options.
+You can also apply the theme through the `data-dhx-theme` attribute of the container or of the root element. Editor users can switch it in **View → Theme** of the editor toolbar. See [Built-in themes](guides/themes.md) for all the options.
 
 Keep the editbar shown (`view.editbar`, *true* by default, see [`view`](api/diagram_editor/editor/config/view_property.md)). Its fields set the position, size and angle of an item. That's the single-pointer and keyboard alternative to the resize grips and the rotate handle.
 
@@ -409,7 +409,7 @@ Pointer actions complete on release, and every added shape or line can be remove
 
 ### High-contrast themes {#highcontrastthemes}
 
-Light and dark high-contrast themes ship with the library, `contrast-light` and `contrast-dark`. Activate them with `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`, by setting `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"` on the container or the root element, or in the editor through **View → Theme**. See the [Light high contrast theme](guides/themes/themes.md#light-high-contrast-theme) and [Dark high contrast theme](guides/themes/themes.md#dark-high-contrast-theme) sections of the Built-in themes article.
+Light and dark high-contrast themes ship with the library, `contrast-light` and `contrast-dark`. Activate them with `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`, by setting `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"` on the container or the root element, or in the editor through **View → Theme**. See the [Light high contrast theme](guides/themes.md#light-high-contrast-theme) and [Dark high contrast theme](guides/themes.md#dark-high-contrast-theme) sections of the Built-in themes article.
 
 In these themes:
 
@@ -465,7 +465,7 @@ Accessibility is validated against the component source rather than a single dem
 - [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - [`toolbar`](api/diagram/toolbar_property.md)
 - [Localization](guides/localization.md)
-- [Built-in themes](guides/themes/themes.md)
+- [Built-in themes](guides/themes.md)
 - [Configuring built-in themes](guides/themes/base_themes_configuration.md)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)

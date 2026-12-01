@@ -175,7 +175,7 @@ description: Из документации библиотеки DHTMLX JavaScrip
 - `--dhx-pert-link-color` - цвет связей, по умолчанию `#555D63`
 - `--dhx-pert-project-border-color` - рамка проектов с `stroke` по умолчанию, `#20B56D` по умолчанию (`#20B56DB3` в тёмной теме)
 
-Значения для каждой темы перечислены в статье [Встроенные темы](guides/themes/themes.md).
+Значения для каждой темы перечислены в статье [Встроенные темы](guides/themes.md).
 
 ## Настройка цветов элементов диаграммы {#adjusting-the-colors-of-diagram-items}
 

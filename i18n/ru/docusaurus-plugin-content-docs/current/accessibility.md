@@ -73,7 +73,7 @@ editor.parse(data);
 dhx.setTheme("contrast-light"); // or "contrast-dark"
 ~~~
 
-Вы также можете применить тему через атрибут `data-dhx-theme` контейнера или корневого элемента. Пользователи редактора могут переключить её в **View → Theme** панели инструментов редактора. Все варианты см. в статье [Встроенные темы](guides/themes/themes.md).
+Вы также можете применить тему через атрибут `data-dhx-theme` контейнера или корневого элемента. Пользователи редактора могут переключить её в **View → Theme** панели инструментов редактора. Все варианты см. в статье [Встроенные темы](guides/themes.md).
 
 Не скрывайте панель редактирования (`view.editbar`, по умолчанию *true*, см. [`view`](api/diagram_editor/editor/config/view_property.md)). Её поля задают положение, размер и угол поворота элемента. Это альтернатива маркерам изменения размера и маркеру поворота, доступная в одно нажатие указателя и с клавиатуры.
 
@@ -409,7 +409,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 
 ### Высококонтрастные темы {#highcontrastthemes}
 
-Светлая и тёмная высококонтрастные темы, `contrast-light` и `contrast-dark`, поставляются вместе с библиотекой. Активируйте их вызовом `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`, установкой `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"` на контейнере или корневом элементе, либо в редакторе через **View → Theme**. См. разделы [Светлая высококонтрастная тема](guides/themes/themes.md#light-high-contrast-theme) и [Тёмная высококонтрастная тема](guides/themes/themes.md#dark-high-contrast-theme) статьи Встроенные темы.
+Светлая и тёмная высококонтрастные темы, `contrast-light` и `contrast-dark`, поставляются вместе с библиотекой. Активируйте их вызовом `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`, установкой `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"` на контейнере или корневом элементе, либо в редакторе через **View → Theme**. См. разделы [Светлая высококонтрастная тема](guides/themes.md#light-high-contrast-theme) и [Тёмная высококонтрастная тема](guides/themes.md#dark-high-contrast-theme) статьи Встроенные темы.
 
 В этих темах:
 
@@ -465,7 +465,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 - [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - [`toolbar`](api/diagram/toolbar_property.md)
 - [Локализация](guides/localization.md)
-- [Встроенные темы](guides/themes/themes.md)
+- [Встроенные темы](guides/themes.md)
 - [Настройка встроенных тем](guides/themes/base_themes_configuration.md)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)

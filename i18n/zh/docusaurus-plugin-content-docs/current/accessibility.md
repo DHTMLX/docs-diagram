@@ -73,7 +73,7 @@ editor.parse(data);
 dhx.setTheme("contrast-light"); // 或 "contrast-dark"
 ~~~
 
-您还可以通过容器或根元素的 `data-dhx-theme` 属性应用主题。编辑器用户可以在编辑器工具栏的**视图 → 主题**中切换主题。有关所有选项，请参见[内置主题](guides/themes/themes.md)。
+您还可以通过容器或根元素的 `data-dhx-theme` 属性应用主题。编辑器用户可以在编辑器工具栏的**视图 → 主题**中切换主题。有关所有选项，请参见[内置主题](guides/themes.md)。
 
 请保持 Editbar 处于显示状态（`view.editbar`，默认值为 *true*，参见 [`view`](api/diagram_editor/editor/config/view_property.md)）。其字段用于设置项目的位置、大小和角度，是调整大小控点与旋转手柄的单指针和键盘替代方式。
 
@@ -409,7 +409,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 
 ### 高对比度主题 {#highcontrastthemes}
 
-库内置了浅色和深色两种高对比度主题：`contrast-light` 和 `contrast-dark`。您可以通过 `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")` 启用它们，也可以在容器或根元素上设置 `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"`，或在编辑器中通过**视图 → 主题**启用。请参见《内置主题》一文中的[浅色高对比度主题](guides/themes/themes.md#light-high-contrast-theme)和[深色高对比度主题](guides/themes/themes.md#dark-high-contrast-theme)两节。
+库内置了浅色和深色两种高对比度主题：`contrast-light` 和 `contrast-dark`。您可以通过 `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")` 启用它们，也可以在容器或根元素上设置 `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"`，或在编辑器中通过**视图 → 主题**启用。请参见《内置主题》一文中的[浅色高对比度主题](guides/themes.md#light-high-contrast-theme)和[深色高对比度主题](guides/themes.md#dark-high-contrast-theme)两节。
 
 在这些主题中：
 
@@ -465,7 +465,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 - [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - [`toolbar`](api/diagram/toolbar_property.md)
 - [本地化](guides/localization.md)
-- [内置主题](guides/themes/themes.md)
+- [内置主题](guides/themes.md)
 - [配置内置主题](guides/themes/base_themes_configuration.md)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)

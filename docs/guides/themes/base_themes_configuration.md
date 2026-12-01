@@ -175,7 +175,7 @@ The other PERT colors are defined by the following CSS variables:
 - `--dhx-pert-link-color` - the color of links, `#555D63` by default
 - `--dhx-pert-project-border-color` - the frame of projects with the default `stroke`, `#20B56D` by default (`#20B56DB3` in the dark theme)
 
-The values for each theme are listed in the [Built-in themes](guides/themes/themes.md) article.
+The values for each theme are listed in the [Built-in themes](guides/themes.md) article.
 
 ## Adjusting the colors of diagram items
 

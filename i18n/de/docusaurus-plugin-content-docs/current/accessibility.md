@@ -73,7 +73,7 @@ editor.parse(data);
 dhx.setTheme("contrast-light"); // oder "contrast-dark"
 ~~~
 
-Sie können das Theme auch über das Attribut `data-dhx-theme` des Containers oder des Wurzelelements anwenden. Benutzer des Editors können es unter **View → Theme** der Editor-Toolbar wechseln. Alle Optionen finden Sie unter [Integrierte Themes](guides/themes/themes.md).
+Sie können das Theme auch über das Attribut `data-dhx-theme` des Containers oder des Wurzelelements anwenden. Benutzer des Editors können es unter **View → Theme** der Editor-Toolbar wechseln. Alle Optionen finden Sie unter [Integrierte Themes](guides/themes.md).
 
 Lassen Sie die Editbar sichtbar (`view.editbar`, standardmäßig *true*, siehe [`view`](api/diagram_editor/editor/config/view_property.md)). Ihre Felder legen die Position, Größe und den Winkel eines Elements fest. Das ist die Einzelzeiger- und Tastaturalternative zu den Resize-Griffen und dem Rotationsgriff.
 
@@ -409,7 +409,7 @@ Zeiger-Aktionen werden beim Loslassen abgeschlossen, und jede hinzugefügte Form
 
 ### Kontrastreiche Themes {#highcontrastthemes}
 
-Helle und dunkle kontrastreiche Themes werden mit der Bibliothek ausgeliefert, `contrast-light` und `contrast-dark`. Aktivieren Sie sie mit `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`, indem Sie `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"` am Container oder am Wurzelelement setzen, oder im Editor über **View → Theme**. Siehe die Abschnitte [Light-High-Contrast-Theme](guides/themes/themes.md#light-high-contrast-theme) und [Dark-High-Contrast-Theme](guides/themes/themes.md#dark-high-contrast-theme) des Artikels Integrierte Themes.
+Helle und dunkle kontrastreiche Themes werden mit der Bibliothek ausgeliefert, `contrast-light` und `contrast-dark`. Aktivieren Sie sie mit `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`, indem Sie `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"` am Container oder am Wurzelelement setzen, oder im Editor über **View → Theme**. Siehe die Abschnitte [Light-High-Contrast-Theme](guides/themes.md#light-high-contrast-theme) und [Dark-High-Contrast-Theme](guides/themes.md#dark-high-contrast-theme) des Artikels Integrierte Themes.
 
 In diesen Themes:
 
@@ -465,7 +465,7 @@ Die Barrierefreiheit wird anhand des Komponenten-Quellcodes validiert statt anha
 - [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - [`toolbar`](api/diagram/toolbar_property.md)
 - [Lokalisierung](guides/localization.md)
-- [Integrierte Themes](guides/themes/themes.md)
+- [Integrierte Themes](guides/themes.md)
 - [Konfigurieren integrierter Themes](guides/themes/base_themes_configuration.md)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)

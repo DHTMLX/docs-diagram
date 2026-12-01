@@ -175,7 +175,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解如何�
 - `--dhx-pert-link-color` - 链接的颜色，默认值为 `#555D63`
 - `--dhx-pert-project-border-color` - 使用默认 `stroke` 的项目边框，默认值为 `#20B56D`（在深色主题中为 `#20B56DB3`）
 
-各主题的具体数值列于 [内置主题](guides/themes/themes.md) 一文中。
+各主题的具体数值列于 [内置主题](guides/themes.md) 一文中。
 
 ## 调整 Diagram 元素的颜色 {#adjusting-the-colors-of-diagram-items}
 

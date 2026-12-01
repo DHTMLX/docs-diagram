@@ -73,7 +73,7 @@ editor.parse(data);
 dhx.setTheme("contrast-light"); // 또는 "contrast-dark"
 ~~~
 
-컨테이너 또는 루트 요소의 `data-dhx-theme` 속성을 통해 테마를 적용할 수도 있습니다. 에디터 사용자는 에디터 Toolbar의 **View → Theme**에서 테마를 전환할 수 있습니다. 모든 옵션은 [기본 제공 테마](guides/themes/themes.md)를 참조하십시오.
+컨테이너 또는 루트 요소의 `data-dhx-theme` 속성을 통해 테마를 적용할 수도 있습니다. 에디터 사용자는 에디터 Toolbar의 **View → Theme**에서 테마를 전환할 수 있습니다. 모든 옵션은 [기본 제공 테마](guides/themes.md)를 참조하십시오.
 
 Editbar를 계속 표시하십시오(`view.editbar`, 기본값은 *true*, [`view`](api/diagram_editor/editor/config/view_property.md) 참조). Editbar의 필드는 항목의 위치, 크기, 각도를 설정합니다. 이는 크기 조절 핸들과 회전 핸들에 대한 단일 포인터 및 키보드 대안입니다.
 
@@ -409,7 +409,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 
 ### 고대비 테마 {#highcontrastthemes}
 
-라이브러리에는 라이트와 다크 고대비 테마인 `contrast-light`와 `contrast-dark`가 기본 제공됩니다. `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`로 활성화하거나, 컨테이너나 루트 요소에 `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"`를 설정하거나, 에디터에서 **View → Theme**을 통해 활성화할 수 있습니다. 기본 제공 테마 문서의 [라이트 고대비 테마](guides/themes/themes.md#light-high-contrast-theme)와 [다크 고대비 테마](guides/themes/themes.md#dark-high-contrast-theme) 섹션을 참조하십시오.
+라이브러리에는 라이트와 다크 고대비 테마인 `contrast-light`와 `contrast-dark`가 기본 제공됩니다. `dhx.setTheme("contrast-light")` / `dhx.setTheme("contrast-dark")`로 활성화하거나, 컨테이너나 루트 요소에 `data-dhx-theme="contrast-light"` / `data-dhx-theme="contrast-dark"`를 설정하거나, 에디터에서 **View → Theme**을 통해 활성화할 수 있습니다. 기본 제공 테마 문서의 [라이트 고대비 테마](guides/themes.md#light-high-contrast-theme)와 [다크 고대비 테마](guides/themes.md#dark-high-contrast-theme) 섹션을 참조하십시오.
 
 이 테마들에서는:
 
@@ -465,7 +465,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 - [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - [`toolbar`](api/diagram/toolbar_property.md)
 - [현지화](guides/localization.md)
-- [기본 제공 테마](guides/themes/themes.md)
+- [기본 제공 테마](guides/themes.md)
 - [기본 제공 테마 구성](guides/themes/base_themes_configuration.md)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)

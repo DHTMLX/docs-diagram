@@ -175,7 +175,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 테마를 �
 - `--dhx-pert-link-color` - 링크의 색상이며, 기본값은 `#555D63`입니다
 - `--dhx-pert-project-border-color` - 기본 `stroke`를 사용하는 프로젝트 테두리이며, 기본값은 `#20B56D`입니다(다크 테마에서는 `#20B56DB3`)
 
-각 테마의 값은 [기본 제공 테마](guides/themes/themes.md) 문서에 나열되어 있습니다.
+각 테마의 값은 [기본 제공 테마](guides/themes.md) 문서에 나열되어 있습니다.
 
 ## 다이어그램 항목 색상 조정 {#adjusting-the-colors-of-diagram-items}
 
