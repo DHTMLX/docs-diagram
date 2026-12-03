@@ -58,6 +58,8 @@ Learn how to adapt the diagram to various languages and edit the text elements.
 - [Localization](guides/localization.md)
 - [Inline Editing](guides/inline_editing.md)
 
+## Accessibility
+
 Learn how the diagram and the editor work with a keyboard, screen readers and high-contrast themes, and check the conformance with accessibility standards.
 
 - [Accessibility](accessibility.md)

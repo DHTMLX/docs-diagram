@@ -25,18 +25,6 @@ module.exports = {
         "migration",
       ],
     },
-    // Accessibility
-    {
-      type: "category",
-      label: "Accessibility",
-      link: {
-        type: 'doc',
-        id: "accessibility",
-      },
-      items: [
-        "accessibility_conformance_report",
-      ],
-    },
     // API
     {
       type: "category",
@@ -903,8 +891,20 @@ module.exports = {
           ],
         },
         "guides/touch_support",
-        "guides/using_typescript"    
+        "guides/using_typescript"
       ]
+    },
+    // Accessibility
+    {
+      type: "category",
+      label: "Accessibility",
+      link: {
+        type: 'doc',
+        id: "accessibility",
+      },
+      items: [
+        "accessibility_conformance_report",
+      ],
     },
   ]
 };
