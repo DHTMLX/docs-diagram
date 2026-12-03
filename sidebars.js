@@ -60,10 +60,12 @@ module.exports = {
               },
               items: [
                 "api/diagram/addshape_method",
+                "api/diagram/announce_method",
                 "api/diagram/autoplace_method",
                 "api/diagram/collapseitem_method",
                 "api/diagram/destructor_method",
                 "api/diagram/expanditem_method",
+                "api/diagram/focusitem_method",
                 "api/diagram/getscrollstate_method",
                 "api/diagram/locate_method",
                 "api/diagram/paint_method",
@@ -121,6 +123,7 @@ module.exports = {
                 id: "api/overview/diagram_properties_overview",
               },
               items: [
+              	"api/diagram/arialabel_property",
               	"api/diagram/autoplacement_property",
               	"api/diagram/defaults_property",
               	"api/diagram/defaultshapetype_property",
@@ -223,6 +226,7 @@ module.exports = {
                      id: "api/diagram_editor/editor/config/overview",
                   },
                   items: [
+                    "api/diagram_editor/editor/config/arialabel_property",
                     "api/diagram_editor/editor/config/autoplacement_property",
                     "api/diagram_editor/editor/config/connectionpoints_property", // New
                     "api/diagram_editor/editor/config/defaults_property",
@@ -887,8 +891,20 @@ module.exports = {
           ],
         },
         "guides/touch_support",
-        "guides/using_typescript"    
+        "guides/using_typescript"
       ]
+    },
+    // Accessibility
+    {
+      type: "category",
+      label: "Accessibility",
+      link: {
+        type: 'doc',
+        id: "accessibility",
+      },
+      items: [
+        "accessibility_conformance_report",
+      ],
     },
   ]
 };

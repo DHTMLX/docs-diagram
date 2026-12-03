@@ -8,6 +8,8 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解编辑�
 
 形状栏是编辑器的一部分，用于渲染 Diagram 项目的预览。您可以选择所需的项目，并将它们从形状栏拖动到网格区域中。
 
+您也可以在不移动指针的情况下点击预览，或在获得焦点的预览上按 `Enter` 或 `Space` 键。该项目将被添加到可见网格区域的中间，并获得焦点和选中状态。形状栏的按键请参见[快捷键列表](guides/diagram_editor/hot_keys.md#shapebar)。
+
 :::note
 形状栏仅在以默认模式（type: `"default"`）初始化的编辑器中可用。
 :::

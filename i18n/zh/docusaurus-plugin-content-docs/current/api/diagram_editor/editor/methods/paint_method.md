@@ -10,6 +10,8 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 editor
 
 @short: 重新绘制 editor
 
+该方法还会从当前区域设置中读取工具栏和形状栏的文本，因此在编辑器创建之后调用 `setLocale()` 时，编辑器会随之更新。
+
 ### 用法 {#usage}
 
 ~~~jsx
@@ -24,3 +26,7 @@ editor.parse(data);
 
 editor.paint();
 ~~~
+
+**更新日志：** 读取当前区域设置在 v6.2 中新增
+
+**相关文章：**[本地化](guides/localization.md)

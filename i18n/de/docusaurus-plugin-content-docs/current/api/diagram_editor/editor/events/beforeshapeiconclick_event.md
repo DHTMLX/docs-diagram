@@ -23,8 +23,8 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek erfah
 
 Der Callback des Events wird mit den folgenden Parametern aufgerufen:
 
-- `iconId` - der Typ oder die ID des Symbolleisten-Steuerelements
-- `shape` - ein Objekt mit der Konfiguration des Elements
+- `iconId` - die ID des Symbolleisten-Steuerelements: einer der Werte von [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) des aktuellen Modus, oder die ID eines benutzerdefinierten Icons. Im Org-Chart-Modus kommt ein Befehl des Menüs der Form mit seiner eigenen ID: `"addPartner"`, `"addAssistant"`, `"vertical"`, `"horizontal"` oder `"remove"`
+- `shape` - ein Objekt mit der Konfiguration des Elements. Im Standardmodus ein Array der ausgewählten Elemente
 
 ### Rückgabewert {#returns}
 

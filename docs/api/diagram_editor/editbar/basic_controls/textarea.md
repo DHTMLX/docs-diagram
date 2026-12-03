@@ -32,6 +32,7 @@ description: You can explore the Textarea control of Editbar in the documentatio
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -61,6 +62,7 @@ description: You can explore the Textarea control of Editbar in the documentatio
 - `placeholder` - (optional) a tip for the textarea
 - `readOnly` - (optional) defines whether a textarea is readonly. *false* by default
 - `label` - (optional) specifies a label for the control
+- `ariaLabel` - (optional) the accessible name of the control, read by screen readers. A control with a visible `label` is named by it, so set `ariaLabel` for a control without one
 - `labelWidth` - (optional) sets the label width of the control
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 

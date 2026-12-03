@@ -19,7 +19,7 @@ DHTMLX Diagram 组件为您提供了一个编辑器，让您可以运用自己�
 - [网格区域](guides/diagram_editor/grid_area.md)
 - [编辑栏](guides/diagram_editor/editbar.md)
 
-要构建图表，您需要从形状栏中拖动所需的项目，或通过形状工具栏创建项目的副本。
+要构建图表，您需要从形状栏中拖动所需的项目、点击该项目，或通过形状工具栏创建项目的副本。
 
 您可以通过[编辑栏的侧边栏选项](guides/diagram_editor/editbar.md)调整项目的属性。为加快样式设置过程，可以使用 `Alt (Option) + Ctrl (Cmd) + С` 组合键复制某一项目的样式，然后使用 `Alt (Option) + Ctrl (Cmd) + V` 将这些样式应用到所选项目。
 

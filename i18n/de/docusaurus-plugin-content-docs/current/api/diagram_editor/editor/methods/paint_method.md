@@ -10,6 +10,8 @@ description: Erfahren Sie mehr über die paint-Methode des Editors in der Dokume
 
 @short: Zeichnet den Editor neu
 
+Die Methode liest außerdem die Texte der Toolbar und der Shapebar aus der aktuellen Locale, sodass der Editor einem nach seiner Erstellung aufgerufenen `setLocale()` folgt.
+
 ### Verwendung {#usage}
 
 ~~~jsx
@@ -24,3 +26,7 @@ editor.parse(data);
 
 editor.paint();
 ~~~
+
+**Changelog**: Lesen der aktuellen Locale wurde in v6.2 hinzugefügt
+
+**Verwandter Artikel**: [Lokalisierung](guides/localization.md)

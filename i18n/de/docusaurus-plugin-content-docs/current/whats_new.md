@@ -8,6 +8,83 @@ description: Erfahren Sie Neuigkeiten zur JavaScript-Bibliothek DHTMLX Diagram. 
 
 Wenn Sie Diagram von einer älteren Version aktualisieren, finden Sie Details unter [Migration zu einer neueren Version](migration.md).
 
+## Version 6.2 {#version-62}
+
+Veröffentlicht am `<DATE>`
+
+### Neue Funktionalität {#new-functionality}
+
+- [Barrierefreiheit](accessibility.md) in Diagram und Diagram Editor mit dem Ziel WCAG 2.2 Stufe AA, Section 508 und EN 301 549, beschrieben im [Konformitätsbericht zur Barrierefreiheit (VPAT® 2.5)](accessibility_conformance_report.md)
+- Diagram. [Tastaturnavigation](accessibility.md#diagram) in allen Modi:
+    - das Diagramm ist ein Tab-Stopp, und die Pfeiltasten bewegen den Fokus zwischen den Elementen: entlang des Baums in den Modi Organigramm und Mindmap, zum nächstgelegenen Element in Pfeilrichtung im Standard- und PERT-Modus
+    - <kbd>Home</kbd> / <kbd>End</kbd> bewegen den Fokus zum ersten / letzten Element
+    - <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> klappen Elemente aus und ein und bewegen den Fokus in Gruppen, PERT-Projekte und Swimlanes hinein und wieder heraus
+    - <kbd>Space</kbd> / <kbd>Shift</kbd>+<kbd>Space</kbd> wählen das fokussierte Element aus oder fügen es der Auswahl hinzu
+    - <kbd>F2</kbd> öffnet den [Inline-Texteditor](guides/inline_editing.md) des fokussierten Elements
+    - <kbd>Shift</kbd>+<kbd>F10</kbd>, die Kontextmenütaste oder <kbd>Alt</kbd>+<kbd>Enter</kbd> öffnen die Befehle der [Toolbar eines Elements](api/diagram/toolbar_property.md) als Menü
+- Diagram. [Screenreader-Unterstützung](accessibility.md#screen-reader-support):
+    - Shapes werden im Standard- und PERT-Modus als Liste und in den Modi Organigramm und Mindmap als Baum bereitgestellt, mit ihren Namen, Typen, Ebenen sowie dem Aufklapp- und Auswahlzustand
+    - ein fokussiertes Shape beschreibt seine Verbindungen zusammen mit den Titeln seiner Linien
+    - Gruppen, PERT-Projekte und Swimlanes werden nach ihren Kopfzeilen benannt, und der Name einer PERT-Aufgabe enthält ihre Daten und ihre Dauer
+    - die Zeilen- und Spaltenbefehle von Swimlanes werden über die Live-Region des Diagramms [angesagt](accessibility.md#announcing-dynamic-changes)
+- Diagram API. Die Möglichkeit, den zugänglichen Namen eines Diagramms festzulegen, Meldungen an Screenreader zu senden und den Tastaturfokus zu bewegen:
+    - eine neue Konfigurationseigenschaft [`ariaLabel`](api/diagram/arialabel_property.md)
+    - eine neue Methode [`announce()`](api/diagram/announce_method.md)
+    - eine neue Methode [`focusItem()`](api/diagram/focusitem_method.md)
+- Diagram API. Die Möglichkeit, einem Befehl der Toolbar eines Elements im Aktionsmenü des Elements ein Untermenü und einen Tastenkürzeltext hinzuzufügen:
+    - neue Parameter `items` und `hotkey` des Icon-Objekts der Eigenschaft [`toolbar`](api/diagram/toolbar_property.md) von Diagram
+    - neue Parameter `items` und `hotkey` des Icon-Objekts der Eigenschaft [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) von Diagram Editor
+- Diagram Editor. [Tastaturnavigation](accessibility.md#editor):
+    - <kbd>Tab</kbd> bewegt den Fokus zwischen der Toolbar, der Shapebar, dem Rasterbereich und der Editbar
+    - <kbd>Ctrl</kbd> (<kbd>Cmd</kbd>) + Pfeiltasten bewegen den Fokus und die Auswahl zwischen den Elementen des Rasterbereichs, einschließlich der Linien im Standardmodus; <kbd>Ctrl</kbd> (<kbd>Cmd</kbd>) + <kbd>Shift</kbd> + Pfeiltasten fügen Elemente zur Auswahl hinzu
+    - <kbd>Shift</kbd> + Pfeiltasten bewegen die ausgewählten Elemente um zehn Rasterschritte, und <kbd>Escape</kbd> hebt die Auswahl auf
+    - <kbd>Alt</kbd> + <kbd>Shift</kbd> + Pfeiltasten verbinden das fokussierte Shape mit dem nächstgelegenen Shape in dieser Richtung
+    - die Pfeiltasten bewegen den Fokus zwischen den Elementen der Shapebar, und <kbd>Enter</kbd> oder <kbd>Space</kbd> fügt das fokussierte Element in der Mitte des sichtbaren Rasterbereichs hinzu
+- Diagram Editor. [Zeiger-Alternativen](accessibility.md#pointer-alternatives) zum Ziehen:
+    - ein Klick auf ein Element der [Shapebar](guides/diagram_editor/shapebar.md) fügt das Shape in der Mitte des sichtbaren Rasterbereichs hinzu
+    - wenn das Connect-Icon in der Toolbar eines Shapes aktiv ist, [verbindet](guides/diagram_editor/grid_area.md#managing-lines) ein Klick auf ein anderes Shape die beiden Shapes
+- Diagram Editor. Screenreader-Unterstützung:
+    - die Toolbar, die Shapebar, der Rasterbereich und die Editbar sind benannte Bereiche, und die neue Konfigurationseigenschaft [`ariaLabel`](api/diagram_editor/editor/config/arialabel_property.md) fügt ihren Namen den Namen des Editors hinzu
+    - die Felder der Editbar werden nach ihren Beschriftungen benannt
+    - die Umschaltelemente der Toolbar-Menüs melden, ob sie aktiviert sind, und die neue Eigenschaft `isChecked` der Toolbar-[`items`](api/diagram_editor/toolbar/config/items_property.md) leistet dasselbe für benutzerdefinierte Umschaltelemente
+    - das Löschen von Elementen, das Verbinden von Shapes, das Anwenden des automatischen Layouts, das Zoomen und das Korrigieren des Rasterschritts werden [angesagt](accessibility.md#announcing-dynamic-changes)
+- [Kontrastreiche Themes](accessibility.md#highcontrastthemes). In den Themes `"contrast-light"` und `"contrast-dark"` erfüllen die Standardfarben von Shapes, Linien, Gruppen, Swimlanes und PERT-Elementen den AA-Kontrast. In jedem Theme haben die Icons zum Aus- und Einklappen, die Menü-Icons der Swimlane-Unterüberschriften und die Griffe von Linien einen Klickbereich von 24 × 24 px
+- [Lokalisierung](guides/localization.md#accessible-names) der Namen und Ansagen, die Screenreader vorlesen, über die neuen `aria_*`-Schlüssel der Locale `diagram`
+
+### Aktualisierungen {#updates}
+
+- Diagram API. Der Parameter `tooltip` des Icon-Objekts der Eigenschaft [`toolbar`](api/diagram/toolbar_property.md) von Diagram und der Eigenschaft [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) von Diagram Editor kann eine Funktion annehmen, sodass der Text einem Wechsel der Locale folgt
+- Diagram API. Das Event [`shapeIconClick`](api/diagram/shapeiconclick_event.md) wird auch ausgelöst, wenn ein Befehl im Aktionsmenü des Elements gewählt wird. Die Events [`beforeSubmenuOpen`](api/diagram/beforesubmenuopen_event.md) und [`afterSubmenuOpen`](api/diagram/aftersubmenuopen_event.md) werden auch ausgelöst, wenn die Befehle einer Swimlane-Unterüberschrift über die Tastatur geöffnet werden
+- Diagram. Die Kopfzeilen von PERT-Aufgaben, die Meilensteine und die Projektrahmen haben in den Themes light und dark einen höheren Kontrast. Siehe [PERT-Farben](guides/themes/base_themes_configuration.md#adjusting-the-look-of-tasks-in-the-pert-mode)
+- Diagram. Der Text eines Text-Shapes mit der Standardfarbe folgt der Textfarbe des Themes und ist dadurch in den dunklen Themes lesbar
+- Diagram Editor. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> öffnet den Inline-Texteditor des fokussierten Elements, wie <kbd>F2</kbd>, und gehört nicht mehr zu den [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
+- Diagram Editor. Die Texte des Editors folgen einem Aufruf von `dhx.i18n.setLocale()` nach dem Erstellen des Editors: die Toolbar und die Shapebar nach dem Aufruf der Methode [`paint()`](api/diagram_editor/editor/methods/paint_method.md), die Editbar bei der nächsten Auswahl und die Toolbar eines Elements beim Anzeigen
+- Diagram Editor. Die Shapebar-Elemente ohne eigenen Text zeigen den lokalisierten Namen des Shape-Typs, und die daraus hinzugefügten Shapes erhalten denselben Text
+- Diagram Editor. Das Zoom-Steuerelement der Toolbar besteht aus regulären Toolbar-Elementen, die mit den Pfeiltasten erreichbar sind, und jeder Editor auf einer Seite zeigt seinen eigenen Zoomwert
+- Diagram Editor. Der Sichtbarkeitsschalter einer Kopfzeile in der Editbar behält den Text "Visible" in beiden Zuständen; das Icon zeigt den Zustand
+
+### Fehlerbehebungen {#fixes}
+
+- Diagram. Behoben: ein Skriptfehler, der auftrat, wenn `diagram.js` nach `suite.js` oder nach einem anderen Skript geladen wurde, das `dhx.i18n` definiert
+- Diagram. Behoben: das Menü der Swimlane-Unterüberschriften und die Standardtexte neuer Swimlane-Zellen und Linientitel blieben auf Englisch, wenn die Locale `diagram` vor dem Laden der Bibliothek definiert wurde
+- Diagram. Behoben: ein Skriptfehler, der beim Drücken von <kbd>Escape</kbd> oder bei einem Klick auf die Seite auftrat, während kein Inline-Editor geöffnet war
+- Diagram. Behoben: der Inline-Editor blieb geöffnet, nachdem das Diagramm zerstört wurde
+- Diagram. Behoben: Linien, die mit den Elementen einer eingeklappten Gruppe verbunden sind, wurden angezeigt
+- Diagram. Behoben: ein PERT-Diagramm wurde nicht gerendert, wenn es ein mit `open: false` geladenes Projekt enthielt
+- Diagram Editor. Behoben: die Methode `destructor()` zerstörte das Diagramm zweimal und ließ das Kontextmenü und die Event-Listener des Editors im Speicher
+- Diagram Editor. Behoben: die Shapebar, die Tooltips der Toolbar eines Elements und das Menü der Organigramm-Karten blieben auf Englisch, wenn die Locale `diagram` vor dem Laden der Bibliothek definiert wurde
+- Diagram Editor. Behoben: der Ablageindikator wurde angezeigt, wenn ein Shape über eine eingeklappte Gruppe gezogen wurde, die es nicht aufnimmt
+- Diagram Editor. Behoben: nach einem Klick auf einen Verbindungspunkt ohne Ziehen wurde eine Linie der Länge null hinzugefügt
+- Diagram Editor. Behoben: ein Skriptfehler, der beim Hinzufügen eines Titels zu einer Linie auftrat, die ohne Klick auf sie ausgewählt wurde
+- Diagram Editor. Behoben: die Toolbar einer ausgewählten Linie verdeckte die Griffe der Linie
+- Diagram Editor. Behoben: die Segmentgriffe einer Linie waren aus der Mitte ihrer Segmente verschoben
+- Diagram Editor. Behoben: die Seite scrollte, während die ausgewählten Elemente mit den Pfeiltasten verschoben wurden
+- Diagram Editor. Behoben: die Hotkeys des Editors funktionierten nicht mehr, nachdem <kbd>Ctrl</kbd>+<kbd>Enter</kbd> bei ausgewählter Linie gedrückt wurde
+- Diagram Editor. Behoben: die eingeklappten Standardabschnitte der Shapebar öffneten sich nach einem Wechsel der Locale erneut
+- Diagram Editor. Behoben: das Feld Grid step behielt einen Wert unterhalb des Minimums oder einen leeren Wert
+- Diagram Editor. Behoben: der Zoomwert wurde in einem anderen Editor angezeigt, wenn sich zwei Editoren auf einer Seite befanden
+- Diagram Editor. Behoben: das Menü Theme markierte das aktuelle Theme nicht, wenn das Theme mit `dhx.setTheme()` festgelegt wurde
+
 ## Version 6.1.7 {#version-617}
 
 Veröffentlicht am 5. August 2026

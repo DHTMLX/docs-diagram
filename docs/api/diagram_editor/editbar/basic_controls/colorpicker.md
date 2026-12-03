@@ -36,6 +36,7 @@ description: You can explore the Colorpicker control of Editbar in the documenta
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -69,6 +70,7 @@ description: You can explore the Colorpicker control of Editbar in the documenta
 - `pickerOnly` - (optional) defines whether Colorpicker is shown only in the picker mode. *false* by default
 - `placeholder` - (optional) a tip for the input
 - `label` - (optional) specifies a label for a control
+- `ariaLabel` - (optional) the accessible name of the control, read by screen readers. A control with a visible `label` is named by it, so set `ariaLabel` for a control without one
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 - `labelWidth` - (optional) sets the width of the label of a control
 

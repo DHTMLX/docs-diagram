@@ -22,6 +22,7 @@ description: Entdecken Sie das Toggle-Steuerelement der Editbar in der Dokumenta
     full?: boolean, // Standardmäßig false
 
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -52,6 +53,7 @@ Das Steuerelement kann sowohl mit dem *boolean*-Wert als auch mit dem *string*-W
 - `disabled` - (optional) legt fest, ob ein Steuerelement aktiviert (*false*) oder deaktiviert (*true*) ist. Standardmäßig *false*
 - `full` - (optional) legt fest, ob der Toggle auf die durch die Eigenschaft `width` festgelegte Breite erweitert wird. Standardmäßig *false*
 - `text` - (optional) legt den Text innerhalb des Toggles fest. Wenn zusammen mit der Eigenschaft `offText` initialisiert, wird der angegebene Text im ausgewählten (gedrückten) Zustand angezeigt
+- `ariaLabel` - (optional) der zugängliche Name des Toggles, der von Screenreadern vorgelesen wird. Ein Toggle wird nach seinem `text` benannt; legen Sie `ariaLabel` daher fest, wenn ein Toggle nur ein Icon anzeigt. Der Name ändert sich nicht mit dem gedrückten Zustand
 - `offText` - (optional) legt den Text fest, der im nicht ausgewählten (nicht gedrückten) Zustand des Toggles angezeigt wird
 - `icon` - (optional) legt die CSS-Klasse eines Icons fest, das innerhalb des Toggles angezeigt wird. Wenn zusammen mit der Eigenschaft `offIcon` initialisiert, werden die angegebenen CSS-Klassen der Icons im ausgewählten (gedrückten) Zustand des Toggles angezeigt
 - `offIcon` - (optional) legt die CSS-Klasse eines Icons fest, das im nicht ausgewählten (nicht gedrückten) Zustand des Toggles angezeigt wird
@@ -91,7 +93,7 @@ Beachten Sie, dass wir dringend davon abraten, die Service-Eigenschaften und -Me
 
 ## Beispiel {#example}
 
-~~~jsx {7-14} title="Anwenden des booleschen Werts für einen Toggle"
+~~~jsx {7-13} title="Anwenden des booleschen Werts für einen Toggle"
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
      view: {
@@ -103,8 +105,7 @@ const editor = new dhx.DiagramEditor("editor_container", {
                         key: ["header", "enable"],
                         icon: "dxi dxi-eye",
                         offIcon: "dxi dxi-eye-off",
-                        text: "Visible",
-                        offText: "Invisible"
+                        text: "Visible"
                     }
                 ]
             }

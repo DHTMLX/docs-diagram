@@ -27,6 +27,7 @@ description: You can explore the Checkbox control of Editbar in the documentatio
     padding?: string | number,
 
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -55,6 +56,7 @@ The control can be used both with the *boolean* value and the *string* one, if t
 - `width` - (optional) the width of a control. `"content"` by default
 - `padding` - (optional) sets padding between a cell and a border of a Checkbox control
 - `label` - (optional) specifies a label for a control
+- `ariaLabel` - (optional) the accessible name of the control, read by screen readers. A checkbox is named by its `label`, otherwise by its `text`, so set `ariaLabel` for a checkbox with neither
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 - `labelWidth` - (optional) sets the width of the label of a control
 

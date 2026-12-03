@@ -6,7 +6,7 @@ description: You can learn about inline editing in the documentation of the DHTM
 
 # Inline editing
 
-Inline editing lets you edit the text content of a diagram item by double-clicking on it. You can edit the items both in the diagram and in the editor.
+Inline editing lets you edit the text content of a diagram item by double-clicking on it or by pressing `F2` on the focused item. You can edit the items both in the diagram and in the editor.
 
 Inline editing for Lines is enabled only in the default mode of Diagram.
 
@@ -110,11 +110,14 @@ The inline text editor supports the following keyboard shortcuts:
 
 | Hotkey | Description |
 |--------|-------------|
-| `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Opens the inline text editor for the selected element. Works as an alternative to double-clicking. Applicable only to shapes with an editable `text` property. |
+| `F2` | Opens the inline text editor of the focused item, both in the diagram and in the editor. Works as an alternative to double-clicking. Applicable only to items with editable text. |
+| `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Opens the inline text editor of the focused item in the editor, as `F2` does. |
 | `Shift+Enter` | Inserts a line break (`\n`) while keeping the editor open. |
 | `Delete` (`Del`), `Backspace` | Deletes the character at the cursor position. Does not delete the element itself. |
-| `Enter` | Confirms the current text and closes the editor. Because the editor applies changes dynamically as you type, pressing Enter marks a successful completion of editing. |
-| `Escape` | Discards all unsaved changes and closes the editor, restoring the element's text to the value it had before editing began. |
+| `Enter` | Confirms the current text and closes the editor. Because the editor applies changes dynamically as you type, pressing Enter marks a successful completion of editing. Focus returns to the edited item, and from a line title to its line. |
+| `Escape` | Discards all unsaved changes and closes the editor, restoring the element's text to the value it had before editing began. Focus returns to the edited item, and from a line title to its line. |
+
+`F2` opens the first text that the focused item shows: the text of a shape, the title of an image card, the header of a group or swimlane, or, in the default mode of the editor, the first title of a focused line.
 
 ## API events
 

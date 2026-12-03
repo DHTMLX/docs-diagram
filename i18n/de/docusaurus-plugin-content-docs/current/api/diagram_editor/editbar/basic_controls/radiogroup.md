@@ -36,6 +36,7 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek könn
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // standardmäßig "top"
 
@@ -86,6 +87,7 @@ Konfigurationsobjekt eines Radiobuttons innerhalb von RadioGroup:
 - `width` - (optional) die Breite eines Steuerelements. Standardmäßig `"content"`
 - `padding` - (optional) legt den Abstand zwischen einer Zelle und dem Rand eines RadioGroup-Steuerelements fest
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name der Gruppe, der von Screenreadern vorgelesen wird. Eine Gruppe mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für eine Gruppe ohne Label fest
 - `labelWidth` - (optional) legt die Label-Breite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

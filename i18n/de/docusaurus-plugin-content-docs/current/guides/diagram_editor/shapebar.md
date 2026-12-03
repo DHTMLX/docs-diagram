@@ -8,6 +8,8 @@ description: In der Dokumentation der DHTMLX-JavaScript-Diagram-Bibliothek erfah
 
 Die Shapebar ist ein Teil des Editors, der Vorschauen von Diagram-Elementen anzeigt. Sie können die gewünschten Elemente auswählen und sie von der Shapebar in den Grid-Bereich ziehen.
 
+Sie können außerdem auf eine Vorschau klicken, ohne den Zeiger zu bewegen, oder `Enter` oder `Space` auf einer fokussierten Vorschau drücken. Das Element wird in der Mitte des sichtbaren Grid-Bereichs hinzugefügt, erhält den Fokus und wird ausgewählt. Die Tasten der Shapebar finden Sie in der [Hotkey-Liste](guides/diagram_editor/hot_keys.md#shapebar).
+
 :::note
 Die Shapebar ist nur im Editor verfügbar, der im Standardmodus initialisiert wurde (type: `"default"`).
 :::

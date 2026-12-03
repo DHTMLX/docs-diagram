@@ -29,6 +29,7 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek könn
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // standardmäßig "top"
 
@@ -68,6 +69,7 @@ Konfigurationsobjekt einer Option innerhalb von Select:
 - `padding` - (optional) legt den Abstand zwischen einer Zelle und dem Rand eines Select-Steuerelements fest
 - `icon` - (optional) die CSS-Klasse eines [Icons](https://docs.dhtmlx.com/suite/helpers/icon/) aus der verwendeten Icon-Schriftart
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelWidth` - (optional) legt die Label-Breite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

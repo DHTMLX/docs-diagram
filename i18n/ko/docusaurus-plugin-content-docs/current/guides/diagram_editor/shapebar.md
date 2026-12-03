@@ -8,6 +8,8 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 에디터의
 
 Shapebar는 Diagram 항목의 미리보기를 렌더링하는 에디터의 일부입니다. 필요한 항목을 선택하여 shapebar에서 그리드 영역으로 드래그할 수 있습니다.
 
+포인터를 움직이지 않고 미리보기를 클릭하거나, 포커스된 미리보기에서 `Enter` 또는 `Space`를 눌러도 항목을 추가할 수 있습니다. 항목은 보이는 그리드 영역의 가운데에 추가되고, 포커스를 받아 선택됩니다. shapebar의 단축키는 [단축키 목록](guides/diagram_editor/hot_keys.md#shapebar)을 참고하세요.
+
 :::note
 Shapebar는 기본 모드(type: `"default"`)로 초기화된 에디터에서만 사용할 수 있습니다.
 :::

@@ -38,6 +38,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 
     // 当 `wrap:true` 时，请查看 Fieldset 的 label 属性
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 默认为 "top"
 
@@ -81,6 +82,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 - `height` -（可选）控件的高度。默认为 `"content"`
 - `padding` -（可选）设置单元格与 Avatar 控件边框之间的内边距
 - `label` -（可选）为控件指定标签
+- `ariaLabel` -（可选）上传控件的无障碍名称，供屏幕阅读器播报。带有可见 `label` 的控件以该标签命名，因此请为没有标签的控件设置 `ariaLabel`
 - `labelWidth` -（可选）设置控件标签的宽度
 - `labelPosition` -（可选）定义标签的位置：`"left"` | `"top"`。默认为 `"top"`
 - `accept` -（可选）允许指定所选文件的类型/扩展名。默认为 *"image/*"*。[查看详情](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept)

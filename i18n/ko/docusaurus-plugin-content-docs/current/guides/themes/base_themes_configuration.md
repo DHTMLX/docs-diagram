@@ -163,9 +163,43 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 테마를 �
 [PERT 차트 모드의 Diagram](/#diagram-in-the-pert-mode)에서 작업의 모양은 `--dhx-shape-pert-header-background` CSS 변수로 정의됩니다. 이 변수는 [기본](guides/themes.md#light-theme-default) 테마에서 다음과 같이 지정됩니다.
 
 ~~~jsx
---dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #4672FA);
 ~~~
 
 - PERT 차트 모드의 Diagram이 DHTMLX Gantt와 함께 사용되는 경우, Gantt 차트의 현재 색상 구성표가 Diagram 작업에 적용됩니다
-- Diagram이 단독으로 사용되는 경우, 위에서 언급한 CSS 변수는 기본값인 `#537CFA`로 설정됩니다
+- Diagram이 단독으로 사용되는 경우, 위에서 언급한 CSS 변수는 기본값인 `#4672FA`로 설정됩니다
+
+다른 PERT 색상은 다음 CSS 변수로 정의됩니다.
+
+- `--dhx-shape-pert-milestone-background` - 마일스톤의 배경색이며, 기본값은 `#C550EC`입니다
+- `--dhx-pert-link-color` - 링크의 색상이며, 기본값은 `#555D63`입니다
+- `--dhx-pert-project-border-color` - 기본 `stroke`를 사용하는 프로젝트 테두리이며, 기본값은 `#20B56D`입니다(다크 테마에서는 `#20B56DB3`)
+
+각 테마의 값은 [기본 제공 테마](guides/themes.md) 문서에 나열되어 있습니다.
+
+## 다이어그램 항목 색상 조정 {#adjusting-the-colors-of-diagram-items}
+
+다이어그램 항목의 기본 색상은 CSS 변수로 정의됩니다. 다음 변수는 모든 테마에 적용됩니다.
+
+- `--dhx-diagram-border-color` - 기본 `stroke`를 사용하는 그룹, 스윔레인, 스윔레인 셀의 윤곽선(`#B8C6D6`)
+- `--dhx-diagram-card-border-color` - 조직도 모드에서 선택되지 않은 카드의 테두리
+- `--dhx-diagram-toggle-icon-color` - 조직도 및 마인드맵 모드에서 도형의 펼치기/접기 아이콘
+- `--dhx-pert-project-border-color` - 기본 `stroke`를 사용하는 PERT 프로젝트의 테두리
+- `--dhx-diagram-editbar-field-border-color` - editbar 필드의 경계선
+
+`"contrast-light"` 및 `"contrast-dark"` 테마에서는 다음 변수도 기본 색상으로 그려진 항목의 색상을 다시 지정합니다.
+
+- `--dhx-diagram-border-color` - 기본 `stroke`를 사용하는 플로우 도형의 윤곽선(`#B8C6D6`)
+- `--dhx-diagram-line-color` - 기본 `stroke`를 사용하는 조직도 및 마인드맵 모드의 선(`#CCC`)
+- `--dhx-pert-link-color` - 기본 `stroke`를 사용하는 PERT 링크(`#555D63`)
+
+기본 색상과의 일치는 정확하며 대소문자를 구분합니다. `#ccc`처럼 다른 방식으로 작성된 색상은 그대로 유지됩니다. 데이터를 통해 설정되어 기본값과 다른 색상도 그대로 유지됩니다.
+
+~~~html
+<style>
+    [data-dhx-theme='light'] {
+        --dhx-diagram-border-color: #6B85A3;
+    }
+</style>
+~~~
 
