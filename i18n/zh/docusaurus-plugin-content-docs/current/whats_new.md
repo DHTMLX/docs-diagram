@@ -8,6 +8,16 @@ description: 您可以在此了解 DHTMLX JavaScript Diagram 库的最新资讯�
 
 如果您正在将 Diagram 从旧版本升级，请查看 [迁移到新版本](migration.md) 了解详细信息。
 
+## 版本 6.1.8 {#version-618}
+
+2026 年 12 月 7 日发布
+
+### 修复 {#fixes}
+
+- Diagram Editor。修复了无法使用旋转图标旋转组内形状的问题
+- Diagram Editor。修复了包含特殊字符的快捷键（例如 `"Ctrl++"`、`"Ctrl+-"` 或 `"+"`）不起作用的问题
+- Diagram。修复了将组内的某个形状旋转 360° 后，形状之间的连接线被绘制两次的问题
+
 ## 版本 6.1.7 {#version-617}
 
 2026 年 8 月 5 日发布
