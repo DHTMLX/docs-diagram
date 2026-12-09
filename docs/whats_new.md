@@ -36,28 +36,28 @@ Released on `<DATE>`
     - new `items` and `hotkey` parameters of the icon object of the [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) property of Diagram Editor
 - Diagram Editor. [Keyboard navigation](accessibility.md#editor):
     - <kbd>Tab</kbd> moves the focus between the Toolbar, the Shapebar, the grid area and the Editbar
-    - <kbd>Ctrl</kbd> (<kbd>Cmd</kbd>) + arrow keys move the focus and the selection between items of the grid area, including lines in the default mode; <kbd>Ctrl</kbd> (<kbd>Cmd</kbd>) + <kbd>Shift</kbd> + arrow keys add items to the selection
-    - <kbd>Shift</kbd> + arrow keys move the selected items by ten grid steps, and <kbd>Escape</kbd> clears the selection
-    - <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow keys connect the focused shape to the nearest shape in that direction
-    - the arrow keys move the focus between the items of the Shapebar, and <kbd>Enter</kbd> or <kbd>Space</kbd> adds the focused item in the middle of the visible grid area
+    - <kbd>Ctrl</kbd>+arrow keys (<kbd>Cmd</kbd>+arrow keys on macOS) move the focus and the selection between items of the grid area, including lines in the default mode; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrow keys (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+arrow keys on macOS) add items to the selection
+    - <kbd>Shift</kbd>+arrow keys move the selected items by ten grid steps, and <kbd>Escape</kbd> clears the selection
+    - <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrow keys connect the focused shape to the nearest shape in that direction
+    - the arrow keys move the focus between the items of the Shapebar, and <kbd>Enter</kbd> or <kbd>Space</kbd> adds the focused item to the middle of the visible grid area
 - Diagram Editor. [Pointer alternatives](accessibility.md#pointer-alternatives) to dragging:
-    - a click on a [Shapebar](guides/diagram_editor/shapebar.md) item adds the shape in the middle of the visible grid area
+    - a click on a [Shapebar](guides/diagram_editor/shapebar.md) item adds the item to the middle of the visible grid area
     - when the Connect icon of the toolbar of a shape is on, a click on another shape [connects the two shapes](guides/diagram_editor/grid_area.md#managing-lines)
 - Diagram Editor. Screen-reader support:
     - the Toolbar, the Shapebar, the grid area and the Editbar are named regions, and the new [`ariaLabel`](api/diagram_editor/editor/config/arialabel_property.md) configuration property adds the name of the editor to them
     - the fields of the Editbar are named by their labels
     - the toggle items of the Toolbar menus report whether they are checked, and the new `isChecked` property of the Toolbar [`items`](api/diagram_editor/toolbar/config/items_property.md) does the same for custom toggles
     - deleting items, connecting shapes, applying the auto layout, zooming and correcting the grid step are [announced](accessibility.md#announcing-dynamic-changes)
-- [High-contrast themes](accessibility.md#highcontrastthemes). In the `"contrast-light"` and `"contrast-dark"` themes the default colors of shapes, lines, groups, swimlanes and PERT items meet the AA contrast. In every theme, the expand/collapse icons, the menu icons of swimlane subheaders and the grips of lines have a 24 × 24 px click area
-- [Localization](guides/localization.md#accessible-names) of the names and the announcements read by screen readers through the new `aria_*` keys of the `diagram` locale
+- [High-contrast themes](accessibility.md#highcontrastthemes). In the `"contrast-light"` and `"contrast-dark"` themes the default colors of shapes, lines, groups, swimlanes and PERT items meet the WCAG AA contrast requirements. In every theme, the expand/collapse icons, the menu icons of swimlane subheaders and the grips of lines have a 24 × 24 px click area
+- [Localization](guides/localization.md#accessible-names) of the accessible names and screen-reader announcements through the new `aria_*` keys of the `diagram` locale
 
 ### Updates
 
 - Diagram API. The `tooltip` parameter of the icon object of the [`toolbar`](api/diagram/toolbar_property.md) property of Diagram and of the [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) property of Diagram Editor can take a function, so that the text follows a change of the locale
-- Diagram API. The [`shapeIconClick`](api/diagram/shapeiconclick_event.md) event fires also when a command is chosen in the item actions menu. The [`beforeSubmenuOpen`](api/diagram/beforesubmenuopen_event.md) and [`afterSubmenuOpen`](api/diagram/aftersubmenuopen_event.md) events fire also when the commands of a swimlane subheader are opened from the keyboard
+- Diagram API. The [`shapeIconClick`](api/diagram/shapeiconclick_event.md) event also fires when a command is chosen in the item actions menu. The [`beforeSubmenuOpen`](api/diagram/beforesubmenuopen_event.md) and [`afterSubmenuOpen`](api/diagram/aftersubmenuopen_event.md) events also fire when the commands of a swimlane subheader are opened from the keyboard
 - Diagram. The PERT task headers, milestones and project frames have a higher contrast in the light and dark themes. Check the [PERT colors](guides/themes/base_themes_configuration.md#adjusting-the-look-of-tasks-in-the-pert-mode)
 - Diagram. The text of a text shape with the default color follows the text color of the theme, so it is readable in the dark themes
-- Diagram Editor. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> opens the inline text editor of the focused item, as <kbd>F2</kbd> does, and is no longer one of the [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
+- Diagram Editor. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on macOS) opens the inline text editor of the focused item, as <kbd>F2</kbd> does, and is no longer one of the [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - Diagram Editor. The texts of the editor follow `dhx.i18n.setLocale()` called after the editor is created: the Toolbar and the Shapebar after the [`paint()`](api/diagram_editor/editor/methods/paint_method.md) method is called, the Editbar at the next selection, and the toolbar of an item when it is shown
 - Diagram Editor. The Shapebar items without their own text show the localized name of the shape type, and the shapes added from them take the same text
 - Diagram Editor. The zoom control of the Toolbar consists of regular Toolbar items reached with the arrow keys, and each editor on a page shows its own zoom value
@@ -73,13 +73,13 @@ Released on `<DATE>`
 - Diagram. Fixed a PERT chart not being rendered when it contained a project loaded with `open: false`
 - Diagram Editor. Fixed the `destructor()` method destroying the diagram twice and leaving the context menu and the event listeners of the editor in memory
 - Diagram Editor. Fixed the Shapebar, the tooltips of the toolbar of an item and the menu of org chart cards staying in English when the `diagram` locale was defined before the library was loaded
-- Diagram Editor. Fixed the drop indicator shown when a shape was dragged over a collapsed group, which doesn't accept it
+- Diagram Editor. Fixed the drop indicator being shown when a shape was dragged over a collapsed group, which doesn't accept drops
 - Diagram Editor. Fixed a line of zero length being added after a click on a connection point without dragging
-- Diagram Editor. Fixed a script error that occurred on adding a title to a line selected without a click on it
+- Diagram Editor. Fixed a script error that occurred on adding a title to a line that was selected without clicking it, for example from the keyboard
 - Diagram Editor. Fixed the toolbar of a selected line covering the grips of the line
 - Diagram Editor. Fixed the slide handles of a line being shifted from the middle of their segments
-- Diagram Editor. Fixed the page scrolling while the selected items were moved with the arrow keys
-- Diagram Editor. Fixed the hotkeys of the editor stopping working after <kbd>Ctrl</kbd>+<kbd>Enter</kbd> was pressed with a line selected
+- Diagram Editor. Fixed the page being scrolled when the selected items were moved with the arrow keys
+- Diagram Editor. Fixed the issue where the editor hotkeys stopped working after <kbd>Ctrl</kbd>+<kbd>Enter</kbd> was pressed while a line was selected
 - Diagram Editor. Fixed the collapsed default sections of the Shapebar opening again after the locale was changed
 - Diagram Editor. Fixed the Grid step field keeping a value below the minimum or an empty value
 - Diagram Editor. Fixed the zoom value being shown in another editor when a page had two editors
