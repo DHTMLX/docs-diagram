@@ -53,12 +53,12 @@ properties: {
 
 개별 Diagram 요소 그룹에 대해 Editbar 컨트롤을 구성할 수도 있습니다. 그룹을 구성하기 위한 서비스 속성은 다음과 같습니다:
 
-- [`$default`](guides/diagram_editor/editbar.md#configure-editbar-for-the-grid-area) - 요소가 선택되지 않았거나 둘 이상의 요소가 선택된 경우 Editbar 컨트롤을 구성할 수 있습니다
-- [`$shape`](guides/diagram_editor/editbar.md#configure-editbar-for-shapes) - 사용자 지정 도형을 포함한 모든 도형에 대해 Editbar 컨트롤을 구성할 수 있습니다
-- [`$group`](guides/diagram_editor/editbar.md#configure-editbar-for-group-elements) - "group" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
-- [`$swimlane`](guides/diagram_editor/editbar.md#configure-editbar-for-swimlanes) - "swimlane" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
-- [`$line`](guides/diagram_editor/editbar.md#configure-editbar-for-lines) - "line" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
-- [`$lineTitle`](guides/diagram_editor/editbar.md#configure-editbar-for-line-titles) - "lineTitle" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
+- [`$default`](guides/diagram_editor/editbar.md#configuring-editbar-for-the-grid-area) - 요소가 선택되지 않았거나 둘 이상의 요소가 선택된 경우 Editbar 컨트롤을 구성할 수 있습니다
+- [`$shape`](guides/diagram_editor/editbar.md#configuring-editbar-for-shapes) - 사용자 지정 도형을 포함한 모든 도형에 대해 Editbar 컨트롤을 구성할 수 있습니다
+- [`$group`](guides/diagram_editor/editbar.md#configuring-editbar-for-group-elements) - "group" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
+- [`$swimlane`](guides/diagram_editor/editbar.md#configuring-editbar-for-swimlanes) - "swimlane" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
+- [`$line`](guides/diagram_editor/editbar.md#configuring-editbar-for-lines) - "line" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
+- [`$lineTitle`](guides/diagram_editor/editbar.md#configuring-editbar-for-line-titles) - "lineTitle" 유형을 가진 모든 요소에 대해 Editbar 컨트롤을 구성할 수 있습니다
 
 ~~~jsx
 properties: {

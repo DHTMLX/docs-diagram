@@ -51,14 +51,14 @@ properties: {
 }
 ~~~
 
-Sie können Editbar-Steuerelemente auch für eine bestimmte Gruppe von Diagram-Elementen konfigurieren. Zur Konfiguration von Gruppen stehen die folgenden Diensteigenschaften zur Verfügung:
+Sie können Editbar-Steuerelemente auch für eine bestimmte Gruppe von Diagram-Elementen konfigurieren. Es stehen die folgenden Gruppen zur Verfügung:
 
-- [`$default`](guides/diagram_editor/editbar.md#configure-editbar-for-the-grid-area) - ermöglicht die Konfiguration von Editbar-Steuerelementen, wenn keine Elemente ausgewählt sind oder mehr als ein Element ausgewählt ist
-- [`$shape`](guides/diagram_editor/editbar.md#configure-editbar-for-shapes) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Formen, einschließlich benutzerdefinierter Formen
-- [`$group`](guides/diagram_editor/editbar.md#configure-editbar-for-group-elements) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "group"
-- [`$swimlane`](guides/diagram_editor/editbar.md#configure-editbar-for-swimlanes) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "swimlane"
-- [`$line`](guides/diagram_editor/editbar.md#configure-editbar-for-lines) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "line"
-- [`$lineTitle`](guides/diagram_editor/editbar.md#configure-editbar-for-line-titles) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "lineTitle"
+- [`$default`](guides/diagram_editor/editbar.md#configuring-editbar-for-the-grid-area) - ermöglicht die Konfiguration von Editbar-Steuerelementen, wenn keine Elemente ausgewählt sind oder mehr als ein Element ausgewählt ist
+- [`$shape`](guides/diagram_editor/editbar.md#configuring-editbar-for-shapes) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Formen, einschließlich benutzerdefinierter Formen
+- [`$group`](guides/diagram_editor/editbar.md#configuring-editbar-for-group-elements) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "group"
+- [`$swimlane`](guides/diagram_editor/editbar.md#configuring-editbar-for-swimlanes) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "swimlane"
+- [`$line`](guides/diagram_editor/editbar.md#configuring-editbar-for-lines) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "line"
+- [`$lineTitle`](guides/diagram_editor/editbar.md#configuring-editbar-for-line-titles) - ermöglicht die Konfiguration von Editbar-Steuerelementen für alle Elemente vom Typ "lineTitle"
 
 ~~~jsx
 properties: {
