@@ -53,12 +53,12 @@ properties: {
 
 您还可以为一组 Diagram 元素配置 Editbar 控件。以下服务属性可用于配置元素组：
 
-- [`$default`](guides/diagram_editor/editbar.md#configure-editbar-for-the-grid-area) - 允许在未选择任何元素或选择了多个元素时配置 Editbar 控件
-- [`$shape`](guides/diagram_editor/editbar.md#configure-editbar-for-shapes) - 允许为所有形状（包括自定义形状）配置 Editbar 控件
-- [`$group`](guides/diagram_editor/editbar.md#configure-editbar-for-group-elements) - 允许为所有 "group" 类型的元素配置 Editbar 控件
-- [`$swimlane`](guides/diagram_editor/editbar.md#configure-editbar-for-swimlanes) - 允许为所有 "swimlane" 类型的元素配置 Editbar 控件
-- [`$line`](guides/diagram_editor/editbar.md#configure-editbar-for-lines) - 允许为所有 "line" 类型的元素配置 Editbar 控件
-- [`$lineTitle`](guides/diagram_editor/editbar.md#configure-editbar-for-line-titles) - 允许为所有 "lineTitle" 类型的元素配置 Editbar 控件
+- [`$default`](guides/diagram_editor/editbar.md#configuring-editbar-for-the-grid-area) - 允许在未选择任何元素或选择了多个元素时配置 Editbar 控件
+- [`$shape`](guides/diagram_editor/editbar.md#configuring-editbar-for-shapes) - 允许为所有形状（包括自定义形状）配置 Editbar 控件
+- [`$group`](guides/diagram_editor/editbar.md#configuring-editbar-for-group-elements) - 允许为所有 "group" 类型的元素配置 Editbar 控件
+- [`$swimlane`](guides/diagram_editor/editbar.md#configuring-editbar-for-swimlanes) - 允许为所有 "swimlane" 类型的元素配置 Editbar 控件
+- [`$line`](guides/diagram_editor/editbar.md#configuring-editbar-for-lines) - 允许为所有 "line" 类型的元素配置 Editbar 控件
+- [`$lineTitle`](guides/diagram_editor/editbar.md#configuring-editbar-for-line-titles) - 允许为所有 "lineTitle" 类型的元素配置 Editbar 控件
 
 ~~~jsx
 properties: {

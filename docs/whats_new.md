@@ -85,6 +85,16 @@ Released on `<DATE>`
 - Diagram Editor. Fixed the zoom value being shown in another editor when a page had two editors
 - Diagram Editor. Fixed the Theme menu not checking the current theme when the theme was set with `dhx.setTheme()`
 
+## Version 6.1.8
+
+Released on December 7, 2026
+
+### Fixes
+
+- Diagram Editor. Fixed the issue where shapes inside a group could not be rotated with the rotate icon
+- Diagram Editor. Fixed the issue where hotkeys with special characters, such as `"Ctrl++"`, `"Ctrl+-"` or `"+"`, did not work
+- Diagram. Fixed the issue where a connector line between shapes in a group was drawn twice after one of the shapes was rotated to 360°
+
 ## Version 6.1.7
 
 Released on August 5, 2026

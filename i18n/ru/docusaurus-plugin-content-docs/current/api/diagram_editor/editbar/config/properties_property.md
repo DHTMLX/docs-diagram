@@ -51,14 +51,14 @@ properties: {
 }
 ~~~
 
-Вы также можете настроить элементы управления Editbar для отдельной группы элементов Diagram. Для настройки групп предусмотрены следующие служебные свойства:
+Вы также можете настроить элементы управления Editbar для отдельной группы элементов Diagram. Доступны следующие группы:
 
-- [`$default`](guides/diagram_editor/editbar.md#configure-editbar-for-the-grid-area) - позволяет настраивать элементы управления Editbar, если не выбран ни один элемент или выбрано несколько элементов
-- [`$shape`](guides/diagram_editor/editbar.md#configure-editbar-for-shapes) - позволяет настраивать элементы управления Editbar для всех фигур, включая пользовательские
-- [`$group`](guides/diagram_editor/editbar.md#configure-editbar-for-group-elements) - позволяет настраивать элементы управления Editbar для всех элементов с типом "group"
-- [`$swimlane`](guides/diagram_editor/editbar.md#configure-editbar-for-swimlanes) - позволяет настраивать элементы управления Editbar для всех элементов с типом "swimlane"
-- [`$line`](guides/diagram_editor/editbar.md#configure-editbar-for-lines) - позволяет настраивать элементы управления Editbar для всех элементов с типом "line"
-- [`$lineTitle`](guides/diagram_editor/editbar.md#configure-editbar-for-line-titles) - позволяет настраивать элементы управления Editbar для всех элементов с типом "lineTitle"
+- [`$default`](guides/diagram_editor/editbar.md#configuring-editbar-for-the-grid-area) - позволяет настраивать элементы управления Editbar, если не выбран ни один элемент или выбрано несколько элементов
+- [`$shape`](guides/diagram_editor/editbar.md#configuring-editbar-for-shapes) - позволяет настраивать элементы управления Editbar для всех фигур, включая пользовательские
+- [`$group`](guides/diagram_editor/editbar.md#configuring-editbar-for-group-elements) - позволяет настраивать элементы управления Editbar для всех элементов с типом "group"
+- [`$swimlane`](guides/diagram_editor/editbar.md#configuring-editbar-for-swimlanes) - позволяет настраивать элементы управления Editbar для всех элементов с типом "swimlane"
+- [`$line`](guides/diagram_editor/editbar.md#configuring-editbar-for-lines) - позволяет настраивать элементы управления Editbar для всех элементов с типом "line"
+- [`$lineTitle`](guides/diagram_editor/editbar.md#configuring-editbar-for-line-titles) - позволяет настраивать элементы управления Editbar для всех элементов с типом "lineTitle"
 
 ~~~jsx
 properties: {
