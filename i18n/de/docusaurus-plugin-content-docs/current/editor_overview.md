@@ -19,7 +19,7 @@ Die Oberfläche des im Standardmodus initialisierten Editors besteht aus vier Fu
 - [grid area](guides/diagram_editor/grid_area.md)
 - [editbar](guides/diagram_editor/editbar.md)
 
-Um ein Diagramm zu erstellen, müssen Sie entweder die benötigten Elemente aus der shapebar ziehen oder über die shape toolbar eine Kopie der Elemente erstellen.
+Um ein Diagramm zu erstellen, müssen Sie entweder die benötigten Elemente aus der shapebar ziehen, dort darauf klicken oder über die shape toolbar eine Kopie der Elemente erstellen.
 
 Sie können die Attribute der Elemente über die [Sidebar-Optionen der editbar](guides/diagram_editor/editbar.md) anpassen. Um den Gestaltungsprozess zu beschleunigen, verwenden Sie die Tastenkombination `Alt (Option) + Ctrl (Cmd) + С`, um die Stile eines Elements zu kopieren, und `Alt (Option) + Ctrl (Cmd) + V`, um diese Stile auf die ausgewählten Elemente anzuwenden.
 

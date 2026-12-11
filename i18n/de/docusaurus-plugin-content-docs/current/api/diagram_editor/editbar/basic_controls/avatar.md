@@ -38,6 +38,7 @@ description: Entdecken Sie das Avatar-Steuerelement von Editbar in der Dokumenta
 
     // bei `wrap:true` die Label-Eigenschaften für das Fieldset beachten
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // standardmäßig "top"
 
@@ -81,6 +82,7 @@ Beachten Sie beim Laden eines Bildes und dem Senden an den Server über die Eige
 - `height` - (optional) die Höhe eines Steuerelements. Standardmäßig `"content"`
 - `padding` - (optional) legt den Abstand zwischen einer Zelle und einem Rand des Avatar-Steuerelements fest
 - `label` - (optional) legt eine Bezeichnung für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements zum Hochladen, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einer sichtbaren Bezeichnung `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Bezeichnung fest
 - `labelWidth` - (optional) legt die Bezeichnungsbreite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position einer Bezeichnung fest: `"left"` | `"top"`. Standardmäßig `"top"`
 - `accept` - (optional) ermöglicht die Angabe des Typs/der Erweiterung der ausgewählten Datei. Standardmäßig *"image/*"*. [Details ansehen](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept)

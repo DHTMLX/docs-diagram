@@ -434,6 +434,43 @@ const editor = new dhx.DiagramEditor("editor_container", {
 checkIcon?: (editor: IDiagramEditor) => string; // 아이콘을 포함하는 기본 요소에만 사용하세요
 ~~~
 
+- `isChecked` - (선택 사항) - 토글 항목의 켜짐 여부를 반환하는 핸들러입니다. 다음 인수와 함께 호출됩니다.
+    - `editor` - Diagram Editor 객체
+
+~~~jsx
+isChecked?: (editor: IDiagramEditor) => boolean;
+~~~
+
+메뉴에서 `isChecked`가 지정된 항목은 체크 아이콘을 표시하며, 스크린 리더는 이를 체크됨 또는 체크되지 않음으로 안내합니다. Toolbar 최상위 레벨에서는 눌린 스타일로 표시됩니다. 항목의 `handler`가 상태를 변경합니다. `view`, `theme`, `layoutMode` 그룹의 기본 제공 토글도 동일한 방식으로 작동합니다.
+
+~~~jsx {15-16}
+let isLocked = false;
+
+const editor = new dhx.DiagramEditor("editor_container", {
+    type: "default",
+    view: {
+        toolbar: {
+            items: [
+                {
+                    type: "view",
+                    items: [
+                        "grid",
+                        {
+                            id: "lock",
+                            value: "Lock",
+                            isChecked: () => isLocked,
+                            handler: () => { isLocked = !isLocked; }
+                        }
+                    ]
+                },
+                "spacer",
+                "scale"
+            ]
+        }
+    }
+});
+~~~
+
 - `handler` - (선택 사항) - `click` 또는 `inputChange` 이벤트가 발생할 때 실행되는 핸들러입니다. 다음 인수와 함께 호출됩니다.
     - `editor` - Diagram Editor 객체
     - `event` - [네이티브 이벤트](https://developer.mozilla.org/en-US/docs/Web/API/Event)

@@ -163,9 +163,43 @@ Zum Beispiel:
 Das Erscheinungsbild der Tasks des [Diagram im PERT-Diagrammmodus](/#diagram-in-the-pert-mode) wird durch die CSS-Variable `--dhx-shape-pert-header-background` definiert. Sie wird im [Standard](guides/themes.md#light-theme-default)-Theme wie folgt festgelegt:
 
 ~~~jsx
---dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #4672FA);
 ~~~
 
 - wenn Diagram im PERT-Diagrammmodus zusammen mit DHTMLX Gantt verwendet wird, wird das aktuelle Farbschema des Gantt-Diagramms auf die Tasks von Diagram angewendet
-- wenn Diagram eigenständig verwendet wird, wird die oben genannte CSS-Variable auf den Standardwert `#537CFA` gesetzt
+- wenn Diagram eigenständig verwendet wird, wird die oben genannte CSS-Variable auf den Standardwert `#4672FA` gesetzt
+
+Die übrigen PERT-Farben werden durch die folgenden CSS-Variablen festgelegt:
+
+- `--dhx-shape-pert-milestone-background` - der Hintergrund von Milestones, standardmäßig `#C550EC`
+- `--dhx-pert-link-color` - die Farbe der Links, standardmäßig `#555D63`
+- `--dhx-pert-project-border-color` - der Rahmen von Projekten mit dem Standard-`stroke`, standardmäßig `#20B56D` (`#20B56DB3` im Dark-Theme)
+
+Die Werte für jedes Theme sind im Artikel [Integrierte Themes](guides/themes.md) aufgeführt.
+
+## Anpassen der Farben von Diagrammelementen {#adjusting-the-colors-of-diagram-items}
+
+Die Standardfarben der Diagrammelemente werden durch CSS-Variablen festgelegt. Die folgenden Variablen gelten in jedem Theme:
+
+- `--dhx-diagram-border-color` - der Umriss von Groups, Swimlanes und Swimlane-Zellen mit dem Standard-`stroke` (`#B8C6D6`)
+- `--dhx-diagram-card-border-color` - der Rahmen einer nicht ausgewählten Karte im Organigramm-Modus
+- `--dhx-diagram-toggle-icon-color` - das Erweitern/Reduzieren-Symbol von Shapes in den Modi Organigramm und Mindmap
+- `--dhx-pert-project-border-color` - der Rahmen von PERT-Projekten mit dem Standard-`stroke`
+- `--dhx-diagram-editbar-field-border-color` - der Rand der editbar-Felder
+
+In den Themes `"contrast-light"` und `"contrast-dark"` färben die folgenden Variablen außerdem die mit der Standardfarbe gezeichneten Elemente um:
+
+- `--dhx-diagram-border-color` - der Umriss von Flow-Shapes mit dem Standard-`stroke` (`#B8C6D6`)
+- `--dhx-diagram-line-color` - die Linien der Modi Organigramm und Mindmap mit dem Standard-`stroke` (`#CCC`)
+- `--dhx-pert-link-color` - die PERT-Links mit dem Standard-`stroke` (`#555D63`)
+
+Die Übereinstimmung mit der Standardfarbe ist exakt und groß-/kleinschreibungsabhängig: Eine anders geschriebene Farbe, wie `#ccc`, wird beibehalten. Eine über die Daten festgelegte Farbe, die von der Standardfarbe abweicht, wird ebenfalls beibehalten.
+
+~~~html
+<style>
+    [data-dhx-theme='light'] {
+        --dhx-diagram-border-color: #6B85A3;
+    }
+</style>
+~~~
 

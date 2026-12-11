@@ -36,6 +36,7 @@ description: In der Dokumentation der DHTMLX JavaScript Diagram-Bibliothek könn
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // standardmäßig "top"
 
@@ -70,6 +71,7 @@ Verwenden Sie den Wert `"password"`, um ein Feld für die Passworteingabe festzu
 - `placeholder` - (optional) ein Hinweis für die Eingabe
 - `readOnly` - (optional) legt fest, ob eine Eingabe schreibgeschützt ist. Standardmäßig *false*
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelWidth` - (optional) legt die Label-Breite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

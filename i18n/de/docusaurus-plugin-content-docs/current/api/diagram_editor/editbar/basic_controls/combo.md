@@ -44,6 +44,7 @@ description: Sie können das Combo-Steuerelement von Editbar in der Dokumentatio
 
     // Prüfen Sie bei `wrap:true` die Label-Eigenschaften für Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // Standardmäßig "top"
 
@@ -92,6 +93,7 @@ Konfigurationsobjekt einer Option innerhalb von Combo:
 - `template` - (optional) legt eine Vorlage für die Anzeige der Optionen in der Popup-Liste fest
 - `virtual` - (optional) aktiviert das dynamische Laden von Daten beim Scrollen der Liste der Optionen. Standardmäßig *false*
 - `label` - (optional) legt ein Label für ein Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 - `labelWidth` - (optional) legt die Breite des Labels eines Steuerelements fest
 

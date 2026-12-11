@@ -27,6 +27,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
     padding?: string | number,
 
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 默认为 "top"
 
@@ -55,6 +56,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 - `width` -（可选）控件的宽度。默认值为 `"content"`
 - `padding` -（可选）设置 Checkbox 控件的单元格与边框之间的内边距
 - `label` -（可选）为控件指定标签
+- `ariaLabel` -（可选）控件的无障碍名称，供屏幕阅读器播报。复选框以其 `label` 命名，否则以其 `text` 命名，因此请为两者均无的复选框设置 `ariaLabel`
 - `labelPosition` -（可选）定义标签的位置：`"left"` | `"top"`。默认值为 `"top"`
 - `labelWidth` -（可选）设置控件标签的宽度
 

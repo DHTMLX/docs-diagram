@@ -89,15 +89,23 @@ Die folgende Tabelle beschreibt die Aktionen, die von den Standard-Hotkeys ausge
 | `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| Wendet einen kopierten Stil auf das ausgewählte Element an (anwendbar auf Elemente derselben Art)| `"alt+ctrl+v"` |
 | `Ctrl+A` (Win), `CMD+A` (macOS)| Wählt alle Elemente aus                                    | `"ctrl+a"`              |
 | `Ctrl+Shift+A` (Win), `CMD+Shift+A` (macOS)| Hebt die Auswahl aller ausgewählten Elemente auf             | `"ctrl+shift+a"`        |
+| `Escape`                       | Hebt die Auswahl aller ausgewählten Elemente auf; der Fokus bleibt auf dem Element | `"escape"`              |
 | `Shift+Left Click`             | Fügt ein Element zur Liste der ausgewählten Elemente hinzu           | (kein direkter `hotkeys`-Parameterschlüssel) |
 | `Alt+Left Click`               | Hebt die Auswahl des ausgewählten Elements auf                          | (kein direkter `hotkeys`-Parameterschlüssel) |
 | `Delete` (`Del`), `Backspace`  | Löscht ein oder mehrere Elemente                                   | `"delete"`, `"backspace"` |
-| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| Bewegt die ausgewählten Elemente       | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| Bewegt die ausgewählten Elemente um einen Rasterschritt. Ist nichts ausgewählt, behält die Taste ihre Browser-Aktion bei | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| `Shift+Arrow-Left`, `Shift+Arrow-Right`, `Shift+Arrow-Up`, `Shift+Arrow-Down` | Bewegt die ausgewählten Elemente um zehn Rasterschritte | `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"` |
+| `Alt+Shift+Arrow-Left`, `Alt+Shift+Arrow-Right`, `Alt+Shift+Arrow-Up`, `Alt+Shift+Arrow-Down` | Verbindet die fokussierte Form mit der nächstgelegenen Form in dieser Richtung; Fokus und Auswahl wechseln zu dieser Form (nur im Standardmodus, bei aktivierten [Verbindungspunkten](api/diagram_editor/editor/config/connectionpoints_property.md)) | `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"`, `"alt+shift+arrowDown"` |
 | `Ctrl+Mousewheel` (Win), `CMD+Mousewheel` (macOS)| Erhöht/verringert den Skalierungswert | (kein direkter `hotkeys`-Parameterschlüssel) |
+
+:::note
+Die Tasten, die den Tastaturfokus bewegen, das fokussierte Element auswählen, den Inline-Texteditor öffnen und das Aktionsmenü des Elements öffnen, gehören zum Diagramm. Sie gehören nicht zum `hotkeys`-Objekt und funktionieren auch bei `hotkeys: false`. Siehe die [Liste der Hotkeys](guides/diagram_editor/hot_keys.md#navigation-and-selection-keys).
+:::
 
 **Changelog:**
 
 - Die Eigenschaft `hotkeys` wurde in v6.1 hinzugefügt
+- Die Hotkeys `"escape"`, `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"`, `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"` und `"alt+shift+arrowDown"` wurden in v6.2 hinzugefügt
 
 **Verwandtes Beispiel:**
 

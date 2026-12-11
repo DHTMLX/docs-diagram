@@ -8,6 +8,83 @@ description: DHTMLX JavaScript Diagram 라이브러리에 대한 새로운 정�
 
 Diagram을 이전 버전에서 업데이트하는 경우, 자세한 내용은 [최신 버전으로 마이그레이션](migration.md) 문서를 확인하십시오.
 
+## 버전 6.2 {#version-6.2}
+
+`<DATE>`에 출시되었습니다.
+
+### 새로운 기능 {#new-functionality}
+
+- WCAG 2.2 Level AA, Section 508, EN 301 549를 목표로 하는 Diagram 및 Diagram Editor의 [접근성 지원](accessibility.md). 자세한 내용은 [접근성 적합성 보고서 (VPAT® 2.5)](accessibility_conformance_report.md)에 설명되어 있습니다.
+- Diagram. 모든 모드에서의 [키보드 탐색](accessibility.md#diagram):
+    - 다이어그램은 하나의 탭 정지점이며, 화살표 키는 항목 사이에서 포커스를 이동합니다. 조직도 모드와 마인드맵 모드에서는 트리를 따라, 기본 모드와 PERT 모드에서는 화살표 방향으로 가장 가까운 항목으로 이동합니다.
+    - <kbd>Home</kbd> / <kbd>End</kbd>는 포커스를 첫 번째 / 마지막 항목으로 이동합니다.
+    - <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd>는 항목을 펼치고 접으며, 그룹, PERT 프로젝트, 스윔레인 안팎으로 포커스를 이동합니다.
+    - <kbd>Space</kbd> / <kbd>Shift</kbd>+<kbd>Space</kbd>는 포커스된 항목을 선택하거나 선택에 추가합니다.
+    - <kbd>F2</kbd>는 포커스된 항목의 [인라인 텍스트 편집기](guides/inline_editing.md)를 엽니다.
+    - <kbd>Shift</kbd>+<kbd>F10</kbd>, 컨텍스트 메뉴 키 또는 <kbd>Alt</kbd>+<kbd>Enter</kbd>는 [항목 툴바](api/diagram/toolbar_property.md)의 명령을 메뉴로 엽니다.
+- Diagram. [스크린 리더 지원](accessibility.md#screen-reader-support):
+    - 도형은 기본 모드와 PERT 모드에서는 목록으로, 조직도 모드와 마인드맵 모드에서는 트리로 노출되며, 이름, 유형, 레벨, 펼침 및 선택 상태를 함께 제공합니다.
+    - 포커스된 도형은 선의 제목과 함께 자신의 연결을 설명합니다.
+    - 그룹, PERT 프로젝트, 스윔레인은 헤더로 이름이 지정되며, PERT 작업의 이름에는 날짜와 기간이 포함됩니다.
+    - 스윔레인의 행 및 열 명령은 다이어그램의 라이브 영역을 통해 [안내](accessibility.md#announcing-dynamic-changes)됩니다.
+- Diagram API. 다이어그램의 접근 가능한 이름을 설정하고, 스크린 리더에 메시지를 보내고, 키보드 포커스를 이동하는 기능:
+    - 새로운 [`ariaLabel`](api/diagram/arialabel_property.md) 설정 속성
+    - 새로운 [`announce()`](api/diagram/announce_method.md) 메서드
+    - 새로운 [`focusItem()`](api/diagram/focusitem_method.md) 메서드
+- Diagram API. 항목 작업 메뉴에서 항목 툴바 명령에 하위 메뉴와 단축키 텍스트를 추가하는 기능:
+    - Diagram의 [`toolbar`](api/diagram/toolbar_property.md) 속성에 있는 아이콘 객체의 새로운 `items` 및 `hotkey` 매개변수
+    - Diagram Editor의 [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) 속성에 있는 아이콘 객체의 새로운 `items` 및 `hotkey` 매개변수
+- Diagram Editor. [키보드 탐색](accessibility.md#editor):
+    - <kbd>Tab</kbd>은 Toolbar, Shapebar, 그리드 영역, Editbar 사이에서 포커스를 이동합니다.
+    - <kbd>Ctrl</kbd> (<kbd>Cmd</kbd>) + 화살표 키는 기본 모드의 선을 포함하여 그리드 영역의 항목 사이에서 포커스와 선택을 이동하고, <kbd>Ctrl</kbd> (<kbd>Cmd</kbd>) + <kbd>Shift</kbd> + 화살표 키는 항목을 선택에 추가합니다.
+    - <kbd>Shift</kbd> + 화살표 키는 선택된 항목을 그리드 10칸만큼 이동하고, <kbd>Escape</kbd>는 선택을 해제합니다.
+    - <kbd>Alt</kbd> + <kbd>Shift</kbd> + 화살표 키는 포커스된 도형을 해당 방향에서 가장 가까운 도형과 연결합니다.
+    - 화살표 키는 Shapebar 항목 사이에서 포커스를 이동하고, <kbd>Enter</kbd> 또는 <kbd>Space</kbd>는 포커스된 항목을 보이는 그리드 영역의 가운데에 추가합니다.
+- Diagram Editor. 드래그를 대신하는 [포인터 대안](accessibility.md#pointer-alternatives):
+    - [Shapebar](guides/diagram_editor/shapebar.md) 항목을 클릭하면 도형이 보이는 그리드 영역의 가운데에 추가됩니다.
+    - 도형 툴바의 Connect 아이콘이 켜져 있을 때 다른 도형을 클릭하면 [두 도형이 연결됩니다](guides/diagram_editor/grid_area.md#managing-lines).
+- Diagram Editor. 스크린 리더 지원:
+    - Toolbar, Shapebar, 그리드 영역, Editbar는 이름이 지정된 영역이며, 새로운 [`ariaLabel`](api/diagram_editor/editor/config/arialabel_property.md) 설정 속성은 이들의 이름에 에디터의 이름을 추가합니다.
+    - Editbar의 필드는 레이블로 이름이 지정됩니다.
+    - Toolbar 메뉴의 토글 항목은 체크 여부를 알려 주며, Toolbar [`items`](api/diagram_editor/toolbar/config/items_property.md)의 새로운 `isChecked` 속성은 사용자 지정 토글에서도 같은 기능을 제공합니다.
+    - 항목 삭제, 도형 연결, 자동 레이아웃 적용, 확대/축소, 그리드 간격 보정이 [안내](accessibility.md#announcing-dynamic-changes)됩니다.
+- [고대비 테마](accessibility.md#highcontrastthemes). `"contrast-light"` 및 `"contrast-dark"` 테마에서 도형, 선, 그룹, 스윔레인, PERT 항목의 기본 색상은 AA 명암비를 충족합니다. 모든 테마에서 펼치기/접기 아이콘, 스윔레인 하위 헤더의 메뉴 아이콘, 선의 그립은 24 × 24 px 클릭 영역을 가집니다.
+- `diagram` 로케일의 새로운 `aria_*` 키를 통한, 스크린 리더가 읽는 이름과 안내의 [현지화](guides/localization.md#accessible-names)
+
+### 업데이트 {#updates}
+
+- Diagram API. Diagram의 [`toolbar`](api/diagram/toolbar_property.md) 속성과 Diagram Editor의 [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) 속성에 있는 아이콘 객체의 `tooltip` 매개변수에 함수를 지정할 수 있어, 텍스트가 로케일 변경을 따릅니다.
+- Diagram API. [`shapeIconClick`](api/diagram/shapeiconclick_event.md) 이벤트는 항목 작업 메뉴에서 명령을 선택할 때도 발생합니다. [`beforeSubmenuOpen`](api/diagram/beforesubmenuopen_event.md) 및 [`afterSubmenuOpen`](api/diagram/aftersubmenuopen_event.md) 이벤트는 스윔레인 하위 헤더의 명령을 키보드로 열 때도 발생합니다.
+- Diagram. PERT 작업 헤더, 마일스톤, 프로젝트 프레임은 light 및 dark 테마에서 더 높은 명암비를 가집니다. [PERT 색상](guides/themes/base_themes_configuration.md#adjusting-the-look-of-tasks-in-the-pert-mode)을 확인하십시오.
+- Diagram. 기본 색상을 사용하는 텍스트 도형의 텍스트는 테마의 텍스트 색상을 따르므로 어두운 테마에서도 읽을 수 있습니다.
+- Diagram Editor. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>는 <kbd>F2</kbd>와 마찬가지로 포커스된 항목의 인라인 텍스트 편집기를 열며, 더 이상 [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)에 속하지 않습니다.
+- Diagram Editor. 에디터를 만든 후 호출한 `dhx.i18n.setLocale()`을 에디터의 텍스트가 따릅니다. Toolbar와 Shapebar는 [`paint()`](api/diagram_editor/editor/methods/paint_method.md) 메서드를 호출한 후, Editbar는 다음 선택 시, 항목 툴바는 표시될 때 반영됩니다.
+- Diagram Editor. 자체 텍스트가 없는 Shapebar 항목은 도형 유형의 현지화된 이름을 표시하며, 이 항목에서 추가한 도형도 같은 텍스트를 가집니다.
+- Diagram Editor. Toolbar의 확대/축소 컨트롤은 화살표 키로 이동할 수 있는 일반 Toolbar 항목으로 구성되며, 페이지의 각 에디터는 자체 확대/축소 값을 표시합니다.
+- Diagram Editor. Editbar의 헤더 표시 토글은 두 상태 모두에서 "Visible" 텍스트를 유지하며, 아이콘이 상태를 나타냅니다.
+
+### 수정 사항 {#fixes}
+
+- Diagram. `suite.js` 또는 `dhx.i18n`을 정의하는 다른 스크립트 다음에 `diagram.js`를 로드할 때 발생하던 스크립트 오류를 수정했습니다.
+- Diagram. 라이브러리를 로드하기 전에 `diagram` 로케일을 정의하면 스윔레인 하위 헤더의 메뉴와 새 스윔레인 셀 및 선 제목의 기본 텍스트가 영어로 남아 있던 문제를 수정했습니다.
+- Diagram. 인라인 편집기가 열려 있지 않을 때 <kbd>Escape</kbd>를 누르거나 페이지를 클릭하면 발생하던 스크립트 오류를 수정했습니다.
+- Diagram. 다이어그램을 제거한 후에도 인라인 편집기가 열려 있던 문제를 수정했습니다.
+- Diagram. 접힌 그룹의 항목에 연결된 선이 표시되던 문제를 수정했습니다.
+- Diagram. `open: false`로 로드된 프로젝트가 포함되면 PERT 차트가 렌더링되지 않던 문제를 수정했습니다.
+- Diagram Editor. `destructor()` 메서드가 다이어그램을 두 번 제거하고 에디터의 컨텍스트 메뉴와 이벤트 리스너를 메모리에 남기던 문제를 수정했습니다.
+- Diagram Editor. 라이브러리를 로드하기 전에 `diagram` 로케일을 정의하면 Shapebar, 항목 툴바의 툴팁, 조직도 카드의 메뉴가 영어로 남아 있던 문제를 수정했습니다.
+- Diagram Editor. 도형을 받아들이지 않는 접힌 그룹 위로 도형을 드래그할 때 놓기 표시가 나타나던 문제를 수정했습니다.
+- Diagram Editor. 드래그 없이 연결점을 클릭하면 길이가 0인 선이 추가되던 문제를 수정했습니다.
+- Diagram Editor. 클릭 없이 선택된 선에 제목을 추가할 때 발생하던 스크립트 오류를 수정했습니다.
+- Diagram Editor. 선택된 선의 툴바가 선의 그립을 가리던 문제를 수정했습니다.
+- Diagram Editor. 선의 세그먼트 핸들이 세그먼트의 가운데에서 벗어나 있던 문제를 수정했습니다.
+- Diagram Editor. 선택된 항목을 화살표 키로 이동할 때 페이지가 스크롤되던 문제를 수정했습니다.
+- Diagram Editor. 선이 선택된 상태에서 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>를 누르면 에디터의 단축키가 작동하지 않던 문제를 수정했습니다.
+- Diagram Editor. 로케일을 변경한 후 Shapebar의 접힌 기본 섹션이 다시 열리던 문제를 수정했습니다.
+- Diagram Editor. Grid step 필드가 최솟값보다 작은 값이나 빈 값을 유지하던 문제를 수정했습니다.
+- Diagram Editor. 페이지에 에디터가 두 개 있을 때 확대/축소 값이 다른 에디터에 표시되던 문제를 수정했습니다.
+- Diagram Editor. `dhx.setTheme()`으로 테마를 설정하면 Theme 메뉴에 현재 테마가 체크되지 않던 문제를 수정했습니다.
+
 ## 버전 6.1.8 {#version-6.1.8}
 
 2026년 12월 7일에 출시되었습니다.

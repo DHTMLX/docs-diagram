@@ -14,8 +14,8 @@ You can use the following [`Toolbar`](https://docs.dhtmlx.com/suite/category/too
 
 | Name                                                                                  | Description                                                |
 | :------------------------------------------------------------------------------------ | :--------------------------------------------------------- |
-| [disable()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_disable_method/)        | Disables and dims an item(s) of Toolbar                    |
-| [enable()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_enable_method/)          | Enables a disabled item(s) of Toolbar                      |
+| [disable()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_disable_method/)        | Disables and dims items of Toolbar                         |
+| [enable()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_enable_method/)          | Enables disabled items of Toolbar                          |
 | [getSelected()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_getselected_method/)| Returns an array with IDs of selected items                |
 | [getState()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_getstate_method/)      | Gets current values/states of controls                     |
 | [hide()](https://docs.dhtmlx.com/suite/toolbar/api/toolbar_hide_method/)              | Hides an item of Toolbar                                   |

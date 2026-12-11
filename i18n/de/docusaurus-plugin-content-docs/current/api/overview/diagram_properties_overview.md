@@ -8,6 +8,7 @@ description: Erkunden Sie die Diagram-Eigenschaften in der Dokumentation der DHT
 
 | Name                                        | Beschreibung                                       |
 | :------------------------------------------ | :------------------------------------------------- |
+| [](api/diagram/arialabel_property.md)        | @getshort(../diagram/arialabel_property.md)        |
 | [](api/diagram/autoplacement_property.md)    | @getshort(../diagram/autoplacement_property.md)    |
 | [](api/diagram/defaults_property.md)         | @getshort(../diagram/defaults_property.md)         |
 | [](api/diagram/defaultshapetype_property.md) | @getshort(../diagram/defaultshapetype_property.md) |

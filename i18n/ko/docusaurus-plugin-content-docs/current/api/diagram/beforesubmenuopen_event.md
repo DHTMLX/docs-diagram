@@ -15,7 +15,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 beforeSubmen
 ~~~jsx
 beforeSubmenuOpen: (
     id: string | number,
-    event: MouseEvent,
+    event: MouseEvent | KeyboardEvent,
     subHeaderId?: string
 ) => boolean | void;
 ~~~
@@ -25,7 +25,7 @@ beforeSubmenuOpen: (
 이벤트의 콜백은 다음 매개변수를 사용합니다:
 
 - `id` - (필수) 스윔레인의 id
-- `event` - (필수) 네이티브 HTML 이벤트 객체
+- `event` - (필수) 네이티브 HTML 이벤트 객체입니다: 서브헤더의 메뉴 아이콘을 클릭하면 `MouseEvent`이고, 포커스된 서브헤더에서 `Shift+F10`, 컨텍스트 메뉴 키 또는 `Alt+Enter`로 명령을 열면 `KeyboardEvent`입니다
 - `subHeaderId` - (선택 사항) 스윔레인의 서브헤더 id
 
 ### 반환값 {#returns}
@@ -49,6 +49,9 @@ diagram.events.on("beforeSubmenuOpen", (id, event, subheaderId) => {
 });
 ~~~
 
-**변경 로그**: v4.0에서 추가
+**변경 로그**:
+
+- v4.0에서 추가
+- `event`의 `KeyboardEvent` 타입은 v6.2에서 추가되었습니다
 
 **관련 문서**: [이벤트 처리](guides/event_handling.md)

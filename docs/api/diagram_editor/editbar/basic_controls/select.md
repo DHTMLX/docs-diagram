@@ -29,6 +29,7 @@ description: You can explore the Select control of Editbar in the documentation 
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -68,6 +69,7 @@ Option configuration object inside Select:
 - `padding` - (optional) sets padding between a cell and a border of a Select control
 - `icon` - (optional) the CSS class of an [icon](https://docs.dhtmlx.com/suite/helpers/icon/) from the used icon font
 - `label` - (optional) specifies a label for the control
+- `ariaLabel` - (optional) the accessible name of the control, read by screen readers. A control with a visible `label` is named by it, so set `ariaLabel` for a control without one
 - `labelWidth` - (optional) sets the label width of the control
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 
