@@ -18,7 +18,7 @@ Conformance is reported criterion by criterion. The detailed **Accessibility Con
 
 | Area | Support |
 | ---- | ------- |
-| Keyboard operation | Diagram: the arrow keys, `Home` / `End`, `Enter` / `Shift+Enter` and `F2`, and with selection on, `Space` and the item actions menu. Editor: focus and selection with `Ctrl`+arrow keys, moving with the arrow keys, connecting with `Alt+Shift`+arrow keys, adding shapes from the shapebar with `Enter`, and the toolbar, the shapebar and the editbar from the keyboard |
+| Keyboard operation | Diagram: the arrow keys, `Home` / `End`, `Enter` / `Shift+Enter` and `F2`, and with selection on, `Space` and the item actions menu. Editor: focus and selection with `Ctrl`+arrow keys, moving with the arrow keys, connecting with `Alt`+`Shift`+arrow keys, adding shapes from the shapebar with `Enter`, and the toolbar, the shapebar and the editbar from the keyboard |
 | WAI-ARIA semantics | A `listbox` of `option` shapes in the default and PERT modes, a `tree` of `treeitem` shapes in the org chart and mindmap modes, named `group`s for groups, projects and swimlanes, and named editor regions; always rendered |
 | Focus model | The diagram is one tab stop with a roving focus over its items. In the editor, the toolbar, the shapebar and the grid area are one tab stop each, and `Tab` moves through the editbar fields |
 | Screen readers | Tested with NVDA and Firefox on Windows |
@@ -251,8 +251,8 @@ The diagram and the editor already announce the following out of the box:
 | Event | Announced text |
 | ----- | -------------- |
 | Deleting one item / several items | `{name} deleted` / `{count} items deleted` |
-| Connecting two shapes with `Alt+Shift`+arrow or the Connect control | `{from} connected to {to}` |
-| `Alt+Shift`+arrow with no shape in that direction | `No shape to the left`, `No shape to the right`, `No shape above`, `No shape below` |
+| Connecting two shapes with `Alt`+`Shift`+arrow or the Connect control | `{from} connected to {to}` |
+| `Alt`+`Shift`+arrow with no shape in that direction | `No shape to the left`, `No shape to the right`, `No shape above`, `No shape below` |
 | Arrange → Auto layout → Orthogonal or Radial | `Auto layout applied` |
 | Zooming the editor | `Zoom {percent}%` |
 | Correcting a grid step below its minimum | `Grid step set to the minimum, {step}` |
@@ -385,11 +385,11 @@ Every operation that uses dragging has a single-pointer or keyboard alternative:
 | Pointer operation | Alternative |
 | ----------------- | ----------- |
 | Dragging a shape from the shapebar | A click on the preview, or `Enter` or `Space` on the focused preview: the shape is added to the middle of the visible grid area, focused and selected. A dragged shape is added only when it is released over the grid area |
-| Dragging a line from a connection point | `Alt+Shift`+arrow on the focused shape; or the Connect control of the toolbar of an item followed by a click on another shape, where `Escape` or a click on empty space cancels |
+| Dragging a line from a connection point | `Alt`+`Shift`+arrow on the focused shape; or the Connect control of the toolbar of an item followed by a click on another shape, where `Escape` or a click on empty space cancels |
 | Moving a shape | The arrow keys move the selected items by one grid step, `Shift`+arrow keys by ten; the X and Y fields of the editbar |
 | Resizing and rotating a shape | The Width, Height and Angle fields of the editbar |
 | Changing the shape of a line | The Straight and Elbow options of the editbar |
-| Selecting several items with a selection box | `Shift+Space`, `Ctrl+Shift`+arrow keys, `Ctrl+A` |
+| Selecting several items with a selection box | `Shift+Space`, `Ctrl`+`Shift`+arrow keys, `Ctrl+A` |
 
 Moving an item into another group or under another parent, and placing line points and the line title, are pointer features. For a non-drag alternative, bind the public data API to your own controls or shortcuts: [`data.update()`](api/data_collection/update_method.md) with `parent` (org chart and mindmap shapes, PERT tasks and projects), `groupChildren` (groups and swimlane cells), `points` (lines) or `distance` (line titles). It takes a small customization:
 
@@ -448,7 +448,7 @@ A few accessibility requirements live at the page level, not inside the componen
 
 Accessibility is validated against the component source rather than a single demo page, so the results hold for every mode of the diagram and the editor:
 
-1. **Automated testing** with [axe-core](https://github.com/dequelabs/axe-core) and scripted keyboard, focus, contrast, target-size, zoom, reflow and text-spacing checks in the browser, on representative pages of every mode and in the light, dark, `contrast-light` and `contrast-dark` themes.
+1. **Automated testing** with [axe-core](https://github.com/dequelabs/axe-core) and scripted keyboard, focus, contrast, target-size, zoom, reflow and text-spacing checks in the browser, on representative pages of every mode and in the `light`, `dark`, `contrast-light` and `contrast-dark` themes.
 2. **Manual review** of the source: the roles, states and accessible names emitted per part of the diagram and the editor; the keyboard handling and the focus model; and the theme tokens, with contrast ratios computed for every theme.
 3. **Manual testing**: keyboard-only walkthroughs, screen-reader passes with NVDA and Firefox on Windows, and checks at 200% zoom, with reflow at 320 CSS pixels, in forced colors mode, with reduced motion and under color-vision-deficiency emulation.
 4. **Conformance reporting**: results are published openly, criterion by criterion, in the [Accessibility Conformance Report](accessibility_conformance_report.md).
