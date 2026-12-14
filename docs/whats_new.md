@@ -18,10 +18,10 @@ Released on `<DATE>`
 - Diagram. [Keyboard navigation](accessibility.md#diagram) in all modes:
     - the diagram is one tab stop, and the arrow keys move the focus between items: along the tree in the org chart and mindmap modes, to the nearest item in the direction of the arrow in the default and PERT modes
     - <kbd>Home</kbd> / <kbd>End</kbd> move the focus to the first / last item
-    - <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> expand and collapse items, and move the focus into and out of groups, PERT projects and swimlanes
-    - <kbd>Space</kbd> / <kbd>Shift</kbd>+<kbd>Space</kbd> select the focused item or add it to the selection
+    - <kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd> expand and collapse items, and move the focus into and out of groups, PERT projects and swimlanes
+    - <kbd>Space</kbd> / <kbd>Shift</kbd> + <kbd>Space</kbd> select the focused item or add it to the selection
     - <kbd>F2</kbd> opens the [inline text editor](guides/inline_editing.md) of the focused item
-    - <kbd>Shift</kbd>+<kbd>F10</kbd>, the context-menu key or <kbd>Alt</kbd>+<kbd>Enter</kbd> open the commands of the [toolbar of an item](api/diagram/toolbar_property.md) as a menu
+    - <kbd>Shift</kbd> + <kbd>F10</kbd>, the context-menu key or <kbd>Alt</kbd> + <kbd>Enter</kbd> open the commands of the [toolbar of an item](api/diagram/toolbar_property.md) as a menu
 - Diagram. [Screen-reader support](accessibility.md#screen-reader-support):
     - shapes are exposed as a list in the default and PERT modes and as a tree in the org chart and mindmap modes, with their names, types, levels and expanded and selected states
     - a focused shape describes its connections, together with the titles of its lines
@@ -36,9 +36,9 @@ Released on `<DATE>`
     - new `items` and `hotkey` parameters of the icon object of the [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) property of Diagram Editor
 - Diagram Editor. [Keyboard navigation](accessibility.md#editor):
     - <kbd>Tab</kbd> moves the focus between the Toolbar, the Shapebar, the grid area and the Editbar
-    - <kbd>Ctrl</kbd>+arrow keys (<kbd>Cmd</kbd>+arrow keys on macOS) move the focus and the selection between items of the grid area, including lines in the default mode; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrow keys (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+arrow keys on macOS) add items to the selection
-    - <kbd>Shift</kbd>+arrow keys move the selected items by ten grid steps, and <kbd>Escape</kbd> clears the selection
-    - <kbd>Alt</kbd>+<kbd>Shift</kbd>+arrow keys connect the focused shape to the nearest shape in that direction
+    - <kbd>Ctrl</kbd> + arrow keys (<kbd>Cmd</kbd> + arrow keys on macOS) move the focus and the selection between items of the grid area, including lines in the default mode; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + arrow keys (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + arrow keys on macOS) add items to the selection
+    - <kbd>Shift</kbd> + arrow keys move the selected items by ten grid steps, and <kbd>Escape</kbd> clears the selection
+    - <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow keys connect the focused shape to the nearest shape in that direction
     - the arrow keys move the focus between the items of the Shapebar, and <kbd>Enter</kbd> or <kbd>Space</kbd> adds the focused item to the middle of the visible grid area
 - Diagram Editor. [Pointer alternatives](accessibility.md#pointer-alternatives) to dragging:
     - a click on a [Shapebar](guides/diagram_editor/shapebar.md) item adds the item to the middle of the visible grid area
@@ -57,7 +57,7 @@ Released on `<DATE>`
 - Diagram API. The [`shapeIconClick`](api/diagram/shapeiconclick_event.md) event also fires when a command is chosen in the item actions menu. The [`beforeSubmenuOpen`](api/diagram/beforesubmenuopen_event.md) and [`afterSubmenuOpen`](api/diagram/aftersubmenuopen_event.md) events also fire when the commands of a swimlane subheader are opened from the keyboard
 - Diagram. The PERT task headers, milestones and project frames have a higher contrast in the light and dark themes. Check the [PERT colors](guides/themes/base_themes_configuration.md#adjusting-the-look-of-tasks-in-the-pert-mode)
 - Diagram. The text of a text shape with the default color follows the text color of the theme, so it is readable in the dark themes
-- Diagram Editor. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on macOS) opens the inline text editor of the focused item, as <kbd>F2</kbd> does, and is no longer one of the [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
+- Diagram Editor. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Cmd</kbd> + <kbd>Enter</kbd> on macOS) opens the inline text editor of the focused item, as <kbd>F2</kbd> does, and is no longer one of the [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
 - Diagram Editor. The texts of the editor follow `dhx.i18n.setLocale()` called after the editor is created: the Toolbar and the Shapebar after the [`paint()`](api/diagram_editor/editor/methods/paint_method.md) method is called, the Editbar at the next selection, and the toolbar of an item when it is shown
 - Diagram Editor. The Shapebar items without their own text show the localized name of the shape type, and the shapes added from them take the same text
 - Diagram Editor. The zoom control of the Toolbar consists of regular Toolbar items reached with the arrow keys, and each editor on a page shows its own zoom value
@@ -79,7 +79,7 @@ Released on `<DATE>`
 - Diagram Editor. Fixed the toolbar of a selected line covering the grips of the line
 - Diagram Editor. Fixed the slide handles of a line being shifted from the middle of their segments
 - Diagram Editor. Fixed the page being scrolled when the selected items were moved with the arrow keys
-- Diagram Editor. Fixed the issue where the editor hotkeys stopped working after <kbd>Ctrl</kbd>+<kbd>Enter</kbd> was pressed while a line was selected
+- Diagram Editor. Fixed the issue where the editor hotkeys stopped working after <kbd>Ctrl</kbd> + <kbd>Enter</kbd> was pressed while a line was selected
 - Diagram Editor. Fixed the collapsed default sections of the Shapebar opening again after the locale was changed
 - Diagram Editor. Fixed the Grid step field keeping a value below the minimum or an empty value
 - Diagram Editor. Fixed the zoom value being shown in another editor when a page had two editors
@@ -125,7 +125,7 @@ Released on June 17, 2026
 
 ### Updates
 
-- Diagram Editor. Improved text editing experience with new keyboard shortcuts: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to start editing, <kbd>Shift</kbd>+<kbd>Enter</kbd> for new lines, <kbd>Enter</kbd> to confirm, and <kbd>Escape</kbd> to discard changes
+- Diagram Editor. Improved text editing experience with new keyboard shortcuts: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to start editing, <kbd>Shift</kbd> + <kbd>Enter</kbd> for new lines, <kbd>Enter</kbd> to confirm, and <kbd>Escape</kbd> to discard changes
 
 ### Fixes
 
@@ -626,7 +626,7 @@ Released on April 15, 2021
 - Fix the issue with tracking the shape parameters in the right panel of the editor which is initialized in the default mode
 - Fix the issue with removing focus from the shape in the default mode of the editor
 - Fix the issue with setting connectors between the shapes in the necessary order when the editor is initialized in the default mode
-- Fix the incorrect work of the <kbd>Ctrl</kbd>+<kbd>A</kbd> combination in the org chart mode of the editor
+- Fix the incorrect work of the <kbd>Ctrl</kbd> + <kbd>A</kbd> combination in the org chart mode of the editor
 - Fix the issue that caused the shapes to be pasted without connectors when the connected shapes are copied
 - Now there is no the ability to remove the root shape from the editor using keyboard navigation when the editor is initialized in the org chart mode
 

@@ -77,26 +77,26 @@ The table below describes the actions performed by standard hotkeys and provides
 
 | Hotkey combination             | Description                                          | Parameter key string    |
 |--------------------------------|------------------------------------------------------|-------------------------|
-| `Alt+1`                        | Shows/hides Shapebar (default mode only)             | `"alt+1"`               |
-| `Alt+2`                        | Shows/hides Editbar                                  | `"alt+2"`               |
-| `Alt+3`                        | Shows/hides Grid Area                                | `"alt+3"`               |
-| `Ctrl+Z` (Win), `CMD+Z` (macOS)| Reverts the latest action                            | `"ctrl+z"`              |
-| `Ctrl+Shift+Z` (Win), `CMD+Shift+Z` (macOS)| Returns to the canceled action           | `"ctrl+shift+z"`        |
-| `Ctrl+D` (Win), `CMD+D` (macOS)| Duplicates a selected element (default mode only)    | `"ctrl+d"`              |
-| `Ctrl+C` (Win), `CMD+C` (macOS)| Copies a selected element (default mode only)        | `"ctrl+c"`              |
-| `Ctrl+V` (Win), `CMD+V` (macOS)| Pastes a selected element (default mode only)        | `"ctrl+v"`              |
-| `Ctrl+Alt+C` (Win), `CMD+Alt+C` (macOS)| Copies the style of the selected item (applicable for elements of one essence)| `"alt+ctrl+c"`       |
-| `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| Applies a copied style to the selected item (applicable for elements of one essence)| `"alt+ctrl+v"` |
-| `Ctrl+A` (Win), `CMD+A` (macOS)| Selects all items                                    | `"ctrl+a"`              |
-| `Ctrl+Shift+A` (Win), `CMD+Shift+A` (macOS)| Unselects all selected items             | `"ctrl+shift+a"`        |
-| `Escape`                       | Unselects all selected items; focus stays on the item | `"escape"`              |
-| `Shift+Left Click`             | Adds an item to the list of selected items           | (Not directly a `hotkeys` parameter key) |
-| `Alt+Left Click`               | Unselects the selected item                          | (Not directly a `hotkeys` parameter key) |
-| `Delete` (`Del`), `Backspace`  | Deletes the selected items                           | `"delete"`, `"backspace"` |
-| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| Moves the selected items by one grid step. With nothing selected, the key keeps its browser action | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
-| `Shift+Arrow-Left`, `Shift+Arrow-Right`, `Shift+Arrow-Up`, `Shift+Arrow-Down` | Moves the selected items by ten grid steps | `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"` |
-| `Alt+Shift+Arrow-Left`, `Alt+Shift+Arrow-Right`, `Alt+Shift+Arrow-Up`, `Alt+Shift+Arrow-Down` | Connects the focused shape to the nearest shape in that direction; focus and selection move to that shape (default mode only, with [connection points](api/diagram_editor/editor/config/connectionpoints_property.md) on) | `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"`, `"alt+shift+arrowDown"` |
-| `Ctrl+Mousewheel` (Win), `CMD+Mousewheel` (macOS)| Increases/decreases the scale value | (Not directly a `hotkeys` parameter key) |
+| <kbd>Alt</kbd> + <kbd>1</kbd>                        | Shows/hides Shapebar (default mode only)             | `"alt+1"`               |
+| <kbd>Alt</kbd> + <kbd>2</kbd>                        | Shows/hides Editbar                                  | `"alt+2"`               |
+| <kbd>Alt</kbd> + <kbd>3</kbd>                        | Shows/hides Grid Area                                | `"alt+3"`               |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Z</kbd> (macOS)| Reverts the latest action                            | `"ctrl+z"`              |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> (macOS)| Returns to the canceled action           | `"ctrl+shift+z"`        |
+| <kbd>Ctrl</kbd> + <kbd>D</kbd> (Win), <kbd>Cmd</kbd> + <kbd>D</kbd> (macOS)| Duplicates a selected element (default mode only)    | `"ctrl+d"`              |
+| <kbd>Ctrl</kbd> + <kbd>C</kbd> (Win), <kbd>Cmd</kbd> + <kbd>C</kbd> (macOS)| Copies a selected element (default mode only)        | `"ctrl+c"`              |
+| <kbd>Ctrl</kbd> + <kbd>V</kbd> (Win), <kbd>Cmd</kbd> + <kbd>V</kbd> (macOS)| Pastes a selected element (default mode only)        | `"ctrl+v"`              |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> (macOS)| Copies the style of the selected item (applicable for elements of one essence)| `"alt+ctrl+c"`       |
+| <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd> (macOS)| Applies a copied style to the selected item (applicable for elements of one essence)| `"alt+ctrl+v"` |
+| <kbd>Ctrl</kbd> + <kbd>A</kbd> (Win), <kbd>Cmd</kbd> + <kbd>A</kbd> (macOS)| Selects all items                                    | `"ctrl+a"`              |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> (macOS)| Unselects all selected items             | `"ctrl+shift+a"`        |
+| <kbd>Escape</kbd>                       | Unselects all selected items; focus stays on the item | `"escape"`              |
+| <kbd>Shift</kbd> + left click             | Adds an item to the list of selected items           | (Not directly a `hotkeys` parameter key) |
+| <kbd>Alt</kbd> + left click               | Unselects the selected item                          | (Not directly a `hotkeys` parameter key) |
+| <kbd>Delete</kbd> (<kbd>Del</kbd>), <kbd>Backspace</kbd>  | Deletes the selected items                           | `"delete"`, `"backspace"` |
+| <kbd>Arrow-Left</kbd>, <kbd>Arrow-Right</kbd>, <kbd>Arrow-Up</kbd>, <kbd>Arrow-Down</kbd>| Moves the selected items by one grid step. With nothing selected, the key keeps its browser action | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| <kbd>Shift</kbd> + <kbd>Arrow-Left</kbd>, <kbd>Shift</kbd> + <kbd>Arrow-Right</kbd>, <kbd>Shift</kbd> + <kbd>Arrow-Up</kbd>, <kbd>Shift</kbd> + <kbd>Arrow-Down</kbd> | Moves the selected items by ten grid steps | `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"` |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Arrow-Left</kbd>, <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Arrow-Right</kbd>, <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Arrow-Up</kbd>, <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Arrow-Down</kbd> | Connects the focused shape to the nearest shape in that direction; focus and selection move to that shape (default mode only, with [connection points](api/diagram_editor/editor/config/connectionpoints_property.md) on) | `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"`, `"alt+shift+arrowDown"` |
+| <kbd>Ctrl</kbd> + mouse wheel (Win), <kbd>Cmd</kbd> + mouse wheel (macOS)| Increases/decreases the scale value | (Not directly a `hotkeys` parameter key) |
 
 :::note
 The keys that move focus, select the focused item, open the inline text editor and open the item actions menu belong to the diagram. They aren't keys of the `hotkeys` object and work with `hotkeys: false`. See the [Hotkey list](guides/diagram_editor/hot_keys.md#navigation-and-selection-keys).

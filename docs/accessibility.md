@@ -18,9 +18,9 @@ Conformance is reported criterion by criterion. The detailed **Accessibility Con
 
 | Area | Support |
 | ---- | ------- |
-| Keyboard operation | Diagram: the arrow keys, `Home` / `End`, `Enter` / `Shift+Enter` and `F2`, and with selection on, `Space` and the item actions menu. Editor: focus and selection with `Ctrl`+arrow keys, moving with the arrow keys, connecting with `Alt`+`Shift`+arrow keys, adding shapes from the shapebar with `Enter`, and the toolbar, the shapebar and the editbar from the keyboard |
+| Keyboard operation | Diagram: the arrow keys, <kbd>Home</kbd> / <kbd>End</kbd>, <kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd> and <kbd>F2</kbd>, and with selection on, <kbd>Space</kbd> and the item actions menu. Editor: focus and selection with <kbd>Ctrl</kbd> + arrow keys, moving with the arrow keys, connecting with <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow keys, adding shapes from the shapebar with <kbd>Enter</kbd>, and the toolbar, the shapebar and the editbar from the keyboard |
 | WAI-ARIA semantics | A `listbox` of `option` shapes in the default and PERT modes, a `tree` of `treeitem` shapes in the org chart and mindmap modes, named `group`s for groups, projects and swimlanes, and named editor regions; always rendered |
-| Focus model | The diagram is one tab stop with a roving focus over its items. In the editor, the toolbar, the shapebar and the grid area are one tab stop each, and `Tab` moves through the editbar fields |
+| Focus model | The diagram is one tab stop with a roving focus over its items. In the editor, the toolbar, the shapebar and the grid area are one tab stop each, and <kbd>Tab</kbd> moves through the editbar fields |
 | Screen readers | Tested with NVDA and Firefox on Windows |
 | Status announcements | A polite live region per diagram (`role="status"`) and the public [`announce()`](api/diagram/announce_method.md) method |
 | Visual accessibility | The `contrast-light` and `contrast-dark` themes meet AA contrast for text and non-text parts; a 2 px focus ring in every theme |
@@ -251,8 +251,8 @@ The diagram and the editor already announce the following out of the box:
 | Event | Announced text |
 | ----- | -------------- |
 | Deleting one item / several items | `{name} deleted` / `{count} items deleted` |
-| Connecting two shapes with `Alt`+`Shift`+arrow or the Connect control | `{from} connected to {to}` |
-| `Alt`+`Shift`+arrow with no shape in that direction | `No shape to the left`, `No shape to the right`, `No shape above`, `No shape below` |
+| Connecting two shapes with <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow or the Connect control | `{from} connected to {to}` |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow with no shape in that direction | `No shape to the left`, `No shape to the right`, `No shape above`, `No shape below` |
 | Arrange → Auto layout → Orthogonal or Radial | `Auto layout applied` |
 | Zooming the editor | `Zoom {percent}%` |
 | Correcting a grid step below its minimum | `Grid step set to the minimum, {step}` |
@@ -284,11 +284,11 @@ Placeholders in curly braces (`{name}`, `{title}`, `{from}`, `{to}`, `{count}`, 
 
 ## Keyboard navigation
 
-Keyboard navigation is always on. The diagram is one tab stop: `Tab` from the page lands on the focused item, or, before an item has had focus, on the first selected item, otherwise on the first item in reading order. Inside the diagram, one roving focus moves over the items with the arrow keys, and `Tab` leaves the diagram. The reading order is tree order in the org chart and mindmap modes and the order of the data in the default and PERT modes; the members of a group or swimlane follow their container.
+Keyboard navigation is always on. The diagram is one tab stop: <kbd>Tab</kbd> from the page lands on the focused item, or, before an item has had focus, on the first selected item, otherwise on the first item in reading order. Inside the diagram, one roving focus moves over the items with the arrow keys, and <kbd>Tab</kbd> leaves the diagram. The reading order is tree order in the org chart and mindmap modes and the order of the data in the default and PERT modes; the members of a group or swimlane follow their container.
 
-The editor has one tab stop per region, in layout order: the toolbar, the shapebar (default mode), the grid area and the editbar. `Tab` and `Shift+Tab` move between them, and inside the editbar `Tab` moves through its fields.
+The editor has one tab stop per region, in layout order: the toolbar, the shapebar (default mode), the grid area and the editbar. <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move between them, and inside the editbar <kbd>Tab</kbd> moves through its fields.
 
-Every shortcut uses `Ctrl` (`CMD` on macOS), `Alt` or `Shift` with a key, or a non-character key such as an arrow, `Delete`, `Enter`, `Escape` or `F2`. Shortcuts act only while the diagram or the editor has focus.
+Every shortcut uses <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS), <kbd>Alt</kbd> or <kbd>Shift</kbd> with a key, or a non-character key such as an arrow, <kbd>Delete</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> or <kbd>F2</kbd>. Shortcuts act only while the diagram or the editor has focus.
 
 A focused item shows a 2 px focus ring outside its edge. A focused line of the default editor shows the ring along the line. In the editor, an item that is the only selected item shows focus by its dashed selection outline.
 
@@ -296,74 +296,74 @@ A focused item shows a 2 px focus ring outside its edge. A focused line of the d
 
 ### Diagram
 
-The following keys act while an item of the diagram has focus. In the editor, the same moves use `Ctrl` (`CMD` on macOS) with the arrow keys (see [Editor](#editor)).
+The following keys act while an item of the diagram has focus. In the editor, the same moves use <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS) with the arrow keys (see [Editor](#editor)).
 
 | Keys | Action |
 | ---- | ------ |
-| `Tab`, `Shift+Tab` | Moves focus into the diagram and out of it |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus into the diagram and out of it |
 | Arrow keys (default and PERT modes) | Moves focus to the nearest item in that direction among the items of the same group, project or swimlane, or among the top-level items. With no item in that direction inside a container, focus leaves the container to the nearest item outside it |
-| `Arrow-Up`, `Arrow-Down` (org chart mode) | Moves focus to the previous or next visible card |
-| `Arrow-Right`, `Arrow-Left` (org chart mode) | `Arrow-Right` expands a collapsed card or moves to its first child; `Arrow-Left` collapses an expanded card or moves to its parent |
-| `Arrow-Up`, `Arrow-Down` (mindmap mode) | Moves focus to the previous or next sibling topic on the same side, in the order they are drawn from top to bottom |
-| `Arrow-Right`, `Arrow-Left` (mindmap mode) | The arrow pointing away from the root expands a collapsed topic or moves to its topmost child; the arrow pointing toward the root collapses an expanded topic or moves to its parent. On the root, each arrow opens its side or moves to the topmost topic of that side |
-| `Ctrl+Arrow` (Win), `CMD+Arrow` (macOS) | The same as the arrow key |
-| `Home`, `End` | Moves focus to the first or last visible item in reading order. In the mindmap mode, `Home` moves to the root and `End` to the bottom topic of the right side, or of the left side when the right side shows none |
-| `Enter` | Expands a collapsed group, project, swimlane, card or topic (on the mindmap root, every closed side). Otherwise moves focus into a group, project or swimlane, or to the first child of a card or topic |
-| `Shift+Enter` | Collapses an expanded item (on the mindmap root, every open side). Otherwise moves focus to the group, project or swimlane that holds the item, or to the parent card or topic |
-| `Space` | Selects the focused item, as a click does (requires [`select`](api/diagram/select_property.md)) |
-| `Shift+Space` | Adds the focused item to the selection, as `Shift`+click does (requires `select`) |
-| `F2` | Opens the [inline text editor](guides/inline_editing.md) of the focused item: the shape text, the image card title, or the header of a group or swimlane |
-| `Shift+F10`, the context-menu key, `Alt+Enter` (Win), `Option+Return` (macOS) | Opens the item actions menu: the commands of the toolbar of the focused item (requires `select`). On a swimlane subheader, opens its row or column commands |
+| <kbd>Arrow-Up</kbd>, <kbd>Arrow-Down</kbd> (org chart mode) | Moves focus to the previous or next visible card |
+| <kbd>Arrow-Right</kbd>, <kbd>Arrow-Left</kbd> (org chart mode) | <kbd>Arrow-Right</kbd> expands a collapsed card or moves to its first child; <kbd>Arrow-Left</kbd> collapses an expanded card or moves to its parent |
+| <kbd>Arrow-Up</kbd>, <kbd>Arrow-Down</kbd> (mindmap mode) | Moves focus to the previous or next sibling topic on the same side, in the order they are drawn from top to bottom |
+| <kbd>Arrow-Right</kbd>, <kbd>Arrow-Left</kbd> (mindmap mode) | The arrow pointing away from the root expands a collapsed topic or moves to its topmost child; the arrow pointing toward the root collapses an expanded topic or moves to its parent. On the root, each arrow opens its side or moves to the topmost topic of that side |
+| <kbd>Ctrl</kbd> + arrow keys (Win), <kbd>Cmd</kbd> + arrow keys (macOS) | The same as the arrow key |
+| <kbd>Home</kbd>, <kbd>End</kbd> | Moves focus to the first or last visible item in reading order. In the mindmap mode, <kbd>Home</kbd> moves to the root and <kbd>End</kbd> to the bottom topic of the right side, or of the left side when the right side shows none |
+| <kbd>Enter</kbd> | Expands a collapsed group, project, swimlane, card or topic (on the mindmap root, every closed side). Otherwise moves focus into a group, project or swimlane, or to the first child of a card or topic |
+| <kbd>Shift</kbd> + <kbd>Enter</kbd> | Collapses an expanded item (on the mindmap root, every open side). Otherwise moves focus to the group, project or swimlane that holds the item, or to the parent card or topic |
+| <kbd>Space</kbd> | Selects the focused item, as a click does (requires [`select`](api/diagram/select_property.md)) |
+| <kbd>Shift</kbd> + <kbd>Space</kbd> | Adds the focused item to the selection, as <kbd>Shift</kbd> + click does (requires `select`) |
+| <kbd>F2</kbd> | Opens the [inline text editor](guides/inline_editing.md) of the focused item: the shape text, the image card title, or the header of a group or swimlane |
+| <kbd>Shift</kbd> + <kbd>F10</kbd>, the context-menu key, <kbd>Alt</kbd> + <kbd>Enter</kbd> (Win), <kbd>Option</kbd> + <kbd>Return</kbd> (macOS) | Opens the item actions menu: the commands of the toolbar of the focused item (requires `select`). On a swimlane subheader, opens its row or column commands |
 
-Inside a swimlane, the arrow keys move over the column and row subheaders and the items of all its cells. `Enter` on an open swimlane moves focus to its first column subheader.
+Inside a swimlane, the arrow keys move over the column and row subheaders and the items of all its cells. <kbd>Enter</kbd> on an open swimlane moves focus to its first column subheader.
 
 Expanding and collapsing from the keyboard fire the same `beforeExpand`, `afterExpand`, `beforeCollapse` and `afterCollapse` events as a click on the toggle. Keyboard selection fires the same selection events as a click.
 
 ### Editor
 
-In the grid area of the editor, the selection follows keyboard focus: the newly focused item becomes the selected item, and the editbar shows its fields without taking focus. The keys that move focus and select, `Enter`, `Shift+Enter`, `F2`, `Ctrl+Enter` and the keys of the item actions menu belong to the diagram: they work with `hotkeys: false` and aren't changed through it. The keys that move, connect and delete items, `Escape`, undo and redo, and `Ctrl+A` are [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md), so you can override them.
+In the grid area of the editor, the selection follows keyboard focus: the newly focused item becomes the selected item, and the editbar shows its fields without taking focus. The keys that move focus and select, <kbd>Enter</kbd>, <kbd>Shift</kbd> + <kbd>Enter</kbd>, <kbd>F2</kbd>, <kbd>Ctrl</kbd> + <kbd>Enter</kbd> and the keys of the item actions menu belong to the diagram: they work with `hotkeys: false` and aren't changed through it. The keys that move, connect and delete items, <kbd>Escape</kbd>, undo and redo, and <kbd>Ctrl</kbd> + <kbd>A</kbd> are [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md), so you can override them.
 
 #### Grid area
 
 | Keys | Action |
 | ---- | ------ |
-| `Ctrl+Arrow` (Win), `CMD+Arrow` (macOS) | Moves focus and the selection to the next item in that direction, as the arrow keys of the [diagram](#diagram) do. In the default mode, lines are reached too |
-| `Ctrl+Shift+Arrow` (Win), `CMD+Shift+Arrow` (macOS) | Moves focus the same way and adds the newly focused item to the selection |
-| `Enter`, `Shift+Enter` | Expands or collapses the focused item, or moves into or out of a group, swimlane or branch, as in the [diagram](#diagram) |
-| `Space`, `Shift+Space` | Makes the focused item the only selected item, or adds it to the selection |
+| <kbd>Ctrl</kbd> + arrow keys (Win), <kbd>Cmd</kbd> + arrow keys (macOS) | Moves focus and the selection to the next item in that direction, as the arrow keys of the [diagram](#diagram) do. In the default mode, lines are reached too |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + arrow keys (Win), <kbd>Cmd</kbd> + <kbd>Shift</kbd> + arrow keys (macOS) | Moves focus the same way and adds the newly focused item to the selection |
+| <kbd>Enter</kbd>, <kbd>Shift</kbd> + <kbd>Enter</kbd> | Expands or collapses the focused item, or moves into or out of a group, swimlane or branch, as in the [diagram](#diagram) |
+| <kbd>Space</kbd>, <kbd>Shift</kbd> + <kbd>Space</kbd> | Makes the focused item the only selected item, or adds it to the selection |
 | Arrow keys | Moves the selected items by one grid step |
-| `Shift+Arrow` | Moves the selected items by ten grid steps |
-| `Alt+Shift+Arrow` | Connects the focused shape to the nearest shape in that direction; focus and selection move to that shape, so the next press continues the chain (default mode, with connection points on) |
-| `Delete` (`Del`), `Backspace` | Deletes the selected items; focus moves to the nearest remaining item |
-| `Escape` | Clears the selection; focus stays on the item |
-| `F2`, `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Opens the inline text editor of the focused item; on a line of the default mode, its first title |
-| `Shift+F10`, the context-menu key, `Alt+Enter` (Win), `Option+Return` (macOS) | Opens the item actions menu of the focused item or line |
-| `Ctrl+Z` / `Ctrl+Shift+Z` (Win), `CMD+Z` / `CMD+Shift+Z` (macOS) | Undo / Redo |
-| `Ctrl+A` (Win), `CMD+A` (macOS) | Selects all items |
+| <kbd>Shift</kbd> + arrow keys | Moves the selected items by ten grid steps |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow keys | Connects the focused shape to the nearest shape in that direction; focus and selection move to that shape, so the next press continues the chain (default mode, with connection points on) |
+| <kbd>Delete</kbd> (<kbd>Del</kbd>), <kbd>Backspace</kbd> | Deletes the selected items; focus moves to the nearest remaining item |
+| <kbd>Escape</kbd> | Clears the selection; focus stays on the item |
+| <kbd>F2</kbd>, <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Enter</kbd> (macOS) | Opens the inline text editor of the focused item; on a line of the default mode, its first title |
+| <kbd>Shift</kbd> + <kbd>F10</kbd>, the context-menu key, <kbd>Alt</kbd> + <kbd>Enter</kbd> (Win), <kbd>Option</kbd> + <kbd>Return</kbd> (macOS) | Opens the item actions menu of the focused item or line |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> (Win), <kbd>Cmd</kbd> + <kbd>Z</kbd> / <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> (macOS) | Undo / Redo |
+| <kbd>Ctrl</kbd> + <kbd>A</kbd> (Win), <kbd>Cmd</kbd> + <kbd>A</kbd> (macOS) | Selects all items |
 
 #### Shapebar
 
 | Keys | Action |
 | ---- | ------ |
-| `Arrow-Up`, `Arrow-Down` | Moves focus to the previous or next section header or shape; the shapes of a collapsed section are skipped |
-| `Home`, `End` | Moves focus to the first or last button |
-| `Enter`, `Space` | On a section header, collapses or expands the section. On a shape, adds the shape to the middle of the visible grid area; the new shape gets focus and is selected |
+| <kbd>Arrow-Up</kbd>, <kbd>Arrow-Down</kbd> | Moves focus to the previous or next section header or shape; the shapes of a collapsed section are skipped |
+| <kbd>Home</kbd>, <kbd>End</kbd> | Moves focus to the first or last button |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> | On a section header, collapses or expands the section. On a shape, adds the shape to the middle of the visible grid area; the new shape gets focus and is selected |
 
 #### Toolbar
 
 | Keys | Action |
 | ---- | ------ |
-| `Arrow-Left`, `Arrow-Right`, `Home`, `End` | Moves focus between the toolbar items, including the zoom buttons |
-| `Enter`, `Space` | Opens the menu of an item and moves focus to its first command, or activates a button; a zoom button zooms by one step and announces the new zoom |
-| `Arrow-Down` | Opens the menu of an item and moves focus to its first command |
-| `Arrow-Up` | Opens the menu of an item and moves focus to its last command |
-| `Escape` | Closes the menu and returns focus to its item |
+| <kbd>Arrow-Left</kbd>, <kbd>Arrow-Right</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | Moves focus between the toolbar items, including the zoom buttons |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> | Opens the menu of an item and moves focus to its first command, or activates a button; a zoom button zooms by one step and announces the new zoom |
+| <kbd>Arrow-Down</kbd> | Opens the menu of an item and moves focus to its first command |
+| <kbd>Arrow-Up</kbd> | Opens the menu of an item and moves focus to its last command |
+| <kbd>Escape</kbd> | Closes the menu and returns focus to its item |
 
 #### Editbar
 
-`Tab` and `Shift+Tab` move through the fields. Changing a field updates the diagram in place, without moving focus or opening a window.
+<kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move through the fields. Changing a field updates the diagram in place, without moving focus or opening a window.
 
-Deleting and editing can be undone with `Ctrl+Z` and redone with `Ctrl+Shift+Z`. To confirm or cancel an addition or a removal, handle the [`beforeAdd`](api/data_collection/beforeadd_event.md) and [`beforeRemove`](api/data_collection/beforeremove_event.md) events of the diagram data.
+Deleting and editing can be undone with <kbd>Ctrl</kbd> + <kbd>Z</kbd> and redone with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>. To confirm or cancel an addition or a removal, handle the [`beforeAdd`](api/data_collection/beforeadd_event.md) and [`beforeRemove`](api/data_collection/beforeremove_event.md) events of the diagram data.
 
 The full list of editor keys, with the key strings of the `hotkeys` property, is in the [Hotkey list](guides/diagram_editor/hot_keys.md).
 
@@ -371,12 +371,12 @@ The full list of editor keys, with the key strings of the `hotkeys` property, is
 
 | Part | Keys |
 | ---- | ---- |
-| Item actions menu, swimlane subheader menu, toolbar menus | `Arrow-Up` and `Arrow-Down` move between the commands; `Enter` or `Space` runs a command or opens its submenu; `Escape` closes the menu and returns focus to the item or control that opened it |
-| Inline text editor | `Enter` saves the text, `Shift+Enter` inserts a line break, `Escape` discards the changes; both close the editor and return focus to the edited item, and from a line title to its line |
-| Color, date and time fields of the editbar | `Escape` closes the popup and returns focus to the field |
-| Combo boxes of the editbar | The active option is exposed with `aria-activedescendant`; `Escape` closes the list |
+| Item actions menu, swimlane subheader menu, toolbar menus | <kbd>Arrow-Up</kbd> and <kbd>Arrow-Down</kbd> move between the commands; <kbd>Enter</kbd> or <kbd>Space</kbd> runs a command or opens its submenu; <kbd>Escape</kbd> closes the menu and returns focus to the item or control that opened it |
+| Inline text editor | <kbd>Enter</kbd> saves the text, <kbd>Shift</kbd> + <kbd>Enter</kbd> inserts a line break, <kbd>Escape</kbd> discards the changes; both close the editor and return focus to the edited item, and from a line title to its line |
+| Color, date and time fields of the editbar | <kbd>Escape</kbd> closes the popup and returns focus to the field |
+| Combo boxes of the editbar | The active option is exposed with `aria-activedescendant`; <kbd>Escape</kbd> closes the list |
 
-The color palette is a grid of named colors. Focus is never trapped: `Tab` and `Shift+Tab` leave the diagram and each editor region.
+The color palette is a grid of named colors. Focus is never trapped: <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> leave the diagram and each editor region.
 
 ## Pointer alternatives
 
@@ -384,12 +384,12 @@ Every operation that uses dragging has a single-pointer or keyboard alternative:
 
 | Pointer operation | Alternative |
 | ----------------- | ----------- |
-| Dragging a shape from the shapebar | A click on the preview, or `Enter` or `Space` on the focused preview: the shape is added to the middle of the visible grid area, focused and selected. A dragged shape is added only when it is released over the grid area |
-| Dragging a line from a connection point | `Alt`+`Shift`+arrow on the focused shape; or the Connect control of the toolbar of an item followed by a click on another shape, where `Escape` or a click on empty space cancels |
-| Moving a shape | The arrow keys move the selected items by one grid step, `Shift`+arrow keys by ten; the X and Y fields of the editbar |
+| Dragging a shape from the shapebar | A click on the preview, or <kbd>Enter</kbd> or <kbd>Space</kbd> on the focused preview: the shape is added to the middle of the visible grid area, focused and selected. A dragged shape is added only when it is released over the grid area |
+| Dragging a line from a connection point | <kbd>Alt</kbd> + <kbd>Shift</kbd> + arrow on the focused shape; or the Connect control of the toolbar of an item followed by a click on another shape, where <kbd>Escape</kbd> or a click on empty space cancels |
+| Moving a shape | The arrow keys move the selected items by one grid step, <kbd>Shift</kbd> + arrow keys by ten; the X and Y fields of the editbar |
 | Resizing and rotating a shape | The Width, Height and Angle fields of the editbar |
 | Changing the shape of a line | The Straight and Elbow options of the editbar |
-| Selecting several items with a selection box | `Shift+Space`, `Ctrl`+`Shift`+arrow keys, `Ctrl+A` |
+| Selecting several items with a selection box | <kbd>Shift</kbd> + <kbd>Space</kbd>, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + arrow keys, <kbd>Ctrl</kbd> + <kbd>A</kbd> |
 
 Moving an item into another group or under another parent, and placing line points and the line title, are pointer features. For a non-drag alternative, bind the public data API to your own controls or shortcuts: [`data.update()`](api/data_collection/update_method.md) with `parent` (org chart and mindmap shapes, PERT tasks and projects), `groupChildren` (groups and swimlane cells), `points` (lines) or `distance` (line titles). It takes a small customization:
 
@@ -403,7 +403,7 @@ document.querySelector("#move_under").addEventListener("click", () => {
 });
 ~~~
 
-Pointer actions complete on release, and every added shape or line can be removed with `Ctrl+Z`.
+Pointer actions complete on release, and every added shape or line can be removed with <kbd>Ctrl</kbd> + <kbd>Z</kbd>.
 
 ## Low vision and color
 
@@ -432,7 +432,7 @@ The themes recolor items drawn with the default colors at render. Diagrams saved
 - **Zoom and reflow.** Text is HTML text sized in CSS units and scales with browser zoom; at 200% no content or function is lost, and the diagram scrolls in both directions. The editor zoom scales the diagram as well, and the editor keeps its toolbar, shapebar and editbar in view while the diagram is edited.
 - **Text spacing.** With WCAG text-spacing overrides applied, the editor panels, menus and the text of flow shapes, groups, swimlanes and lines remain readable.
 - **Target size.** Controls are at least 24 by 24 CSS pixels or spaced apart. The expand icons and the swimlane subheader menu icon have a 24 by 24 pixel hit area, the end and point grips of a selected line too, and the toolbar of a line is placed clear of its grips.
-- **Tooltips.** Tooltips stay visible while the pointer is over them, don't time out, and close with `Escape`.
+- **Tooltips.** Tooltips stay visible while the pointer is over them, don't time out, and close with <kbd>Escape</kbd>.
 - **Motion.** Two short animations, of 0.2 s and 0.5 s, run once. Nothing moves, blinks or scrolls automatically.
 
 ## Host-page responsibilities
