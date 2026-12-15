@@ -292,7 +292,9 @@ Every shortcut uses <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS), <kbd>Alt</kbd> or
 
 A focused item shows a 2 px focus ring outside its edge. A focused line of the default editor shows the ring along the line. In the editor, an item that is the only selected item shows focus by its dashed selection outline.
 
-<!-- TODO: screenshot - a focused shape with the focus ring in the default theme, with a descriptive alt text -->
+In the following image, the Manager card of an org chart has keyboard focus:
+
+<img src={require("@site/static/img/accessibility/focus_ring_default.png").default} alt="An org chart in the default theme with a focus ring around the Manager card" width="400" />
 
 ### Diagram
 
@@ -419,9 +421,13 @@ In these themes:
 
 The themes recolor items drawn with the default colors at render. Diagrams saved with the default colors get the contrast colors too, and the data doesn't change. A color you set through the data that differs from the default stays as it is. The variables behind these colors are listed in [Adjusting the colors of diagram items](guides/themes/base_themes_configuration.md#adjusting-the-colors-of-diagram-items).
 
-<!-- TODO: screenshot - the default editor in the contrast-light theme, with a descriptive alt text -->
+The following image shows the editor in the `contrast-light` theme. The shapes, the group and the editbar fields have dark outlines, and the pressed alignment toggles have an inset frame:
 
-<!-- TODO: screenshot - a focused shape in the contrast-dark theme, with a descriptive alt text -->
+<img src={require("@site/static/img/accessibility/contrast_light_editor.png").default} alt="The editor in the contrast-light theme, with dark outlines on shapes, groups and editbar fields" width="930" />
+
+In the `contrast-dark` theme, the focus ring has a lighter color, so it stays clearly visible on the dark background:
+
+<img src={require("@site/static/img/accessibility/focus_ring_contrast_dark.png").default} alt="An org chart in the contrast-dark theme with a focus ring around the Manager card" width="400" />
 
 ### Other low-vision support
 
