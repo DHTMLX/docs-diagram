@@ -484,6 +484,7 @@ module.exports = {
                     "api/diagram_editor/editbar/complex_controls/header", // New
                     "api/diagram_editor/editbar/complex_controls/headercommon", // New
                     "api/diagram_editor/editbar/complex_controls/headerposition", // New
+                    "api/diagram_editor/editbar/complex_controls/lineends", // New
                     "api/diagram_editor/editbar/complex_controls/lineshape", // New
                     "api/diagram_editor/editbar/complex_controls/pointerview", // New
                     "api/diagram_editor/editbar/complex_controls/position", // New

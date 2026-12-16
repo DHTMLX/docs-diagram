@@ -22,6 +22,7 @@ Refer to the [Editbar configuration](guides/diagram_editor/editbar.md) guide for
 | [](api/diagram_editor/editbar/complex_controls/header.md)        		| @getshort(api/diagram_editor/editbar/complex_controls/header.md)        |
 | [](api/diagram_editor/editbar/complex_controls/headercommon.md)  		| @getshort(api/diagram_editor/editbar/complex_controls/headercommon.md)  |
 | [](api/diagram_editor/editbar/complex_controls/headerposition.md)		| @getshort(api/diagram_editor/editbar/complex_controls/headerposition.md)|
+| [](api/diagram_editor/editbar/complex_controls/lineends.md)      		| @getshort(api/diagram_editor/editbar/complex_controls/lineends.md)      |
 | [](api/diagram_editor/editbar/complex_controls/lineshape.md)     		| @getshort(api/diagram_editor/editbar/complex_controls/lineshape.md)     |
 | [](api/diagram_editor/editbar/complex_controls/pointerview.md)   		| @getshort(api/diagram_editor/editbar/complex_controls/pointerview.md)   |
 | [](api/diagram_editor/editbar/complex_controls/position.md)      		| @getshort(api/diagram_editor/editbar/complex_controls/position.md)      |
