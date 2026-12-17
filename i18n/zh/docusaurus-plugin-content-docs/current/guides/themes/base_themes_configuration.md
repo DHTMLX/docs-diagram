@@ -163,9 +163,43 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解如何�
 [PERT 图模式下 Diagram 中](/#diagram-in-the-pert-mode)任务的外观由 `--dhx-shape-pert-header-background` CSS 变量定义。该变量在[默认](guides/themes.md#light-theme-default)主题中的指定方式如下：
 
 ~~~jsx
---dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #4672FA);
 ~~~
 
 - 当 PERT 图模式下的 Diagram 与 DHTMLX Gantt 一起使用时，Gantt 图表当前的配色方案将应用于 Diagram 任务
-- 当 Diagram 单独使用时，上述 CSS 变量将被设置为默认值 `#537CFA`
+- 当 Diagram 单独使用时，上述 CSS 变量将被设置为默认值 `#4672FA`
+
+其他 PERT 颜色由以下 CSS 变量定义：
+
+- `--dhx-shape-pert-milestone-background` - 里程碑的背景色，默认值为 `#C550EC`
+- `--dhx-pert-link-color` - 链接的颜色，默认值为 `#555D63`
+- `--dhx-pert-project-border-color` - 使用默认 `stroke` 的项目边框，默认值为 `#20B56D`（在深色主题中为 `#20B56DB3`）
+
+各主题的具体数值列于 [内置主题](guides/themes.md) 一文中。
+
+## 调整 Diagram 元素的颜色 {#adjusting-the-colors-of-diagram-items}
+
+Diagram 元素的默认颜色由 CSS 变量定义。以下变量适用于每个主题：
+
+- `--dhx-diagram-border-color` - 使用默认 `stroke` 的组、泳道和泳道单元格的轮廓（`#B8C6D6`）
+- `--dhx-diagram-card-border-color` - 组织结构图模式下未选中卡片的边框
+- `--dhx-diagram-toggle-icon-color` - 组织结构图和思维导图模式下形状的展开/折叠图标
+- `--dhx-pert-project-border-color` - 使用默认 `stroke` 的 PERT 项目边框
+- `--dhx-diagram-editbar-field-border-color` - 编辑栏字段的边界
+
+在 `"contrast-light"` 和 `"contrast-dark"` 主题中，以下变量还会重新为使用默认颜色绘制的元素上色：
+
+- `--dhx-diagram-border-color` - 使用默认 `stroke` 的流程图形状轮廓（`#B8C6D6`）
+- `--dhx-diagram-line-color` - 使用默认 `stroke` 的组织结构图和思维导图模式连接线（`#CCC`）
+- `--dhx-pert-link-color` - 使用默认 `stroke` 的 PERT 链接（`#555D63`）
+
+与默认颜色的匹配是精确且区分大小写的：以不同方式书写的颜色（例如 `#ccc`）将被保留。通过数据设置的、与默认值不同的颜色同样会被保留。
+
+~~~html
+<style>
+    [data-dhx-theme='light'] {
+        --dhx-diagram-border-color: #6B85A3;
+    }
+</style>
+~~~
 

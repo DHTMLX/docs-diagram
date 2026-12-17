@@ -23,8 +23,8 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 editor
 
 事件的回调函数使用以下参数调用：
 
-- `iconId` - 工具栏控件的类型或 id
-- `shape` - 包含项目配置的对象
+- `iconId` - 工具栏控件的 id：当前模式的 [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) 值之一，或自定义图标的 id。在组织结构图模式下，形状菜单的命令会带有自己的 id：`"addPartner"`、`"addAssistant"`、`"vertical"`、`"horizontal"` 或 `"remove"`
+- `shape` - 包含项目配置的对象。在默认模式下，为选中项目的数组
 
 ### 返回值 {#returns}
 

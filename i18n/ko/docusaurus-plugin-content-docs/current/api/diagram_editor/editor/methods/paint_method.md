@@ -10,6 +10,8 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 에디터의
 
 @short: 에디터를 다시 그립니다
 
+이 메서드는 Toolbar와 Shapebar의 텍스트도 현재 로케일에서 다시 읽어오므로, 에디터가 생성된 후에 호출한 `setLocale()`을 반영합니다.
+
 ### 사용법 {#usage}
 
 ~~~jsx
@@ -24,3 +26,7 @@ editor.parse(data);
 
 editor.paint();
 ~~~
+
+**변경 로그**: 현재 로케일을 읽어오는 기능은 v6.2에서 추가되었습니다
+
+**관련 문서**: [현지화](guides/localization.md)

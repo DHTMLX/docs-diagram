@@ -36,6 +36,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 
     // 若 `wrap:true`，请查看 Fieldset 的 label 属性
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 默认为 "top"
 
@@ -86,6 +87,7 @@ RadioGroup 内单选按钮的配置对象：
 - `width` -（可选）控件的宽度。默认为 `"content"`
 - `padding` -（可选）设置单元格与 RadioGroup 控件边框之间的内边距
 - `label` -（可选）指定控件的标签
+- `ariaLabel` -（可选）分组的无障碍名称，供屏幕阅读器播报。带有可见 `label` 的分组以该标签命名，因此请为没有标签的分组设置 `ariaLabel`
 - `labelWidth` -（可选）设置控件标签的宽度
 - `labelPosition` -（可选）定义标签的位置：`"left"` | `"top"`。默认为 `"top"`
 

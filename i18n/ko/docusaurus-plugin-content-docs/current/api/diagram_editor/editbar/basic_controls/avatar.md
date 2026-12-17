@@ -38,6 +38,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 A
 
     // `wrap:true`인 경우 Fieldset의 label 속성을 확인하세요
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 기본값은 "top"
 
@@ -81,6 +82,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 A
 - `height` - (선택 사항) 컨트롤의 높이입니다. 기본값은 `"content"`입니다
 - `padding` - (선택 사항) Avatar 컨트롤의 셀과 테두리 사이의 여백을 설정합니다
 - `label` - (선택 사항) 컨트롤의 레이블을 지정합니다
+- `ariaLabel` - (선택 사항) 스크린 리더가 읽는 업로드 컨트롤의 접근 가능한 이름입니다. 표시되는 `label`이 있는 컨트롤은 그 레이블로 이름이 지정되므로, 레이블이 없는 컨트롤에는 `ariaLabel`을 설정하세요
 - `labelWidth` - (선택 사항) 컨트롤의 레이블 너비를 설정합니다
 - `labelPosition` - (선택 사항) 레이블의 위치(`"left"` | `"top"`)를 정의합니다. 기본값은 `"top"`입니다
 - `accept` - (선택 사항) 선택한 파일의 유형/확장자를 지정할 수 있습니다. 기본값은 *"image/*"*입니다. [자세히 보기](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept)

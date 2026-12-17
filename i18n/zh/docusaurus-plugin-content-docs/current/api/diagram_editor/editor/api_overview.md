@@ -54,6 +54,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中查看 Editor
 
 | Name                                                          	| 描述                                                       	   	|
 | :---------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| [](api/diagram_editor/editor/config/arialabel_property.md)       | @getshort(api/diagram_editor/editor/config/arialabel_property.md)     	|
 | [](api/diagram_editor/editor/config/autoplacement_property.md)   	| @getshort(api/diagram_editor/editor/config/autoplacement_property.md) 	|
 | [](api/diagram_editor/editor/config/connectionpoints_property.md) | @getshort(api/diagram_editor/editor/config/connectionpoints_property.md) 	|
 | [](api/diagram_editor/editor/config/defaults_property.md)         | @getshort(api/diagram_editor/editor/config/defaults_property.md)       	|

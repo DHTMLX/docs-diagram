@@ -33,6 +33,7 @@ description: You can explore the Timepicker control of Editbar in the documentat
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -63,6 +64,7 @@ description: You can explore the Timepicker control of Editbar in the documentat
 - `timeFormat` - (optional) defines what clock format is activated: the 12-hour or 24-hour one. Set the property to *12* or *24*, correspondingly. *24* by default
 - `valueFormat` - (optional) defines the format of the value to be applied when working with the events of the timepicker control: `"string"` | `"timeObject"`. `"string"` by default
 - `label` - (optional) specifies a label for the control
+- `ariaLabel` - (optional) the accessible name of the control, read by screen readers. A control with a visible `label` is named by it, so set `ariaLabel` for a control without one
 - `labelWidth` - (optional) sets the label width of the control
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 

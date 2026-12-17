@@ -17,6 +17,7 @@ description: You can explore the ToggleGroup control of Editbar in the documenta
     type: "toggleGroup",
     options: object[],
     key?: string | string[],
+    ariaLabel?: string,
 
     full?: boolean, // false by default
     gap?: number, // 0 by default
@@ -45,6 +46,7 @@ Toggle configuration object inside ToggleGroup:
     disabled?: boolean,
     full?: boolean,
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -62,6 +64,7 @@ The objects with the `toggle` configuration inside the control can be used both 
 
 - `type` - (required) the type of a control. Set it to `"toggleGroup"`
 - `key` - (optional) the name of the specified/modified property or the path to it in the object of a Diagram item
+- `ariaLabel` - (optional) the accessible name of the group, read by screen readers
 - `options` - (required) an array of ToggleGroup options, each option is set as an *object* with a set of `key:value` pairs - [attributes of options and their values](#toggle-properties)
 - `hidden` - (optional) defines whether a ToggleGroup is hidden. *false* by default
 - `disabled` - (optional) defines whether a control is enabled (*false*) or disabled (*true*). *false* by default
@@ -107,6 +110,7 @@ Note that we strongly recommend not redefining the service properties and method
 - `disabled` - (optional) defines whether an option is enabled (*false*) or disabled (*true*). *false* by default
 - `full` - (optional) defines whether the option will be extended to the width specified by the `width` property. *false* by default
 - `text` - (optional) sets text inside the option. When initialized together with the `offText` property, the specified text will be rendered in the selected (pressed) state
+- `ariaLabel` - (optional) the accessible name of the option, read by screen readers. An option is named by its `text`, so set `ariaLabel` for an option that shows an icon only
 - `icon` - (optional) sets the CSS class of an icon displayed inside the option. When initialized together with the `offIcon` property, the specified CSS classes of icons will be rendered in the selected (pressed) state of the option
 - `offText` - (optional) sets the text that will be rendered in the unselected (unpressed) state of the option
 - `offIcon` - (optional) sets the CSS class of an icon that will be rendered in the unselected (unpressed) state of the option

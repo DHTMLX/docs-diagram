@@ -8,6 +8,7 @@ description: Изучите свойства редактора в докуме�
 
 | Name                                                          	| Описание                                                       	   	|
 | :---------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| [](api/diagram_editor/editor/config/arialabel_property.md)       | @getshort(api/diagram_editor/editor/config/arialabel_property.md)     	|
 | [](api/diagram_editor/editor/config/autoplacement_property.md)   	| @getshort(api/diagram_editor/editor/config/autoplacement_property.md) 	|
 | [](api/diagram_editor/editor/config/connectionpoints_property.md) | @getshort(api/diagram_editor/editor/config/connectionpoints_property.md) 	|
 | [](api/diagram_editor/editor/config/defaults_property.md)         | @getshort(api/diagram_editor/editor/config/defaults_property.md)       	|

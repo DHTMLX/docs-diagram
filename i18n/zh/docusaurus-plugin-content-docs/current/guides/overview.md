@@ -58,6 +58,11 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中学习 JavaSc
 - [本地化](guides/localization.md)
 - [内联编辑](guides/inline_editing.md)
 
+了解 Diagram 和编辑器如何配合键盘、屏幕阅读器和高对比度主题工作，并查看其与无障碍标准的符合情况。
+
+- [无障碍](accessibility.md)
+- [无障碍符合性报告](accessibility_conformance_report.md)
+
 ## 集成指南 {#integration-guides}
 
 这些文章提供了将 Diagram 与不同客户端框架配合使用的示例。

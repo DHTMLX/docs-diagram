@@ -8,6 +8,83 @@ description: 您可以在此了解 DHTMLX JavaScript Diagram 库的最新资讯�
 
 如果您正在将 Diagram 从旧版本升级，请查看 [迁移到新版本](migration.md) 了解详细信息。
 
+## 版本 6.2 {#version-62}
+
+`<DATE>` 发布
+
+### 新功能 {#new-functionality}
+
+- Diagram 和 Diagram Editor 中的[无障碍支持](accessibility.md)，以 WCAG 2.2 AA 级、Section 508 和 EN 301 549 为目标，详见[无障碍符合性报告（VPAT® 2.5）](accessibility_conformance_report.md)
+- Diagram。所有模式下的[键盘导航](accessibility.md#diagram)：
+    - 图表是单一的 Tab 停靠点，方向键在项目之间移动焦点：在组织结构图模式和思维导图模式下沿树形结构移动，在默认模式和 PERT 模式下移动到箭头方向上最近的项目
+    - <kbd>Home</kbd> / <kbd>End</kbd> 将焦点移动到第一个 / 最后一个项目
+    - <kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd> 展开和折叠项目，并将焦点移入和移出分组、PERT 项目和泳道
+    - <kbd>Space</kbd> / <kbd>Shift</kbd>+<kbd>Space</kbd> 选择获得焦点的项目或将其添加到选择中
+    - <kbd>F2</kbd> 打开获得焦点的项目的[内联文本编辑器](guides/inline_editing.md)
+    - <kbd>Shift</kbd>+<kbd>F10</kbd>、上下文菜单键或 <kbd>Alt</kbd>+<kbd>Enter</kbd> 以菜单形式打开[项目工具栏](api/diagram/toolbar_property.md)的命令
+- Diagram。[屏幕阅读器支持](accessibility.md#screen-reader-support)：
+    - 形状在默认模式和 PERT 模式下以列表形式呈现，在组织结构图模式和思维导图模式下以树形结构呈现，并提供名称、类型、层级以及展开和选中状态
+    - 获得焦点的形状会描述其连接关系以及其线条的标题
+    - 分组、PERT 项目和泳道以其标题命名，PERT 任务的名称包含其日期和工期
+    - 泳道的行和列命令通过图表的实时区域进行[播报](accessibility.md#announcing-dynamic-changes)
+- Diagram API。支持设置图表的无障碍名称、向屏幕阅读器发送消息以及移动键盘焦点：
+    - 新增 [`ariaLabel`](api/diagram/arialabel_property.md) 配置属性
+    - 新增 [`announce()`](api/diagram/announce_method.md) 方法
+    - 新增 [`focusItem()`](api/diagram/focusitem_method.md) 方法
+- Diagram API。支持在项目操作菜单中为项目工具栏的命令添加子菜单和快捷键文本：
+    - Diagram 的 [`toolbar`](api/diagram/toolbar_property.md) 属性的图标对象新增 `items` 和 `hotkey` 参数
+    - Diagram Editor 的 [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) 属性的图标对象新增 `items` 和 `hotkey` 参数
+- Diagram Editor。[键盘导航](accessibility.md#editor)：
+    - <kbd>Tab</kbd> 在工具栏、形状栏、网格区域和 Editbar 之间移动焦点
+    - <kbd>Ctrl</kbd>（<kbd>Cmd</kbd>）+ 方向键在网格区域的项目之间移动焦点和选择，包括默认模式下的线条；<kbd>Ctrl</kbd>（<kbd>Cmd</kbd>）+ <kbd>Shift</kbd> + 方向键将项目添加到选择中
+    - <kbd>Shift</kbd> + 方向键将所选项目移动十个网格步长，<kbd>Escape</kbd> 清除选择
+    - <kbd>Alt</kbd> + <kbd>Shift</kbd> + 方向键将获得焦点的形状连接到该方向上最近的形状
+    - 方向键在形状栏的项目之间移动焦点，<kbd>Enter</kbd> 或 <kbd>Space</kbd> 将获得焦点的项目添加到可见网格区域的中央
+- Diagram Editor。拖动操作的[指针替代方式](accessibility.md#pointer-alternatives)：
+    - 点击[形状栏](guides/diagram_editor/shapebar.md)项目会将形状添加到可见网格区域的中央
+    - 当形状工具栏的 Connect 图标处于开启状态时，点击另一个形状会[连接这两个形状](guides/diagram_editor/grid_area.md#managing-lines)
+- Diagram Editor。屏幕阅读器支持：
+    - 工具栏、形状栏、网格区域和 Editbar 均为具名区域，新增的 [`ariaLabel`](api/diagram_editor/editor/config/arialabel_property.md) 配置属性会将编辑器名称添加到这些区域的名称中
+    - Editbar 的字段以其标签命名
+    - 工具栏菜单中的切换项会报告其是否处于选中状态，工具栏 [`items`](api/diagram_editor/toolbar/config/items_property.md) 新增的 `isChecked` 属性为自定义切换项提供相同的功能
+    - 删除项目、连接形状、应用自动布局、缩放以及更正网格步长时会进行[播报](accessibility.md#announcing-dynamic-changes)
+- [高对比度主题](accessibility.md#highcontrastthemes)。在 `"contrast-light"` 和 `"contrast-dark"` 主题中，形状、线条、分组、泳道和 PERT 项目的默认颜色满足 AA 级对比度要求。在所有主题中，展开/折叠图标、泳道子标题的菜单图标以及线条的手柄均具有 24 × 24 px 的点击区域
+- 通过 `diagram` 本地化的新 `aria_*` 键对屏幕阅读器读出的名称和播报进行[本地化](guides/localization.md#accessible-names)
+
+### 更新 {#updates}
+
+- Diagram API。Diagram 的 [`toolbar`](api/diagram/toolbar_property.md) 属性和 Diagram Editor 的 [`shapeToolbar`](api/diagram_editor/editor/config/shapetoolbar_property.md) 属性的图标对象的 `tooltip` 参数可以接受函数，使文本随本地化的更改而更新
+- Diagram API。在项目操作菜单中选择命令时，也会触发 [`shapeIconClick`](api/diagram/shapeiconclick_event.md) 事件。通过键盘打开泳道子标题的命令时，也会触发 [`beforeSubmenuOpen`](api/diagram/beforesubmenuopen_event.md) 和 [`afterSubmenuOpen`](api/diagram/aftersubmenuopen_event.md) 事件
+- Diagram。PERT 任务标题、里程碑和项目边框在浅色和深色主题中具有更高的对比度。请查看 [PERT 颜色](guides/themes/base_themes_configuration.md#adjusting-the-look-of-tasks-in-the-pert-mode)
+- Diagram。使用默认颜色的文本形状的文本会跟随主题的文本颜色，因此在深色主题中也清晰可读
+- Diagram Editor。<kbd>Ctrl</kbd>+<kbd>Enter</kbd> 与 <kbd>F2</kbd> 一样打开获得焦点的项目的内联文本编辑器，并且不再属于 [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md)
+- Diagram Editor。在创建编辑器之后调用 `dhx.i18n.setLocale()` 时，编辑器的文本会随之更新：工具栏和形状栏在调用 [`paint()`](api/diagram_editor/editor/methods/paint_method.md) 方法之后更新，Editbar 在下一次选择时更新，项目工具栏在显示时更新
+- Diagram Editor。没有自身文本的形状栏项目显示形状类型的本地化名称，从这些项目添加的形状也使用相同的文本
+- Diagram Editor。工具栏的缩放控件由可通过方向键访问的常规工具栏项目组成，页面上的每个编辑器都显示各自的缩放值
+- Diagram Editor。Editbar 中标题的可见性切换按钮在两种状态下都保留 "Visible" 文本；图标显示其状态
+
+### 修复 {#fixes}
+
+- Diagram。修复了在 `suite.js` 或其他定义 `dhx.i18n` 的脚本之后加载 `diagram.js` 时出现的脚本错误
+- Diagram。修复了在加载库之前定义 `diagram` 本地化时，泳道子标题的菜单以及新泳道单元格和线条标题的默认文本仍为英文的问题
+- Diagram。修复了在未打开内联编辑器时按下 <kbd>Escape</kbd> 或点击页面出现的脚本错误
+- Diagram。修复了销毁图表后内联编辑器仍保持打开的问题
+- Diagram。修复了显示与已折叠分组中的项目相连的线条的问题
+- Diagram。修复了包含以 `open: false` 加载的项目时 PERT 图无法渲染的问题
+- Diagram Editor。修复了 `destructor()` 方法两次销毁图表，并在内存中遗留编辑器的上下文菜单和事件监听器的问题
+- Diagram Editor。修复了在加载库之前定义 `diagram` 本地化时，形状栏、项目工具栏的提示和组织结构图卡片的菜单仍为英文的问题
+- Diagram Editor。修复了将形状拖动到不接受它的已折叠分组上方时显示放置指示器的问题
+- Diagram Editor。修复了未拖动而点击连接点后添加长度为零的线条的问题
+- Diagram Editor。修复了为未经点击而被选中的线条添加标题时出现的脚本错误
+- Diagram Editor。修复了所选线条的工具栏遮挡线条手柄的问题
+- Diagram Editor。修复了线条的分段手柄偏离其分段中点的问题
+- Diagram Editor。修复了使用方向键移动所选项目时页面滚动的问题
+- Diagram Editor。修复了在选中线条时按下 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 后编辑器热键停止工作的问题
+- Diagram Editor。修复了更改本地化后形状栏中已折叠的默认分区再次打开的问题
+- Diagram Editor。修复了 Grid step 字段保留低于最小值的值或空值的问题
+- Diagram Editor。修复了页面上有两个编辑器时缩放值显示在另一个编辑器中的问题
+- Diagram Editor。修复了通过 `dhx.setTheme()` 设置主题时 Theme 菜单未勾选当前主题的问题
+
 ## 版本 6.1.8 {#version-618}
 
 2026 年 12 月 7 日发布

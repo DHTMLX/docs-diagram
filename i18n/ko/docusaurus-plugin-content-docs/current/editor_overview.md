@@ -19,7 +19,7 @@ DHTMLX Diagram 컴포넌트는 깔끔하고 보기 좋은 다이어그램을 만
 - [grid area](guides/diagram_editor/grid_area.md)
 - [editbar](guides/diagram_editor/editbar.md)
 
-다이어그램을 만들려면 shapebar에서 필요한 항목을 드래그하거나 도형 toolbar를 통해 항목의 복사본을 만들어야 합니다.
+다이어그램을 만들려면 shapebar에서 필요한 항목을 드래그하거나, 그곳에서 클릭하거나, 도형 toolbar를 통해 항목의 복사본을 만들어야 합니다.
 
 [editbar의 사이드바 옵션](guides/diagram_editor/editbar.md)을 통해 항목의 속성을 조정할 수 있습니다. 스타일링 프로세스를 가속화하려면 `Alt (Option) + Ctrl (Cmd) + С` 조합을 사용하여 항목의 스타일을 복사하고, `Alt (Option) + Ctrl (Cmd) + V`를 사용하여 선택한 항목에 이 스타일을 적용하십시오.
 

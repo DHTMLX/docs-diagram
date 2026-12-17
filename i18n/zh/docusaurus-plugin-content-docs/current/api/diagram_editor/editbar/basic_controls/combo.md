@@ -44,6 +44,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 
     // 当 `wrap:true` 时，请查看 Fieldset 的标签属性
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 默认为 "top"
 
@@ -92,6 +93,7 @@ Combo 内部的选项配置对象：
 - `template` -（可选）设置弹出列表中选项的显示模板
 - `virtual` -（可选）在滚动选项列表时启用数据的动态加载。默认值为 *false*
 - `label` -（可选）为控件指定标签
+- `ariaLabel` -（可选）控件的无障碍名称，供屏幕阅读器播报。带有可见 `label` 的控件以该标签命名，因此请为没有标签的控件设置 `ariaLabel`
 - `labelPosition` -（可选）定义标签的位置：`"left"` | `"top"`。默认值为 `"top"`
 - `labelWidth` -（可选）设置控件标签的宽度
 

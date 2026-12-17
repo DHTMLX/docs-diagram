@@ -158,7 +158,7 @@ diagram.autoPlace();
 ## 调整 Diagram 的缩放比例 {#adjusting-the-diagram-scale}
 
 如有需要，您可以缩放图表以适应您的应用程序。这可以借助 [`scale`](api/diagram/scale_property.md) 选项来实现。
-默认情况下，其值设置为 1。因此，要放大图表，请将该选项设置为大于 1 的值；要缩小图表，则相应地设置为小于 1 的值。
+默认情况下，其值设置为 1。因此，要放大图表，请将该选项设置为大于 1 的值，要缩小图表，请将其设置为小于 1 的值。
 
 <iframe src="https://snippet.dhtmlx.com/9h89c3gl?mode=js" frameborder="0" class="snippet_iframe" width="100%" height="600"></iframe>
 

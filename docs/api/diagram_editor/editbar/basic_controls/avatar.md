@@ -38,6 +38,7 @@ description: You can explore the Avatar control of Editbar in the documentation 
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -81,6 +82,7 @@ While loading an image and sending it to the server via the `target` property, n
 - `height` - (optional) the height of a control. `"content"` by default
 - `padding` - (optional) sets padding between a cell and a border of the Avatar control
 - `label` - (optional) specifies a label for the control
+- `ariaLabel` - (optional) the accessible name of the upload control, read by screen readers. A control with a visible `label` is named by it, so set `ariaLabel` for a control without one
 - `labelWidth` - (optional) sets the label width of the control
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 - `accept` - (optional) allows specifying the type/extension of the selected file. *"image/*"* by default. [Check details](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept)

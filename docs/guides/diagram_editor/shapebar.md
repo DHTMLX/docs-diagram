@@ -8,6 +8,8 @@ description: You can learn about the Shapebar of editor in the documentation of 
 
 Shapebar is a part of the editor that renders previews of Diagram items. You can choose the necessary items and drag them from the Shapebar into the grid area.
 
+You can also click a preview without moving the pointer, or press `Enter` or `Space` on a focused preview. The item is added to the middle of the visible grid area, gets focus and is selected. See the [Hotkey list](guides/diagram_editor/hot_keys.md#shapebar) for the keys of the shapebar.
+
 :::note
 The Shapebar is available only in the editor initialized in the default mode (type: `"default"`).
 :::

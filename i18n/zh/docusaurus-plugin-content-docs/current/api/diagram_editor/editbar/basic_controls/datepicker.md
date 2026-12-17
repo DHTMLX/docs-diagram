@@ -41,6 +41,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 
     // 若 `wrap:true`，请查看 Fieldset 的 label 属性
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 默认为 "top"
 
@@ -79,6 +80,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Editba
 - `weekNumbers` -（可选）定义是否显示周数，默认为 *false*
 - `weekStart` -（可选）设置一周的起始日：`"saturday"` | `"monday"` | `"sunday"`。默认为 `"sunday"`
 - `label` -（可选）指定控件的标签
+- `ariaLabel` -（可选）控件的无障碍名称，供屏幕阅读器播报。带有可见 `label` 的控件以该标签命名，因此请为没有标签的控件设置 `ariaLabel`
 - `labelWidth` -（可选）设置控件标签的宽度
 - `labelPosition` -（可选）定义标签的位置：`"left"` | `"top"`。默认为 `"top"`
 

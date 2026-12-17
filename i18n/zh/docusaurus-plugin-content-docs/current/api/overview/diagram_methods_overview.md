@@ -9,10 +9,12 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Diagra
 | Name                                    | 描述                                    |
 | :-------------------------------------- | :--------------------------------------------- |
 | [](api/diagram/addshape_method.md)       | @getshort(../diagram/addshape_method.md)       |
+| [](api/diagram/announce_method.md)       | @getshort(../diagram/announce_method.md)       |
 | [](api/diagram/autoplace_method.md)      | @getshort(../diagram/autoplace_method.md)      |
 | [](api/diagram/collapseitem_method.md)   | @getshort(../diagram/collapseitem_method.md)   |
 | [](api/diagram/destructor_method.md)     | @getshort(../diagram/destructor_method.md)     |
 | [](api/diagram/expanditem_method.md)     | @getshort(../diagram/expanditem_method.md)     |
+| [](api/diagram/focusitem_method.md)      | @getshort(../diagram/focusitem_method.md)      |
 | [](api/diagram/getscrollstate_method.md) | @getshort(../diagram/getscrollstate_method.md) |
 | [](api/diagram/locate_method.md)         | @getshort(../diagram/locate_method.md)         |
 | [](api/diagram/paint_method.md)          | @getshort(../diagram/paint_method.md)          |

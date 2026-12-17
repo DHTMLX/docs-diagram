@@ -58,6 +58,11 @@ Diagram을 다양한 언어에 맞게 조정하고 텍스트 요소를 편집하
 - [현지화](guides/localization.md)
 - [인라인 편집](guides/inline_editing.md)
 
+다이어그램과 에디터가 키보드, 스크린 리더, 고대비 테마와 함께 작동하는 방식을 알아보고, 접근성 표준 준수 여부를 확인하세요.
+
+- [접근성](accessibility.md)
+- [접근성 적합성 보고서](accessibility_conformance_report.md)
+
 ## 통합 가이드 {#integration-guides}
 
 이 문서에서는 다양한 클라이언트 사이드 프레임워크와 함께 Diagram을 사용하는 예제를 제공합니다.

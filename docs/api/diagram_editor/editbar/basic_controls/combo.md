@@ -44,6 +44,7 @@ description: You can explore the Combo control of Editbar in the documentation o
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -92,6 +93,7 @@ Option configuration object inside Combo:
 - `template` - (optional) sets a template of displaying options in the popup list
 - `virtual` - (optional) enables dynamic loading of data on scrolling the list of options. *false* by default
 - `label` - (optional) specifies a label for a control
+- `ariaLabel` - (optional) the accessible name of the control, read by screen readers. A control with a visible `label` is named by it, so set `ariaLabel` for a control without one
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 - `labelWidth` - (optional) sets the width of the label of a control
 

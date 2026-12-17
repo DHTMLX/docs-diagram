@@ -8,7 +8,7 @@ description: You can learn about the Grid Area of editor in the documentation of
 
 Grid area is an area intended for editing a diagram. You can add new items, change their appearance and positioning, or remove them.
 
-In this section you will find what interface elements are available for each diagram item depending on the mode the editor is initialized in. The section also explains how to simplify designing a diagram by using keyboard shortcuts or operating several selected items at once.
+In this section you will find what interface elements are available for each diagram item depending on the mode the editor is initialized in. The section also explains how to simplify designing a diagram by using keyboard shortcuts or operating several selected items at once. The full set of keys is in the [Hotkey list](guides/diagram_editor/hot_keys.md).
 
 :::note
 Distance between points in the Grid area depends on the value of the [grid step](api/diagram_editor/editor/config/gridstep_property.md)
@@ -31,9 +31,9 @@ When you click on any shape, it becomes editable and gets personal interface ele
 - resizing handles (pull the handles of the editable shape to change its sizes)
 - a rotate icon (press the icon to rotate the shape)
 
-When the connection mode is enabled for a shape, you can set links to other shapes, adjust their position and form, as well as delete unnecessary links via the `"remove"` toolbar control.
+When the connection mode is enabled for a shape, you can set links to other shapes, adjust their position and form, as well as delete unnecessary links via the `"remove"` toolbar control. A click on another shape while the mode is on adds a line to it; `Escape` or a click on an empty area turns the mode off. From the keyboard, `Alt+Shift+Arrow` connects the focused shape to the nearest shape in that direction.
 
-Double-click the text of a shape to edit it.
+Double-click the text of a shape or press `F2` on the focused shape to edit it.
 
 ### Interface elements in the org chart mode
 
@@ -49,11 +49,13 @@ When you click on any shape, it becomes editable and gets personal interface ele
 
 - a toolbar that may include the following controls:
     - `"add"` - to add a new child for the selected shape
-    - *"add assistant"* - to add an assistant for the selected shape
-    - *"add partner"*  - to add a partner for the selected shape
-    - *"align vertically"* - to arrange children of the shape vertically
-    - *"align horizontally"* - to arrange children of the shape horizontally
-    - `"remove"` - to delete the selected shape (except for the root one) with its children
+    - `"menu"` - to open the menu of the shape with the following options:
+        - *Add partner* - to add a partner for the selected shape
+        - *Add assistant* - to add an assistant for the selected shape
+        - *Align children vertically* or *Align children horizontally* - to arrange children of the shape (for a shape with children)
+        - *Delete* - to delete the selected shape (except for the root one) with its children
+
+    `Shift+F10`, the context-menu key or `Alt+Enter` on a focused shape opens the same commands, with the options of the shape menu in the *Menu* submenu
 - resizing handles (pull the handles of the editable shape to change its sizes)
 - an icon to collapse/expand child shapes (if there are any)
 
@@ -61,7 +63,7 @@ When you click on an assistant or partner shape, it becomes editable and gets pe
 
 - `"remove"` - to delete the selected shape
 
-Double-click the text of a shape to edit it.
+Double-click the text of a shape or press `F2` on the focused shape to edit it.
 
 ### Interface elements in the mindmap mode
 
@@ -79,7 +81,7 @@ When you click on any shape, it becomes editable and gets personal interface ele
 - resizing handles (pull the handles of the editable shape to change its sizes)
 - an icon to collapse/expand child shapes
 
-Double-click the text of a shape to edit it.
+Double-click the text of a shape or press `F2` on the focused shape to edit it.
 
 ## Managing lines
 
@@ -87,7 +89,7 @@ In the default mode, you can set links to other shapes, adjust their position an
 
 ![](/img/line_with_toolbar.png)
 
-In the default mode, you can also add a text to the line by double-clicking on it. Click the text to define its direction or delete it. Double-click the text to edit it.
+In the default mode, you can also add a text to the line by double-clicking on it. Click the text to define its direction or delete it. Double-click the text to edit it. On a focused line, `F2` opens the first title of the line or adds one.
 
 ![](/img/line_with_text.png)
 
@@ -104,7 +106,7 @@ When you click on any group, it becomes editable and gets personal interface ele
     - `"remove"` - to delete the selected group;
 - resizing handles (pull the handles of the editable group to change its sizes).
 
-Double-click the text in the header of the group to edit it.
+Double-click the text in the header of the group or press `F2` on the focused group to edit it.
 
 ## Managing swimlanes
 
@@ -121,7 +123,7 @@ When you click on any swimlane, it becomes editable and gets personal interface 
     - `"remove"` - to delete the selected swimlane
 - resizing handles (pull the handles of the editable swimlane to change its sizes)
 
-You can also add, move, or remove columns or rows of the swimlane via the context menu options. The context menu will appear after the user clicks on the icon of a swimlane subheader.
+You can also add, move, or remove columns or rows of the swimlane via the context menu options. The context menu will appear after the user clicks on the icon of a swimlane subheader, or presses `Shift+F10`, the context-menu key or `Alt+Enter` on a focused subheader.
 
 ![](/img/swimlane_contextmenu.png)
 
@@ -147,7 +149,7 @@ If you need to change the width and color of the lines, or to hide them at all, 
 
 ## Manipulating multiple items
 
-You can select several diagram items by hovering over them with the left mouse button pressed. You can also select necessary items using keyboard shortcuts: Shift+Left Click.
+You can select several diagram items by hovering over them with the left mouse button pressed. You can also select necessary items using keyboard shortcuts: Shift+Left Click. From the keyboard, `Shift+Space` adds the focused item to the selection, and `Ctrl+Shift+Arrow` (`CMD+Shift+Arrow` on macOS) moves focus and adds the next item.
 
 You can operate all the selected items at once, namely:
 

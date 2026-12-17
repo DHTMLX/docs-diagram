@@ -15,7 +15,7 @@ description: Подробнее о событии afterSubmenuOpen вы може
 ~~~jsx
 afterSubmenuOpen: (
     id: string | number,
-    event: MouseEvent,
+    event: MouseEvent | KeyboardEvent,
     subHeaderId?: string
 ) => void;
 ~~~
@@ -25,7 +25,7 @@ afterSubmenuOpen: (
 Колбек события принимает следующие параметры:
 
 - `id` - (обязательный) идентификатор дорожки
-- `event` - (обязательный) нативный объект события HTML
+- `event` - (обязательный) объект нативного события HTML: `MouseEvent` при клике на иконку меню подзаголовка, `KeyboardEvent`, когда `Shift+F10`, клавиша контекстного меню или `Alt+Enter` на подзаголовке в фокусе открывает его команды
 - `subHeaderId` - (обязательный) идентификатор подзаголовка дорожки
 
 ### Пример {#example}
@@ -44,6 +44,9 @@ diagram.events.on("afterSubmenuOpen", (id, event, subheaderId) => {
 });
 ~~~
 
-**Журнал изменений**: Добавлено в v4.0
+**Журнал изменений**:
+
+- Добавлено в v4.0
+- Тип `KeyboardEvent` параметра `event` добавлен в v6.2
 
 **Полезная статья**: [Обработка событий](guides/event_handling.md)

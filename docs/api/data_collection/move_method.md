@@ -22,8 +22,8 @@ move(
 
 ### Parameters
 
-- `id` - (required) the id(s) of an item(s) to move
-- `index` - (required) the index to move an item(s) to
+- `id` - (required) the id of an item or an array of item ids to move
+- `index` - (required) the index to move the items to
 - `target` - (optional) the target data collection object
 
 ### Returns

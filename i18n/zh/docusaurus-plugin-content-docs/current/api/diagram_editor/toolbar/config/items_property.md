@@ -43,6 +43,7 @@ items: [
         css?: string | string[],
         items?: (string | object)[],
         checkIcon?: (editor: object) => string,
+        isChecked?: (editor: object) => boolean,
         handler?: (editor: object, event: Event) => void
     }, {...}
 ];
@@ -63,6 +64,10 @@ items: [
 - `items` - （可选）- 定义子元素的结构
 - `checkIcon` - （可选）- 返回图标 css 类的处理函数。调用时带有以下参数：
     - `editor` - Diagram Editor 对象
+- `isChecked` - （可选）- 返回切换项目是否处于选中状态的处理函数。调用时带有以下参数：
+    - `editor` - Diagram Editor 对象
+
+  Toolbar 会在编辑器创建时、菜单打开时，以及点击带有 `isChecked` 或 `checkIcon` 的项目后调用该处理函数。在菜单中，该项目会显示选中图标并带有 `aria-checked` 属性：没有 `group` 的项目是 `menuitemcheckbox`，带有 `group` 的项目是 `menuitemradio`。在 Toolbar 顶层，该项目会显示按下样式并带有 `aria-pressed` 属性。项目的 `handler` 会改变 `isChecked` 返回的状态，`checkIcon` 只改变图标
 - `handler` - （可选）- 当 `click` 或 `inputChange` 事件发生时运行的处理函数。调用时带有以下参数：
     - `editor` - Diagram Editor 对象
     - `event` - 一个[原生事件](https://developer.mozilla.org/en-US/docs/Web/API/Event)
@@ -139,7 +144,10 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-**更新日志**：v6.0 中新增
+**更新日志：**
+
+- v6.0 中新增
+- `isChecked` 参数在 v6.2 中新增
 
 **相关文章：** [Toolbar 配置](guides/diagram_editor/toolbar.md)
 

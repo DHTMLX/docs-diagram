@@ -36,6 +36,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 I
 
     // `wrap:true`인 경우 Fieldset의 label 속성을 확인하세요
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 기본값은 "top"
 
@@ -70,6 +71,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 I
 - `placeholder` - (선택 사항) 입력을 위한 힌트입니다
 - `readOnly` - (선택 사항) 입력이 읽기 전용인지 여부를 정의합니다. *false*가 기본값입니다
 - `label` - (선택 사항) 컨트롤의 레이블을 지정합니다
+- `ariaLabel` - (선택 사항) 스크린 리더가 읽는 컨트롤의 접근 가능한 이름입니다. 표시되는 `label`이 있는 컨트롤은 그 레이블로 이름이 지정되므로, 레이블이 없는 컨트롤에는 `ariaLabel`을 설정하세요
 - `labelWidth` - (선택 사항) 컨트롤의 레이블 너비를 설정합니다
 - `labelPosition` - (선택 사항) 레이블의 위치를 정의합니다: `"left"` | `"top"`. `"top"`이 기본값입니다
 

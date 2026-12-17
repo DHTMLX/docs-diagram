@@ -163,9 +163,43 @@ For example:
 The appearance of tasks of the [Diagram in the PERT chart mode](/#diagram-in-the-pert-mode) is defined by the `--dhx-shape-pert-header-background` CSS variable. It is specified in the [default](guides/themes.md#light-theme-default) theme in the following way:
 
 ~~~jsx
---dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #537CFA);
+--dhx-shape-pert-header-background: var(--dhx-gantt-base-colors-primary, #4672FA);
 ~~~
 
 - when Diagram in the PERT chart mode is used together with DHTMLX Gantt, the current color scheme of the Gantt chart will be applied to the Diagram tasks
-- when Diagram is used standalone, the above-mentioned CSS variable will be set to the default value, which is `#537CFA`
+- when Diagram is used standalone, the above-mentioned CSS variable will be set to the default value, which is `#4672FA`
+
+The other PERT colors are defined by the following CSS variables:
+
+- `--dhx-shape-pert-milestone-background` - the background of milestones, `#C550EC` by default
+- `--dhx-pert-link-color` - the color of links, `#555D63` by default
+- `--dhx-pert-project-border-color` - the frame of projects with the default `stroke`, `#20B56D` by default (`#20B56DB3` in the dark theme)
+
+The values for each theme are listed in the [Built-in themes](guides/themes.md) article.
+
+## Adjusting the colors of diagram items
+
+The default colors of diagram items are defined by CSS variables. The following variables apply in every theme:
+
+- `--dhx-diagram-border-color` - the outline of groups, swimlanes and swimlane cells with the default `stroke` (`#B8C6D6`)
+- `--dhx-diagram-card-border-color` - the frame of an unselected card in the org chart mode
+- `--dhx-diagram-toggle-icon-color` - the expand/collapse icon of shapes in the org chart and mindmap modes
+- `--dhx-pert-project-border-color` - the frame of PERT projects with the default `stroke`
+- `--dhx-diagram-editbar-field-border-color` - the boundary of the editbar fields
+
+In the `"contrast-light"` and `"contrast-dark"` themes, the following variables also recolor the items drawn with the default color:
+
+- `--dhx-diagram-border-color` - the outline of flow shapes with the default `stroke` (`#B8C6D6`)
+- `--dhx-diagram-line-color` - the lines of the org chart and mindmap modes with the default `stroke` (`#CCC`)
+- `--dhx-pert-link-color` - the PERT links with the default `stroke` (`#555D63`)
+
+The match with the default color is exact and case-sensitive: a color written in a different way, such as `#ccc`, is kept. A color set through the data that differs from the default one is kept as well.
+
+~~~html
+<style>
+    [data-dhx-theme='light'] {
+        --dhx-diagram-border-color: #6B85A3;
+    }
+</style>
+~~~
 

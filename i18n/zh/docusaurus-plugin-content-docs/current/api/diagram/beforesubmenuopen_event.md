@@ -15,7 +15,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 before
 ~~~jsx
 beforeSubmenuOpen: (
     id: string | number,
-    event: MouseEvent,
+    event: MouseEvent | KeyboardEvent,
     subHeaderId?: string
 ) => boolean | void;
 ~~~
@@ -25,7 +25,7 @@ beforeSubmenuOpen: (
 该事件的回调函数接受以下参数：
 
 - `id` - （必需）泳道的 id
-- `event` - （必需）原生 HTML 事件对象
+- `event` - （必需）原生 HTML 事件对象：点击子表头的菜单图标时为 `MouseEvent`；在聚焦的子表头上按 `Shift+F10`、上下文菜单键或 `Alt+Enter` 打开其命令时为 `KeyboardEvent`
 - `subHeaderId` - （可选）泳道子表头的 id
 
 ### 返回值 {#returns}
@@ -49,6 +49,9 @@ diagram.events.on("beforeSubmenuOpen", (id, event, subheaderId) => {
 });
 ~~~
 
-**更新日志**：v4.0 中新增
+**更新日志**：
+
+- v4.0 中新增
+- `event` 的 `KeyboardEvent` 类型已在 v6.2 中新增
 
 **相关文章**：[事件处理](guides/event_handling.md)

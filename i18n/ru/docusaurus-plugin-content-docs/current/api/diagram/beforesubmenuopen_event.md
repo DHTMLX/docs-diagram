@@ -15,7 +15,7 @@ description: Изучите событие beforeSubmenuOpen в документ
 ~~~jsx
 beforeSubmenuOpen: (
     id: string | number,
-    event: MouseEvent,
+    event: MouseEvent | KeyboardEvent,
     subHeaderId?: string
 ) => boolean | void;
 ~~~
@@ -25,7 +25,7 @@ beforeSubmenuOpen: (
 Обратный вызов события принимает следующие параметры:
 
 - `id` - (обязательный) идентификатор дорожки
-- `event` - (обязательный) объект нативного события HTML
+- `event` - (обязательный) объект нативного события HTML: `MouseEvent` при клике на иконку меню подзаголовка, `KeyboardEvent`, когда `Shift+F10`, клавиша контекстного меню или `Alt+Enter` на подзаголовке в фокусе открывает его команды
 - `subHeaderId` - (необязательный) идентификатор подзаголовка дорожки
 
 ### Возвращаемое значение {#returns}
@@ -49,6 +49,9 @@ diagram.events.on("beforeSubmenuOpen", (id, event, subheaderId) => {
 });
 ~~~
 
-**Журнал изменений**: Добавлено в v4.0
+**Журнал изменений**:
+
+- Добавлено в v4.0
+- Тип `KeyboardEvent` параметра `event` добавлен в v6.2
 
 **Полезная статья**: [Обработка событий](guides/event_handling.md)

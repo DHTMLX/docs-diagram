@@ -33,6 +33,7 @@ description: Entdecken Sie das Timepicker-Steuerelement der Editbar in der Dokum
 
     // Bei `wrap:true` die Label-Eigenschaften für Fieldset prüfen
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // Standardmäßig "top"
 
@@ -63,6 +64,7 @@ description: Entdecken Sie das Timepicker-Steuerelement der Editbar in der Dokum
 - `timeFormat` - (optional) legt fest, welches Uhrzeitformat aktiviert ist: das 12-Stunden- oder das 24-Stunden-Format. Setzen Sie die Eigenschaft entsprechend auf *12* oder *24*. Standardmäßig *24*
 - `valueFormat` - (optional) legt das Format des Werts fest, das bei der Arbeit mit den Events des Timepicker-Steuerelements angewendet wird: `"string"` | `"timeObject"`. Standardmäßig `"string"`
 - `label` - (optional) legt ein Label für das Steuerelement fest
+- `ariaLabel` - (optional) der zugängliche Name des Steuerelements, der von Screenreadern vorgelesen wird. Ein Steuerelement mit einem sichtbaren Label `label` wird danach benannt; legen Sie `ariaLabel` daher für ein Steuerelement ohne Label fest
 - `labelWidth` - (optional) legt die Label-Breite des Steuerelements fest
 - `labelPosition` - (optional) legt die Position eines Labels fest: `"left"` | `"top"`. Standardmäßig `"top"`
 

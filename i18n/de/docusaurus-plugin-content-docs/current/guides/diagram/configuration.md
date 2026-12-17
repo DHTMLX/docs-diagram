@@ -158,7 +158,7 @@ Die automatische Platzierung wird erst angewendet, nachdem die Methode [`autoPla
 ## Anpassen der Diagram-Skalierung {#adjusting-the-diagram-scale}
 
 Bei Bedarf können Sie Diagram skalieren, damit es zu Ihrer Anwendung passt. Dies können Sie mithilfe der Option [`scale`](api/diagram/scale_property.md) tun.
-Standardmäßig ist der Wert auf 1 gesetzt. Um in Diagram hineinzuzoomen, setzen Sie die Option entsprechend auf einen Wert größer als 1, und um herauszuzoomen, auf einen Wert kleiner als 1.
+Standardmäßig ist der Wert auf 1 gesetzt. Um in Diagram hineinzuzoomen, setzen Sie die Option auf einen Wert größer als 1, und um herauszuzoomen, setzen Sie sie auf einen Wert kleiner als 1.
 
 <iframe src="https://snippet.dhtmlx.com/9h89c3gl?mode=js" frameborder="0" class="snippet_iframe" width="100%" height="600"></iframe>
 

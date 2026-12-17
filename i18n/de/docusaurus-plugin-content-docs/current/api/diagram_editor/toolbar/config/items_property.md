@@ -43,6 +43,7 @@ items: [
         css?: string | string[],
         items?: (string | object)[],
         checkIcon?: (editor: object) => string,
+        isChecked?: (editor: object) => boolean,
         handler?: (editor: object, event: Event) => void
     }, {...}
 ];
@@ -63,6 +64,10 @@ Für alle [**Service-Elemente**](guides/diagram_editor/toolbar.md#service-elemen
 - `items` - (optional) - definiert die Struktur der untergeordneten Elemente
 - `checkIcon` - (optional) - der Handler, der die CSS-Klasse des Symbols zurückgibt. Er wird mit dem folgenden Argument aufgerufen:
     - `editor` - das Diagram-Editor-Objekt
+- `isChecked` - (optional) - der Handler, der zurückgibt, ob ein Toggle-Element aktiviert ist. Er wird mit dem folgenden Argument aufgerufen:
+    - `editor` - das Diagram-Editor-Objekt
+
+  Die Toolbar ruft ihn auf, wenn der Editor erstellt wird, wenn ein Menü geöffnet wird und nach einem Klick auf ein Element mit `isChecked` oder `checkIcon`. In einem Menü zeigt das Element das Häkchen-Symbol an und stellt `aria-checked` bereit: Ein Element ohne `group` ist ein `menuitemcheckbox`, ein Element mit `group` ist ein `menuitemradio`. Auf der obersten Ebene der Toolbar zeigt das Element den gedrückten Stil an und stellt `aria-pressed` bereit. Der `handler` des Elements ändert den Zustand, den `isChecked` zurückgibt. `checkIcon` ändert nur das Symbol
 - `handler` - (optional) - der Handler, der ausgeführt wird, wenn die Events `click` oder `inputChange` auftreten. Er wird mit den folgenden Argumenten aufgerufen:
     - `editor` - das Diagram-Editor-Objekt
     - `event` - ein [natives Event](https://developer.mozilla.org/en-US/docs/Web/API/Event)
@@ -139,7 +144,10 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-**Changelog**: Hinzugefügt in v6.0
+**Changelog:**
+
+- Hinzugefügt in v6.0
+- Der Parameter `isChecked` wurde in v6.2 hinzugefügt
 
 **Verwandter Artikel**:  [Toolbar-Konfiguration](guides/diagram_editor/toolbar.md)
 

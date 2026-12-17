@@ -89,15 +89,23 @@ editor = new dhx.DiagramEditor("editor_container", {
 | `Ctrl+Alt+V`（Win）、`CMD+Alt+V`（macOS）| 将复制的样式应用于选中项（适用于同类元素）| `"alt+ctrl+v"` |
 | `Ctrl+A`（Win）、`CMD+A`（macOS）| 选中所有项目                                | `"ctrl+a"`              |
 | `Ctrl+Shift+A`（Win）、`CMD+Shift+A`（macOS）| 取消选中所有已选中的项目         | `"ctrl+shift+a"`        |
+| `Escape`                       | 取消选中所有已选中的项目；焦点保留在该项目上 | `"escape"`              |
 | `Shift+Left Click`             | 将某项添加到已选中项目列表中                     | （不是直接的 `hotkeys` 参数键） |
 | `Alt+Left Click`               | 取消选中所选项目                                | （不是直接的 `hotkeys` 参数键） |
 | `Delete`（`Del`）、`Backspace`  | 删除项目                                    | `"delete"`、`"backspace"` |
-| `Arrow-Left`、`Arrow-Right`、`Arrow-Up`、`Arrow-Down`| 移动选中的项目       | `"arrowLeft"`、`"arrowRight"`、`"arrowUp"`、`"arrowDown"` |
+| `Arrow-Left`、`Arrow-Right`、`Arrow-Up`、`Arrow-Down`| 将选中的项目移动一个网格步长。未选中任何项目时，该键保留浏览器默认行为 | `"arrowLeft"`、`"arrowRight"`、`"arrowUp"`、`"arrowDown"` |
+| `Shift+Arrow-Left`、`Shift+Arrow-Right`、`Shift+Arrow-Up`、`Shift+Arrow-Down` | 将选中的项目移动十个网格步长 | `"shift+arrowLeft"`、`"shift+arrowRight"`、`"shift+arrowUp"`、`"shift+arrowDown"` |
+| `Alt+Shift+Arrow-Left`、`Alt+Shift+Arrow-Right`、`Alt+Shift+Arrow-Up`、`Alt+Shift+Arrow-Down` | 将获得焦点的形状连接到该方向上最近的形状；焦点和选择一并移动到该形状（仅 default 模式下，且[连接点](api/diagram_editor/editor/config/connectionpoints_property.md)已启用时可用） | `"alt+shift+arrowLeft"`、`"alt+shift+arrowRight"`、`"alt+shift+arrowUp"`、`"alt+shift+arrowDown"` |
 | `Ctrl+Mousewheel`（Win）、`CMD+Mousewheel`（macOS）| 增大/减小缩放值 | （不是直接的 `hotkeys` 参数键） |
+
+:::note
+移动焦点、选中获得焦点的项目、打开内联文本编辑器和打开项目操作菜单的按键属于图表。它们不是 `hotkeys` 对象的键，在 `hotkeys: false` 时仍然生效。请参阅[快捷键列表](guides/diagram_editor/hot_keys.md#navigation-and-selection-keys)。
+:::
 
 **更新日志：**
 
 - `hotkeys` 属性在 v6.1 中新增
+- `"escape"`、`"shift+arrowLeft"`、`"shift+arrowRight"`、`"shift+arrowUp"`、`"shift+arrowDown"`、`"alt+shift+arrowLeft"`、`"alt+shift+arrowRight"`、`"alt+shift+arrowUp"` 和 `"alt+shift+arrowDown"` 快捷键在 v6.2 中新增
 
 **相关示例：**
 

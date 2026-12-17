@@ -17,6 +17,7 @@ description: Das ToggleGroup-Steuerelement der Editbar können Sie in der Dokume
     type: "toggleGroup",
     options: object[],
     key?: string | string[],
+    ariaLabel?: string,
 
     full?: boolean, // Standardmäßig false
     gap?: number, // Standardmäßig 0
@@ -45,6 +46,7 @@ Toggle-Konfigurationsobjekt innerhalb von ToggleGroup:
     disabled?: boolean,
     full?: boolean,
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -62,6 +64,7 @@ Die Objekte mit der `toggle`-Konfiguration innerhalb des Steuerelements können 
 
 - `type` - (erforderlich) der Typ eines Steuerelements. Setzen Sie ihn auf `"toggleGroup"`
 - `key` - (optional) der Name der angegebenen/geänderten Eigenschaft oder der Pfad zu ihr im Objekt eines Diagram-Elements
+- `ariaLabel` - (optional) der zugängliche Name der Gruppe, der von Screenreadern vorgelesen wird
 - `options` - (erforderlich) ein Array von ToggleGroup-Optionen; jede Option wird als *object* mit einer Reihe von `key:value`-Paaren angegeben - [Attribute der Optionen und ihre Werte](#toggle-properties)
 - `hidden` - (optional) legt fest, ob eine ToggleGroup ausgeblendet ist. Standardmäßig *false*
 - `disabled` - (optional) legt fest, ob ein Steuerelement aktiviert (*false*) oder deaktiviert (*true*) ist. Standardmäßig *false*
@@ -107,6 +110,7 @@ Beachten Sie, dass wir dringend empfehlen, die Service-Eigenschaften und -Method
 - `disabled` - (optional) legt fest, ob eine Option aktiviert (*false*) oder deaktiviert (*true*) ist. Standardmäßig *false*
 - `full` - (optional) legt fest, ob die Option auf die durch die Eigenschaft `width` angegebene Breite erweitert wird. Standardmäßig *false*
 - `text` - (optional) legt den Text innerhalb der Option fest. Wird sie zusammen mit der Eigenschaft `offText` initialisiert, wird der angegebene Text im ausgewählten (gedrückten) Zustand angezeigt
+- `ariaLabel` - (optional) der zugängliche Name der Option, der von Screenreadern vorgelesen wird. Eine Option wird nach ihrem `text` benannt; legen Sie `ariaLabel` daher für eine Option fest, die nur ein Icon anzeigt
 - `icon` - (optional) legt die CSS-Klasse eines Icons fest, das innerhalb der Option angezeigt wird. Wird sie zusammen mit der Eigenschaft `offIcon` initialisiert, werden die angegebenen CSS-Klassen der Icons im ausgewählten (gedrückten) Zustand der Option angezeigt
 - `offText` - (optional) legt den Text fest, der im nicht ausgewählten (nicht gedrückten) Zustand der Option angezeigt wird
 - `offIcon` - (optional) legt die CSS-Klasse eines Icons fest, das im nicht ausgewählten (nicht gedrückten) Zustand der Option angezeigt wird

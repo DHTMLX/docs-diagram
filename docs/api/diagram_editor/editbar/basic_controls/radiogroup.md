@@ -36,6 +36,7 @@ description: You can explore the RadioGroup control of Editbar in the documentat
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // "top" by default
 
@@ -86,6 +87,7 @@ Radio button configuration object inside RadioGroup:
 - `width` - (optional) the width of a control. `"content"` by default
 - `padding` - (optional) sets padding between a cell and a border of a RadioGroup control
 - `label` - (optional) specifies a label for the control
+- `ariaLabel` - (optional) the accessible name of the group, read by screen readers. A group with a visible `label` is named by it, so set `ariaLabel` for a group without one
 - `labelWidth` - (optional) sets the label width of the control
 - `labelPosition` - (optional) defines the position of a label: `"left"` | `"top"`. `"top"` by default
 

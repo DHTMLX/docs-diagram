@@ -22,6 +22,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 T
     full?: boolean, // 기본값: false
 
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -52,6 +53,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 T
 - `disabled` - (선택 사항) 컨트롤의 활성화(*false*) 또는 비활성화(*true*) 여부를 지정합니다. 기본값은 *false*입니다
 - `full` - (선택 사항) toggle을 `width` 속성으로 지정된 너비까지 확장할지 여부를 지정합니다. 기본값은 *false*입니다
 - `text` - (선택 사항) toggle 내부에 텍스트를 설정합니다. `offText` 속성과 함께 초기화되면, 지정된 텍스트는 선택된(눌린) 상태에서 렌더링됩니다
+- `ariaLabel` - (선택 사항) 스크린 리더가 읽는 toggle의 접근 가능한 이름입니다. toggle은 `text`로 이름이 지정되므로, 아이콘만 표시하는 toggle에는 `ariaLabel`을 설정하세요. 이름은 눌린 상태가 바뀌어도 변경되지 않습니다
 - `offText` - (선택 사항) toggle의 선택되지 않은(눌리지 않은) 상태에서 렌더링될 텍스트를 설정합니다
 - `icon` - (선택 사항) toggle 내부에 표시되는 아이콘의 CSS 클래스를 설정합니다. `offIcon` 속성과 함께 초기화되면, 지정된 아이콘의 CSS 클래스는 toggle의 선택된(눌린) 상태에서 렌더링됩니다
 - `offIcon` - (선택 사항) toggle의 선택되지 않은(눌리지 않은) 상태에서 렌더링될 아이콘의 CSS 클래스를 설정합니다
@@ -91,7 +93,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 T
 
 ## 예제 {#example}
 
-~~~jsx {7-14} title="toggle에 boolean 값 적용하기"
+~~~jsx {7-13} title="toggle에 boolean 값 적용하기"
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
      view: {
@@ -103,8 +105,7 @@ const editor = new dhx.DiagramEditor("editor_container", {
                         key: ["header", "enable"],
                         icon: "dxi dxi-eye",
                         offIcon: "dxi dxi-eye-off",
-                        text: "Visible",
-                        offText: "Invisible"
+                        text: "Visible"
                     }
                 ]
             }

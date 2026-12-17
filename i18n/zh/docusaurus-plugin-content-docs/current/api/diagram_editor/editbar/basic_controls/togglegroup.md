@@ -17,6 +17,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 Editba
     type: "toggleGroup",
     options: object[],
     key?: string | string[],
+    ariaLabel?: string,
 
     full?: boolean, // 默认为 false
     gap?: number, // 默认为 0
@@ -45,6 +46,7 @@ ToggleGroup 内的 Toggle 配置对象：
     disabled?: boolean,
     full?: boolean,
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -62,6 +64,7 @@ ToggleGroup 内的 Toggle 配置对象：
 
 - `type` - （必需）控件的类型。将其设置为 `"toggleGroup"`
 - `key` - （可选）指定/修改的属性名称，或该属性在 Diagram 项对象中的路径
+- `ariaLabel` - （可选）分组的无障碍名称，供屏幕阅读器播报
 - `options` - （必需）ToggleGroup 选项的数组，每个选项都设置为包含一组 `key:value` 键值对的 *object*——[选项的属性及其值](#toggle-properties)
 - `hidden` - （可选）定义 ToggleGroup 是否隐藏。默认值为 *false*
 - `disabled` - （可选）定义控件是启用（*false*）还是禁用（*true*）。默认值为 *false*
@@ -107,6 +110,7 @@ ToggleGroup 内的 Toggle 配置对象：
 - `disabled` - （可选）定义选项是启用（*false*）还是禁用（*true*）。默认值为 *false*
 - `full` - （可选）定义选项是否扩展到 `width` 属性指定的宽度。默认值为 *false*
 - `text` - （可选）设置选项内的文本。当与 `offText` 属性一起初始化时，指定的文本将在选中（按下）状态下呈现
+- `ariaLabel` - （可选）选项的无障碍名称，供屏幕阅读器播报。选项以其 `text` 命名，因此请为仅显示图标的选项设置 `ariaLabel`
 - `icon` - （可选）设置在选项内显示的图标的 CSS 类。当与 `offIcon` 属性一起初始化时，指定的图标 CSS 类将在选项的选中（按下）状态下呈现
 - `offText` - （可选）设置将在选项的未选中（未按下）状态下呈现的文本
 - `offIcon` - （可选）设置将在选项的未选中（未按下）状态下呈现的图标的 CSS 类

@@ -22,7 +22,7 @@ copy(
 
 ### Parameters
 
-- `id` - (required) the id(s) of an item(s) to copy
+- `id` - (required) the id of an item or an array of item ids to copy
 - `index` - (required) the index to create a copy at
 - `target` - (optional) the target data collection object
 

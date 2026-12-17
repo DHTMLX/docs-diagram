@@ -32,6 +32,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 T
 
     // for `wrap:true` check the label properties for the Fieldset
     label?: string,
+    ariaLabel?: string,
     labelWidth?: string | number,
     labelPosition?: "left" | "top", // 기본값: "top"
 
@@ -61,6 +62,7 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Editbar의 T
 - `placeholder` - (선택 사항) textarea에 대한 안내 문구입니다
 - `readOnly` - (선택 사항) textarea의 읽기 전용 여부를 지정합니다. 기본값은 *false*입니다
 - `label` - (선택 사항) 컨트롤의 레이블을 지정합니다
+- `ariaLabel` - (선택 사항) 스크린 리더가 읽는 컨트롤의 접근 가능한 이름입니다. 표시되는 `label`이 있는 컨트롤은 그 레이블로 이름이 지정되므로, 레이블이 없는 컨트롤에는 `ariaLabel`을 설정하세요
 - `labelWidth` - (선택 사항) 컨트롤의 레이블 너비를 설정합니다
 - `labelPosition` - (선택 사항) 레이블의 위치를 지정합니다: `"left"` | `"top"`. 기본값은 `"top"`입니다
 

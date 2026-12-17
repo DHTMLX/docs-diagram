@@ -22,6 +22,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 Editba
     full?: boolean, // 默认为 false
 
     text?: string,
+    ariaLabel?: string,
     icon?: string,
     offText?: string,
     offIcon?: string,
@@ -52,6 +53,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 Editba
 - `disabled` - （可选）定义控件是启用（*false*）还是禁用（*true*）。默认为 *false*
 - `full` - （可选）定义 toggle 是否扩展至 `width` 属性指定的宽度。默认为 *false*
 - `text` - （可选）设置 toggle 内部的文本。当与 `offText` 属性一起初始化时，指定的文本将在选中（按下）状态下渲染
+- `ariaLabel` - （可选）toggle 的无障碍名称，供屏幕阅读器播报。toggle 以其 `text` 命名，因此请为仅显示图标的 toggle 设置 `ariaLabel`。该名称不会随选中（按下）状态而改变
 - `offText` - （可选）设置将在 toggle 未选中（未按下）状态下渲染的文本
 - `icon` - （可选）设置在 toggle 内部显示的图标的 CSS 类。当与 `offIcon` 属性一起初始化时，指定的图标 CSS 类将在 toggle 的选中（按下）状态下渲染
 - `offIcon` - （可选）设置将在 toggle 未选中（未按下）状态下渲染的图标的 CSS 类
@@ -91,7 +93,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解 Editba
 
 ## 示例 {#example}
 
-~~~jsx {7-14} title="为 toggle 应用布尔值"
+~~~jsx {7-13} title="为 toggle 应用布尔值"
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
      view: {
@@ -103,8 +105,7 @@ const editor = new dhx.DiagramEditor("editor_container", {
                         key: ["header", "enable"],
                         icon: "dxi dxi-eye",
                         offIcon: "dxi dxi-eye-off",
-                        text: "Visible",
-                        offText: "Invisible"
+                        text: "Visible"
                     }
                 ]
             }

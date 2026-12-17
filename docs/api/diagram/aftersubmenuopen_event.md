@@ -15,7 +15,7 @@ description: You can learn about the afterSubmenuOpen event in the documentation
 ~~~jsx
 afterSubmenuOpen: (
     id: string | number,
-    event: MouseEvent,
+    event: MouseEvent | KeyboardEvent,
     subHeaderId?: string
 ) => void;
 ~~~
@@ -25,7 +25,7 @@ afterSubmenuOpen: (
 The callback of the event takes the following parameters:
 
 - `id` - (required) the id of a swimlane
-- `event` - (required) a native HTML event object
+- `event` - (required) a native HTML event object: `MouseEvent` for a click on the menu icon of a subheader, `KeyboardEvent` when `Shift+F10`, the context-menu key or `Alt+Enter` on a focused subheader opens its commands
 - `subHeaderId` - (required) the id of a subheader of a swimlane
 
 ### Example
@@ -44,6 +44,9 @@ diagram.events.on("afterSubmenuOpen", (id, event, subheaderId) => {
 });
 ~~~
 
-**Change log**: Added in v4.0
+**Change log**:
+
+- Added in v4.0
+- The `KeyboardEvent` type of `event` is added in v6.2
 
 **Related article**: [Event handling](guides/event_handling.md)

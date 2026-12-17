@@ -6,7 +6,7 @@ description: Sie können mehr über die Inline-Bearbeitung in der Dokumentation 
 
 # Inline-Bearbeitung
 
-Mit der Inline-Bearbeitung können Sie den Textinhalt eines Diagrammelements durch Doppelklicken bearbeiten. Sie können die Elemente sowohl im Diagramm als auch im Editor bearbeiten.
+Mit der Inline-Bearbeitung können Sie den Textinhalt eines Diagrammelements durch Doppelklicken oder durch Drücken von `F2` auf dem fokussierten Element bearbeiten. Sie können die Elemente sowohl im Diagramm als auch im Editor bearbeiten.
 
 Die Inline-Bearbeitung für Lines ist nur im Standardmodus von Diagram aktiviert.
 
@@ -110,11 +110,14 @@ Der Inline-Text-Editor unterstützt die folgenden Tastenkombinationen:
 
 | Hotkey | Beschreibung |
 |--------|-------------|
-| `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Öffnet den Inline-Text-Editor für das ausgewählte Element. Funktioniert als Alternative zum Doppelklicken. Gilt nur für Shapes mit einer bearbeitbaren Eigenschaft `text`. |
+| `F2` | Öffnet den Inline-Text-Editor des fokussierten Elements, sowohl im Diagramm als auch im Editor. Funktioniert als Alternative zum Doppelklicken. Gilt nur für Elemente mit bearbeitbarem Text. |
+| `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Öffnet den Inline-Text-Editor des fokussierten Elements im Editor, ebenso wie `F2`. |
 | `Shift+Enter` | Fügt einen Zeilenumbruch (`\n`) ein, während der Editor geöffnet bleibt. |
 | `Delete` (`Del`), `Backspace` | Löscht das Zeichen an der Cursorposition. Löscht nicht das Element selbst. |
-| `Enter` | Bestätigt den aktuellen Text und schließt den Editor. Da der Editor Änderungen dynamisch während der Eingabe übernimmt, markiert das Drücken von Enter den erfolgreichen Abschluss der Bearbeitung. |
-| `Escape` | Verwirft alle nicht gespeicherten Änderungen und schließt den Editor, wobei der Text des Elements auf den Wert vor Beginn der Bearbeitung zurückgesetzt wird. |
+| `Enter` | Bestätigt den aktuellen Text und schließt den Editor. Da der Editor Änderungen dynamisch während der Eingabe übernimmt, markiert das Drücken von Enter den erfolgreichen Abschluss der Bearbeitung. Der Fokus kehrt zum bearbeiteten Element zurück, bei einem Line-Titel zu dessen Line. |
+| `Escape` | Verwirft alle nicht gespeicherten Änderungen und schließt den Editor, wobei der Text des Elements auf den Wert vor Beginn der Bearbeitung zurückgesetzt wird. Der Fokus kehrt zum bearbeiteten Element zurück, bei einem Line-Titel zu dessen Line. |
+
+`F2` öffnet den ersten Text, den das fokussierte Element anzeigt: den Text eines Shapes, den Titel einer Bildkarte, den Header einer Group oder Swimlane, oder, im Standardmodus des Editors, den ersten Titel einer fokussierten Line.
 
 ## API-Events
 

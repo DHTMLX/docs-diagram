@@ -9,10 +9,12 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 Diagram 메�
 | Name                                    | 설명                                    |
 | :-------------------------------------- | :--------------------------------------------- |
 | [](api/diagram/addshape_method.md)       | @getshort(../diagram/addshape_method.md)       |
+| [](api/diagram/announce_method.md)       | @getshort(../diagram/announce_method.md)       |
 | [](api/diagram/autoplace_method.md)      | @getshort(../diagram/autoplace_method.md)      |
 | [](api/diagram/collapseitem_method.md)   | @getshort(../diagram/collapseitem_method.md)   |
 | [](api/diagram/destructor_method.md)     | @getshort(../diagram/destructor_method.md)     |
 | [](api/diagram/expanditem_method.md)     | @getshort(../diagram/expanditem_method.md)     |
+| [](api/diagram/focusitem_method.md)      | @getshort(../diagram/focusitem_method.md)      |
 | [](api/diagram/getscrollstate_method.md) | @getshort(../diagram/getscrollstate_method.md) |
 | [](api/diagram/locate_method.md)         | @getshort(../diagram/locate_method.md)         |
 | [](api/diagram/paint_method.md)          | @getshort(../diagram/paint_method.md)          |

@@ -434,6 +434,43 @@ const editor = new dhx.DiagramEditor("editor_container", {
 checkIcon?: (editor: IDiagramEditor) => string; // 仅用于包含图标的基础元素
 ~~~
 
+- `isChecked` -（可选）- 返回切换项目是否处于开启状态的处理程序。调用时带有以下参数：
+    - `editor` - Diagram Editor 对象
+
+~~~jsx
+isChecked?: (editor: IDiagramEditor) => boolean;
+~~~
+
+在菜单中，带有 `isChecked` 的项目会显示勾选图标，并被屏幕阅读器播报为已勾选或未勾选；在工具栏顶层，它会显示按下样式。项目的 `handler` 负责改变该状态。`view`、`theme` 和 `layoutMode` 分组的内置切换项目的工作方式与此相同。
+
+~~~jsx {15-16}
+let isLocked = false;
+
+const editor = new dhx.DiagramEditor("editor_container", {
+    type: "default",
+    view: {
+        toolbar: {
+            items: [
+                {
+                    type: "view",
+                    items: [
+                        "grid",
+                        {
+                            id: "lock",
+                            value: "Lock",
+                            isChecked: () => isLocked,
+                            handler: () => { isLocked = !isLocked; }
+                        }
+                    ]
+                },
+                "spacer",
+                "scale"
+            ]
+        }
+    }
+});
+~~~
+
 - `handler` -（可选）- 当 `click` 或 `inputChange` 事件发生时运行的处理程序。调用时带有以下参数：
     - `editor` - Diagram Editor 对象
     - `event` - 一个[原生事件](https://developer.mozilla.org/en-US/docs/Web/API/Event)

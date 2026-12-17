@@ -57,6 +57,11 @@ Erfahren Sie, wie Sie das Diagramm an verschiedene Sprachen anpassen und die Tex
 - [Lokalisierung](guides/localization.md)
 - [Inline-Bearbeitung](guides/inline_editing.md)
 
+Erfahren Sie, wie das Diagramm und der Editor mit der Tastatur, Screenreadern und kontrastreichen Themes funktionieren, und überprüfen Sie die Konformität mit den Standards für Barrierefreiheit.
+
+- [Barrierefreiheit](accessibility.md)
+- [Konformitätsbericht zur Barrierefreiheit](accessibility_conformance_report.md)
+
 ## Integrationsanleitungen {#integration-guides}
 
 Die Artikel zeigen Ihnen Beispiele für die Verwendung von Diagram mit verschiedenen clientseitigen Frameworks.

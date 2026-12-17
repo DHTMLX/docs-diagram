@@ -8,6 +8,7 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中探索 Diagra
 
 | Name                                        | 描述                                        |
 | :------------------------------------------ | :------------------------------------------------- |
+| [](api/diagram/arialabel_property.md)        | @getshort(../diagram/arialabel_property.md)        |
 | [](api/diagram/autoplacement_property.md)    | @getshort(../diagram/autoplacement_property.md)    |
 | [](api/diagram/defaults_property.md)         | @getshort(../diagram/defaults_property.md)         |
 | [](api/diagram/defaultshapetype_property.md) | @getshort(../diagram/defaultshapetype_property.md) |

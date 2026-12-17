@@ -89,15 +89,23 @@ editor = new dhx.DiagramEditor("editor_container", {
 | `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| 복사한 스타일을 선택한 항목에 적용(동일한 종류의 요소에만 적용 가능)| `"alt+ctrl+v"` |
 | `Ctrl+A` (Win), `CMD+A` (macOS)| 모든 항목 선택                                    | `"ctrl+a"`              |
 | `Ctrl+Shift+A` (Win), `CMD+Shift+A` (macOS)| 선택한 모든 항목 선택 해제             | `"ctrl+shift+a"`        |
+| `Escape`                       | 선택한 모든 항목의 선택 해제(포커스는 해당 항목에 유지)  | `"escape"`              |
 | `Shift+Left Click`             | 선택한 항목 목록에 항목 추가           | (`hotkeys` 매개변수 키에 직접 해당하지 않음) |
 | `Alt+Left Click`               | 선택한 항목 선택 해제                          | (`hotkeys` 매개변수 키에 직접 해당하지 않음) |
 | `Delete` (`Del`), `Backspace`  | 항목 삭제                                   | `"delete"`, `"backspace"` |
-| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| 선택한 항목 이동       | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| `Arrow-Left`, `Arrow-Right`, `Arrow-Up`, `Arrow-Down`| 선택한 항목을 그리드 스텝 한 칸만큼 이동(선택된 항목이 없으면 이 키는 브라우저의 기본 동작을 유지함)       | `"arrowLeft"`, `"arrowRight"`, `"arrowUp"`, `"arrowDown"` |
+| `Shift+Arrow-Left`, `Shift+Arrow-Right`, `Shift+Arrow-Up`, `Shift+Arrow-Down` | 선택한 항목을 그리드 스텝 10칸만큼 이동 | `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"` |
+| `Alt+Shift+Arrow-Left`, `Alt+Shift+Arrow-Right`, `Alt+Shift+Arrow-Up`, `Alt+Shift+Arrow-Down` | 포커스된 도형을 해당 방향의 가장 가까운 도형에 연결. 포커스와 선택 영역이 연결된 도형으로 이동(default 모드에서만 해당하며, [연결 지점](api/diagram_editor/editor/config/connectionpoints_property.md) 사용 시) | `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"`, `"alt+shift+arrowDown"` |
 | `Ctrl+Mousewheel` (Win), `CMD+Mousewheel` (macOS)| 배율 값 증가/감소 | (`hotkeys` 매개변수 키에 직접 해당하지 않음) |
+
+:::note
+포커스를 이동하거나, 포커스된 항목을 선택하거나, 인라인 텍스트 편집기를 열거나, 항목 작업 메뉴를 여는 키는 Diagram에 속합니다. 이 키들은 `hotkeys` 객체의 키가 아니며 `hotkeys: false`에서도 동작합니다. 자세한 내용은 [단축키 목록](guides/diagram_editor/hot_keys.md#navigation-and-selection-keys)을 참고하세요.
+:::
 
 **변경 로그**:
 
 - `hotkeys` 속성은 v6.1에서 추가되었습니다
+- `"escape"`, `"shift+arrowLeft"`, `"shift+arrowRight"`, `"shift+arrowUp"`, `"shift+arrowDown"`, `"alt+shift+arrowLeft"`, `"alt+shift+arrowRight"`, `"alt+shift+arrowUp"`, `"alt+shift+arrowDown"` 단축키는 v6.2에서 추가되었습니다
 
 **관련 샘플**:
 

@@ -19,7 +19,7 @@ The interface of the editor initialized in the default mode consists of four fun
 - [grid area](guides/diagram_editor/grid_area.md)
 - [editbar](guides/diagram_editor/editbar.md)
 
-To build a diagram, you need either to drag the necessary items from the shapebar or create a copy of the items via the shape toolbar.
+To build a diagram, you need either to drag the necessary items from the shapebar, click them there, or create a copy of the items via the shape toolbar.
 
 You can adjust the attributes of the items via [sidebar options of the editbar](guides/diagram_editor/editbar.md). To accelerate the styling process, use the `Alt (Option) + Ctrl (Cmd) + С` combination to copy styles of an item and `Alt (Option) + Ctrl (Cmd) + V` to apply these styles to the chosen items.
 

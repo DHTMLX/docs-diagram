@@ -434,6 +434,43 @@ Zusätzlich zu den inneren Eigenschaften der **Basiselemente** (mit Ausnahme von
 checkIcon?: (editor: IDiagramEditor) => string; // Nur für Basiselemente verwenden, die ein Icon enthalten
 ~~~
 
+- `isChecked` - (optional) - der Handler, der zurückgibt, ob ein Toggle-Element aktiviert ist. Er wird mit dem folgenden Argument aufgerufen:
+    - `editor` - das Diagram-Editor-Objekt
+
+~~~jsx
+isChecked?: (editor: IDiagramEditor) => boolean;
+~~~
+
+In einem Menü zeigt ein Element mit `isChecked` das Häkchen-Icon und wird von Screenreadern als aktiviert oder nicht aktiviert vorgelesen; auf der obersten Ebene der Toolbar zeigt es den gedrückten Stil. Der `handler` des Elements ändert den Zustand. Die integrierten Toggles der Gruppen `view`, `theme` und `layoutMode` funktionieren auf die gleiche Weise.
+
+~~~jsx {15-16}
+let isLocked = false;
+
+const editor = new dhx.DiagramEditor("editor_container", {
+    type: "default",
+    view: {
+        toolbar: {
+            items: [
+                {
+                    type: "view",
+                    items: [
+                        "grid",
+                        {
+                            id: "lock",
+                            value: "Lock",
+                            isChecked: () => isLocked,
+                            handler: () => { isLocked = !isLocked; }
+                        }
+                    ]
+                },
+                "spacer",
+                "scale"
+            ]
+        }
+    }
+});
+~~~
+
 - `handler` - (optional) - der Handler, der ausgeführt wird, wenn das Event `click` oder `inputChange` eintritt. Er wird mit den folgenden Argumenten aufgerufen:
     - `editor` - das Diagram-Editor-Objekt
     - `event` - ein [natives Event](https://developer.mozilla.org/en-US/docs/Web/API/Event)
