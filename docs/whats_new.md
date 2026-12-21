@@ -8,6 +8,22 @@ description: You can learn new information about DHTMLX JavaScript Diagram libra
 
 If you are updating Diagram from an older version, check [Migration to Newer Version](migration.md) for details.
 
+## Version 6.2
+
+:::caution TODO: release date
+Add the "Released on <Month day, year>" line here before the release.
+:::
+
+### Updates
+
+- Export API. The [`pdf()`](api/export/pdf_method.md) and [`png()`](api/export/png_method.md) methods return the exported file as a Blob, and a new `download` parameter lets you get the file without saving it, for example, to [show a preview before the download](guides/data_export.md#getting-the-exported-file-without-saving-it)
+
+### New samples
+
+:::caution TODO: sample link
+Add the link to the sample with the PDF preview before the download here.
+:::
+
 ## Version 6.1.8
 
 Released on December 7, 2026

@@ -17,12 +17,12 @@ To avoid problems during export, all images for Diagram shapes must be set eithe
 ### Usage
 
 ~~~jsx
-pdf(config?: object): Promise<void>;
+pdf(config?: object): Promise<Blob>;
 ~~~
 
 ### Returns
 
-A promise of data export
+A promise that resolves with the exported PDF file as a [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob). The file is also saved, unless the `download` setting is `false`
 
 ### Parameters
 
@@ -54,6 +54,7 @@ A promise of data export
             - `totalPages` - (optional) the total number of pages in the document
     - `header?: string` - (optional) an HTML template for the header in the exported file
     - `footer?: string` - (optional) an HTML template for the footer in the exported file
+    - `download?: boolean` - (optional) defines whether to save the exported file, `true` by default. If set to `false`, the file isn't saved, and you get it only as the Blob that the method returns
 
 ### Example
 
@@ -77,6 +78,12 @@ diagram.export.pdf({
     .then(() => console.log("success"))
     .catch(() => console.log("failure"))
     .finally(() => console.log("finished"));
+
+// get the PDF file without saving it
+diagram.export.pdf({ download: false })
+    .then(blob => {
+        document.querySelector("iframe").src = URL.createObjectURL(blob);
+    });
 ~~~
 
 ### Details
@@ -101,6 +108,8 @@ Set a sufficient margin for correct display of `headerTemplate`/`footerTemplate`
 | `"A5"`      | (5.83in x 8.27in)  |
 | `"A6"`      | (4.13in x 5.83in)  |
 
+**Change log**: The `download` parameter is added, and the method returns the exported file as a Blob in v6.2
+
 **Related article**:  [Exporting Diagram](guides/data_export.md)
 
 **Related samples**:
@@ -108,3 +117,7 @@ Set a sufficient margin for correct display of `headerTemplate`/`footerTemplate`
 - [Diagram. Export. Export diagram](https://snippet.dhtmlx.com/ybpmz0zk)
 - [Diagram. Export. Bottom-left watermark](https://snippet.dhtmlx.com/d56spdsc)
 - [Diagram. Export. Repeating watermark](https://snippet.dhtmlx.com/emkea55j)
+
+:::caution TODO: sample link
+Add the link to the sample with the PDF preview before the download here.
+:::
