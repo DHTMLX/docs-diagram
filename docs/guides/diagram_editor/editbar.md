@@ -434,7 +434,7 @@ The following controls are specific to lines:
 
 - [**Line shape**](api/diagram_editor/editbar/complex_controls/lineshape.md) - sets the `connectType` property of a line
 - [**Pointer view**](api/diagram_editor/editbar/complex_controls/pointerview.md) - sets the `backArrow` and `forwardArrow` properties of a line
-- [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) - sets the `fromSide` and `toSide` properties of a line: an automatic side or a fixed one
+- [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) - sets the `fromSide` and `toSide` properties of a line (an automatic side or a fixed one) and locks the line ends via the `fromLocked` and `toLocked` properties
 
 Check the example below:
 
@@ -464,7 +464,7 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-In the above example, the Editbar renders the **Line shape**, **Pointer view** and **Line ends** controls for all lines, so users can change the connection type, the arrows and the connection sides of a line.
+In the above example, the Editbar renders the **Line shape**, **Pointer view** and **Line ends** controls for all lines, so users can change the connection type, the arrows and the connection sides of a line, and lock its ends.
 
 A line connects two shapes and gets its geometry from the [`from`, `to` and `points`](lines/configuration_properties.md) properties. That is why the controls that address the position and the size of an item, e.g. **Arrange** or **Size**, don't suit lines.
 

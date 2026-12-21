@@ -38,6 +38,8 @@ const editor = new dhx.DiagramEditor("editor_container", {
 
 A line end dropped on a connection point is fixed on that side of the shape. A line end dropped on the body of a shape is automatic: it moves to the best side of the shape when the shapes move.
 
+While the end of a line is dragged, the editor shows the connection points of all shapes, and the end snaps to the nearest connection point when the pointer comes close to it.
+
 **Change log**: Added in v6.0
 
 **Related article**: [Connecting shapes in Diagram Editor](/lines/#connecting-shapes-in-diagram-editor)

@@ -203,16 +203,58 @@ In the default mode of Diagram Editor, the place where you drop the end of a lin
 The editor while the end of a new line is dragged over the middle of a shape: the whole shape is outlined, no connection point is highlighted. Save as `/img/lines/connect_to_shape_body.png`.
 :::
 
-The handles at the ends of a selected line show their kind: a filled handle marks a fixed end, a hollow handle marks an automatic end.
+While you drag the end of a new or an existing line, the editor shows the connection points of all shapes, and the end snaps to the nearest connection point when the pointer comes close to it. The line is drawn the way it will look after the drop, so you can see its path before you release the pointer. The line is connected only on the drop:
+
+- a new line is added to the diagram only if you drop its end on a shape. If you drop it on an empty place, no line is added
+- an existing line keeps its connection if you drop its end on an empty place
 
 :::caution TODO: screenshot
-A selected line with a fixed start (filled handle) and an automatic end (hollow handle). Save as `/img/lines/line_end_handles.png`.
+The editor while the end of an existing line is dragged near a shape: the connection points of all shapes are shown, the end has snapped to the nearest connection point and the line is drawn around a shape in its way. Save as `/img/lines/drag_line_end.png`.
+:::
+
+:::tip
+In large diagrams, you can draw the dragged line as a straight segment from its other end to the pointer. Set the [`lineEndPreview`](api/diagram_editor/editor/config/lineendpreview_property.md) property to `"straight"` for that.
+:::
+
+### Line end handles
+
+The handles at the ends of a selected line show the state of each end:
+
+- a **green hollow** handle marks an automatic end that can be moved
+- a **green filled** handle marks an end fixed on a side of the shape that can be moved
+- a **red** handle marks a [locked](#locking-line-ends) end. It can't be moved, and the pointer turns into the *not-allowed* cursor over it
+
+:::caution TODO: screenshot
+A selected line with a fixed start (green filled handle) and a locked automatic end (red handle). Save as `/img/lines/line_end_handles.png`.
 :::
 
 You can also set the ends of a selected line in the Editbar via the [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) control. A new side rebuilds the path of the line.
 
 When you drag a bend of a line to shape it manually, the automatic ends of the line are fixed on the sides they have at this moment, so the line keeps the shape you give it. To let the editor lay the line out again, set both ends to **Auto** in the Editbar.
 
+Each drag of a line end or a bend is a single step in the history of changes, so one **Undo** returns the whole line to the state before the drag.
+
 :::note
 If the `lineSides` parameter of the [`lineConfig`](api/diagram_editor/editor/config/lineconfig_property.md) property is set to `"sticky"`, a line end can be connected only by dropping it on a connection point.
 :::
+
+### Locking line ends
+
+To keep an end of a line attached to its shape, lock it via the `fromLocked` or `toLocked` property of the [line object](lines/configuration_properties.md#properties-specific-for-the-default-mode):
+
+~~~jsx {8}
+const data = [
+    { id: "a", x: 0, y: 0, text: "A" },
+    { id: "b", x: 300, y: 200, text: "B" },
+    {
+        id: "a-b", type: "line",
+        from: "a", to: "b",
+        fromSide: "right", toSide: "auto",
+        fromLocked: true // the start of the line can't be moved in the editor
+    }
+];
+~~~
+
+A locked end can't be dragged to another shape or connection point, and its side can't be changed in the Editbar. The end still follows its shape when the shape moves, and the diagram still picks the best side for a locked automatic end.
+
+Users can lock and unlock the ends of a selected line via the pin buttons of the [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) control in the Editbar.
