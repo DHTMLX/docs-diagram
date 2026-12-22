@@ -18,8 +18,8 @@ description: 您可以在 DHTMLX JavaScript Diagram 库的文档中了解编辑�
 | `Ctrl+D`（Win）、`CMD+D`（macOS） | 创建选中元素的副本（仅默认模式）    | `"ctrl+d"`              |
 | `Ctrl+C`（Win）、`CMD+C`（macOS） | 复制选中的元素（仅默认模式）        | `"ctrl+c"`              |
 | `Ctrl+V`（Win）、`CMD+V`（macOS） | 粘贴选中的元素（仅默认模式）        | `"ctrl+v"`              |
-| `Ctrl+Alt+C`（Win）、`CMD+Alt+C`（macOS） | 复制选中项目的样式（适用于同类元素）| `"alt+ctrl+c"`       |
-| `Ctrl+Alt+V`（Win）、`CMD+Alt+V`（macOS） | 将已复制的样式应用到选中项目（适用于同类元素）| `"alt+ctrl+v"` |
+| `Ctrl+Alt+C`（Win）、`CMD+Alt+C`（macOS） | 复制选中项目的样式（适用于同类元素）| `"ctrl+alt+c"`       |
+| `Ctrl+Alt+V`（Win）、`CMD+Alt+V`（macOS） | 将已复制的样式应用到选中项目（适用于同类元素）| `"ctrl+alt+v"` |
 | `Ctrl+A`（Win）、`CMD+A`（macOS） | 选中所有项目                                    | `"ctrl+a"`              |
 | `Ctrl+Shift+A`（Win）、`CMD+Shift+A`（macOS） | 取消选中所有已选项目             | `"ctrl+shift+a"`        |
 | `Shift+Left Click`             | 将某一项目添加到已选项目列表中           | （并非直接对应 `hotkeys` 的参数键） |
