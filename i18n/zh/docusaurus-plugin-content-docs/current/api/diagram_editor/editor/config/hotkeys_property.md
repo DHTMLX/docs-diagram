@@ -85,8 +85,8 @@ editor = new dhx.DiagramEditor("editor_container", {
 | `Ctrl+D`（Win）、`CMD+D`（macOS）| 创建选中元素的副本（仅 default 模式下）    | `"ctrl+d"`              |
 | `Ctrl+C`（Win）、`CMD+C`（macOS）| 复制选中的元素（仅 default 模式下）        | `"ctrl+c"`              |
 | `Ctrl+V`（Win）、`CMD+V`（macOS）| 粘贴选中的元素（仅 default 模式下）        | `"ctrl+v"`              |
-| `Ctrl+Alt+C`（Win）、`CMD+Alt+C`（macOS）| 复制选中项的样式（适用于同类元素）| `"alt+ctrl+c"`       |
-| `Ctrl+Alt+V`（Win）、`CMD+Alt+V`（macOS）| 将复制的样式应用于选中项（适用于同类元素）| `"alt+ctrl+v"` |
+| `Ctrl+Alt+C`（Win）、`CMD+Alt+C`（macOS）| 复制选中项的样式（适用于同类元素）| `"ctrl+alt+c"`       |
+| `Ctrl+Alt+V`（Win）、`CMD+Alt+V`（macOS）| 将复制的样式应用于选中项（适用于同类元素）| `"ctrl+alt+v"` |
 | `Ctrl+A`（Win）、`CMD+A`（macOS）| 选中所有项目                                | `"ctrl+a"`              |
 | `Ctrl+Shift+A`（Win）、`CMD+Shift+A`（macOS）| 取消选中所有已选中的项目         | `"ctrl+shift+a"`        |
 | `Shift+Left Click`             | 将某项添加到已选中项目列表中                     | （不是直接的 `hotkeys` 参数键） |

@@ -85,8 +85,8 @@ editor = new dhx.DiagramEditor("editor_container", {
 | `Ctrl+D` (Win), `CMD+D` (macOS)| 선택한 요소 복제(default 모드에서만 해당)    | `"ctrl+d"`              |
 | `Ctrl+C` (Win), `CMD+C` (macOS)| 선택한 요소 복사(default 모드에서만 해당)        | `"ctrl+c"`              |
 | `Ctrl+V` (Win), `CMD+V` (macOS)| 선택한 요소 붙여넣기(default 모드에서만 해당)        | `"ctrl+v"`              |
-| `Ctrl+Alt+C` (Win), `CMD+Alt+C` (macOS)| 선택한 항목의 스타일 복사(동일한 종류의 요소에만 적용 가능)| `"alt+ctrl+c"`       |
-| `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| 복사한 스타일을 선택한 항목에 적용(동일한 종류의 요소에만 적용 가능)| `"alt+ctrl+v"` |
+| `Ctrl+Alt+C` (Win), `CMD+Alt+C` (macOS)| 선택한 항목의 스타일 복사(동일한 종류의 요소에만 적용 가능)| `"ctrl+alt+c"`       |
+| `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| 복사한 스타일을 선택한 항목에 적용(동일한 종류의 요소에만 적용 가능)| `"ctrl+alt+v"` |
 | `Ctrl+A` (Win), `CMD+A` (macOS)| 모든 항목 선택                                    | `"ctrl+a"`              |
 | `Ctrl+Shift+A` (Win), `CMD+Shift+A` (macOS)| 선택한 모든 항목 선택 해제             | `"ctrl+shift+a"`        |
 | `Shift+Left Click`             | 선택한 항목 목록에 항목 추가           | (`hotkeys` 매개변수 키에 직접 해당하지 않음) |

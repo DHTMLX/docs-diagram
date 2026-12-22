@@ -18,8 +18,8 @@ description: DHTMLX JavaScript Diagram 라이브러리 문서에서 에디터의
 | `Ctrl+D` (Win), `CMD+D` (macOS)| 선택한 요소를 복제합니다(기본 모드에서만)    | `"ctrl+d"`              |
 | `Ctrl+C` (Win), `CMD+C` (macOS)| 선택한 요소를 복사합니다(기본 모드에서만)        | `"ctrl+c"`              |
 | `Ctrl+V` (Win), `CMD+V` (macOS)| 선택한 요소를 붙여넣습니다(기본 모드에서만)        | `"ctrl+v"`              |
-| `Ctrl+Alt+C` (Win), `CMD+Alt+C` (macOS)| 선택한 항목의 스타일을 복사합니다(동일한 종류의 요소에만 적용 가능)| `"alt+ctrl+c"`       |
-| `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| 복사한 스타일을 선택한 항목에 적용합니다(동일한 종류의 요소에만 적용 가능)| `"alt+ctrl+v"` |
+| `Ctrl+Alt+C` (Win), `CMD+Alt+C` (macOS)| 선택한 항목의 스타일을 복사합니다(동일한 종류의 요소에만 적용 가능)| `"ctrl+alt+c"`       |
+| `Ctrl+Alt+V` (Win), `CMD+Alt+V` (macOS)| 복사한 스타일을 선택한 항목에 적용합니다(동일한 종류의 요소에만 적용 가능)| `"ctrl+alt+v"` |
 | `Ctrl+A` (Win), `CMD+A` (macOS)| 모든 항목을 선택합니다                                    | `"ctrl+a"`              |
 | `Ctrl+Shift+A` (Win), `CMD+Shift+A` (macOS)| 선택한 모든 항목의 선택을 해제합니다             | `"ctrl+shift+a"`        |
 | `Shift+Left Click`             | 선택한 항목 목록에 항목을 추가합니다           | (`hotkeys` 매개변수 키에 직접 해당하지 않음) |
