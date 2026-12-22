@@ -29,6 +29,23 @@ In this section you will find a set of standard hotkeys you can use while creati
 | `Ctrl+Mousewheel` (Win), `CMD+Mousewheel` (macOS)| Increases/decreases the scale value | (Not directly a `hotkeys` parameter key) |
 | `Ctrl+Enter` (Win), `CMD+Enter` (macOS) | Opens the inline text editor for the selected element. Works as an alternative to double-clicking. Applicable only to shapes with an editable `text` property. | `"ctrl+enter"` |
 
+## Resolving hotkey conflicts
+
+If a standard hotkey conflicts with a shortcut of the browser, the operating system, or your application, you can redefine the combination for the necessary action. In the [`hotkeys`](api/diagram_editor/editor/config/hotkeys_property.md) property, set the default combination to `false` and assign a function that performs the same action to a new combination.
+
+The following example moves the "unselect all" action from `Ctrl+Shift+A` to `Alt+U`:
+
+~~~jsx
+const editor = new dhx.DiagramEditor("editor_container", {
+    hotkeys: {
+        // Disables the default combination
+        "ctrl+shift+a": false,
+        // Assigns the same action to a new combination
+        "alt+u": () => editor.diagram.selection.remove(),
+    },
+});
+~~~
+
 ## Inline text editor shortcuts
 
 The following hotkeys are available when the [inline text editor](guides/inline_editing.md) is active. They cannot be configured via the `hotkeys` property.

@@ -69,6 +69,19 @@ editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
+- redefining a hotkey combination, for example, if the default one conflicts with a shortcut of the browser, the operating system, or your application
+
+~~~jsx
+const editor = new dhx.DiagramEditor("editor_container", {
+    hotkeys: {
+        // Disables the default combination
+        "ctrl+shift+a": false,
+        // Assigns the same action to a new combination
+        "alt+u": () => editor.diagram.selection.remove(),
+    },
+});
+~~~
+
 ### Description
 
 The table below describes the actions performed by standard hotkeys and provides key string parameters for those hotkeys that can be overridden:
