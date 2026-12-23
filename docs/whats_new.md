@@ -11,7 +11,7 @@ If you are updating Diagram from an older version, check [Migration to Newer Ver
 ## Version 6.2
 
 :::caution TODO: release date
-Add the "Released on <Month day, year>" line here before the release.
+Add the `Released on <Month day, year>` line here before the release.
 :::
 
 ### New functionality

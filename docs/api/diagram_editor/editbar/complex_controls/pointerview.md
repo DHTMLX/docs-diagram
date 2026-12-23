@@ -62,8 +62,8 @@ The **Pointer view** control is available only for the `line` element in the *de
 ### Service properties
 
 - `$properties` - (optional) allows you to override values of [basic controls](api/diagram_editor/editbar/basic_controls_overview.md) within a complex control. You can configure the following elements of the **Pointer view** control based on the basic controls:
-    - `backArrow` - ([combo](api/diagram_editor/editbar/basic_controls/combo.md)) sets the arrow type at the start of connector
-    - `forwardArrow` - ([combo](api/diagram_editor/editbar/basic_controls/combo.md)) sets the arrow type at the end of connector
+    - `backArrow` - ([combo](api/diagram_editor/editbar/basic_controls/combo.md)) sets the arrow type at the start of the connector
+    - `forwardArrow` - ([combo](api/diagram_editor/editbar/basic_controls/combo.md)) sets the arrow type at the end of the connector
 
 ## Example
 
