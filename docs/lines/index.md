@@ -12,7 +12,9 @@ The look and feel of the lines which connect shapes is defined by the mode you i
 
 ### Lines in the default mode
 
-In the default mode of Diagram, various shapes can be connected by ["straight" (by default) or "elbow"](lines/configuration_properties.md) lines in the necessary sequence to make up a scheme of a particular process.
+In the default mode of Diagram, various shapes can be connected by ["elbow" (by default) or "straight"](lines/configuration_properties.md) lines in the necessary sequence to make up a scheme of a particular process.
+
+Elbow lines [go around the shapes](#routing-lines-around-shapes) in their way, and their ends can [follow the shapes automatically](#fixed-and-automatic-line-ends) when the shapes move.
 
 To add text to a line in the default mode of Diagram/Diagram Editor, use the `text` property of the [lineTitle](/line_titles/) object.
 
@@ -130,3 +132,81 @@ diagram.data.parse(data);
 ~~~
 
 The value of the `connectType` parameter is applied, if the [line object](lines/configuration_properties.md) doesn't contain the `connectType` property.
+
+## Routing lines around shapes
+
+In the default mode of Diagram, an elbow line that would cross a shape goes around it. While searching for a path, the diagram also keeps a line from running over other lines and crossing them, and leads the lines that start from the same shape through one shared trunk. The path is rebuilt each time the shapes move, so the diagram stays readable while you change it.
+
+![An elbow line going around a shape](/img/lines/routing_around_shapes.png)
+
+The routing is enabled by default. To keep the path with a single turn, as in the versions before v6.2, set the `lineRouting` parameter of the [`lineConfig`](api/diagram/lineconfig_property.md) property to `"simple"`:
+
+~~~jsx {4}
+const diagram = new dhx.Diagram("diagram_container", {
+    type: "default",
+    lineConfig: {
+        lineRouting: "simple" // "avoidShapes" by default
+    }
+});
+diagram.data.parse(data);
+~~~
+
+:::note
+The routing doesn't change the path of lines with `connectType: "straight"`, lines attached to rotated shapes and lines with [custom points](lines/configuration_properties.md#properties-specific-for-the-default-mode).
+:::
+
+## Fixed and automatic line ends
+
+In the default mode of Diagram, each end of a line is either fixed or automatic:
+
+- a **fixed** end has a side in the `fromSide` or `toSide` property of the [line object](lines/configuration_properties.md#properties-specific-for-the-default-mode), for example, `"right"`. The line always leaves or enters the shape on this side
+- an **automatic** end has the `"auto"` value. The diagram picks the side that gives the shortest path with the fewest bends, and picks it again whenever the shapes move. The picked side isn't written into the data, so the line is saved with `"auto"`
+
+~~~jsx {6,8}
+const data = [
+    { id: "a", x: 0, y: 0, text: "A" },
+    { id: "b", x: 300, y: 200, text: "B" },
+    { id: "c", x: 0, y: 400, text: "C" },
+    // both ends are automatic
+    { id: "a-b", type: "line", from: "a", to: "b", fromSide: "auto", toSide: "auto" },
+    // the start is fixed on the left side, the end is automatic
+    { id: "b-c", type: "line", from: "b", to: "c", fromSide: "left", toSide: "auto" }
+];
+~~~
+
+A line end without the `fromSide` or `toSide` property works as an automatic end, and the line data stays without a side. To keep the behavior of the versions before v6.2, where the diagram picks the side once and writes it into the line, set the `lineSides` parameter of the [`lineConfig`](api/diagram/lineconfig_property.md) property to `"sticky"`:
+
+~~~jsx {4}
+const diagram = new dhx.Diagram("diagram_container", {
+    type: "default",
+    lineConfig: {
+        lineSides: "sticky" // "auto" by default
+    }
+});
+diagram.data.parse(data);
+~~~
+
+:::info
+A line with an automatic end builds its whole path automatically, so its [custom points](lines/configuration_properties.md#properties-specific-for-the-default-mode) aren't used. Fix both ends of the line to shape it by custom points.
+:::
+
+## Connecting shapes in Diagram Editor
+
+In the default mode of Diagram Editor, the place where you drop the end of a line defines the kind of the end:
+
+- drop the end on a **connection point** to fix it on that side of the shape
+- drop the end on the **body of a shape** to make it automatic. The whole shape is highlighted while the end is over it
+
+![Connecting a line to the body of a shape](/img/lines/connect_to_shape_body.png)
+
+The handles at the ends of a selected line show their kind: a filled handle marks a fixed end, a hollow handle marks an automatic end.
+
+![A selected line with a fixed start and an automatic end](/img/lines/line_end_handles.png)
+
+You can also set the ends of a selected line in the Editbar via the [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) control. A new side rebuilds the path of the line.
+
+When you drag a bend of a line to shape it manually, the automatic ends of the line are fixed on the sides they have at this moment, so the line keeps the shape you give it. To let the editor lay the line out again, set both ends to **Auto** in the Editbar.
+
+:::note
+If the `lineSides` parameter of the [`lineConfig`](api/diagram_editor/editor/config/lineconfig_property.md) property is set to `"sticky"`, a line end can be connected only by dropping it on a connection point.
+:::

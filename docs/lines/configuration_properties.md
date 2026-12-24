@@ -53,8 +53,8 @@ const data = [
         // ... common properties
         forwardArrow?: string, // "filled" by default
         backArrow?: string, // "filled" by default
-        fromSide?: "top" | "bottom" | "left" | "right" | "center",
-        toSide?: "top" | "bottom" | "left" | "right" | "center",
+        fromSide?: "auto" | "top" | "bottom" | "left" | "right" | "center", // "auto" by default
+        toSide?: "auto" | "top" | "bottom" | "left" | "right" | "center", // "auto" by default
         cornersRadius?: number,
         customGap?: number,
         points?: [
@@ -72,14 +72,28 @@ When preparing a data set for lines to load into the diagram in the default mode
 
 - `forwardArrow` - (optional) sets a forward arrow connector and defines the type of the arrow (`"filled"` by default)
 - `backArrow` - (optional) sets a back arrow connector and defines the type of the arrow (`"filled"` by default)
-- `fromSide` - (optional) the side of the shape from which connection will start ("*top*", "*bottom*", "*left*","*right*", "*center*")
-- `toSide` - (optional) the side of the shape to which a different shape will be attached ("*top*", "*bottom*", "*left*", "*right*", "*center*")
+- `fromSide` - (optional) the side of the shape that the line starts from. The possible values are:
+    - `"auto"` - (default) the diagram picks the side that gives the shortest path with the fewest bends, and picks it again whenever the shapes move
+    - `"top"`, `"bottom"`, `"left"`, `"right"` - the line always leaves the shape on the specified side
+    - `"center"` - the line is attached to the center of the shape
+
+    If the property isn't set, the start of the line works as `"auto"`. To make the diagram pick a missing side only once and write it into the line, set the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) to `"sticky"`
+- `toSide` - (optional) the side of the shape that the line ends at. The possible values are:
+    - `"auto"` - (default) the diagram picks the side that gives the shortest path with the fewest bends, and picks it again whenever the shapes move
+    - `"top"`, `"bottom"`, `"left"`, `"right"` - the line always enters the shape on the specified side
+    - `"center"` - the line is attached to the center of the shape
+
+    If the property isn't set, the end of the line works as `"auto"`. To make the diagram pick a missing side only once and write it into the line, set the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) to `"sticky"`
 - `cornersRadius` - (optional) the radius of rounding corners of a connector
 - `customGap` - (optional) sets the distance from the shape to the right-angled bend of a connector line
 - `points` - (optional) sets an array with point's objects for a line. Each object contains the following properties:
     - `x` - (required) the x coordinate of the point
     - `y` - (required) the y coordinate of the point
-    - `custom` - (optional) defines whether the point is fixed. If *true*, the position of the point can be changed only after interaction with it
+    - `custom` - (optional) defines whether the point is fixed. If *true*, the position of the point can be changed only after interaction with it. Custom points are used when both ends of the line have fixed sides: a line with an `"auto"` end builds its path automatically
+
+:::info
+The diagram doesn't write the picked side into a line end with the `"auto"` value. The [`serialize()`](api/data_collection/serialize_method.md) method returns such an end the same way it was loaded: with `"auto"` or without a side. Check [Fixed and automatic line ends](/lines/#fixed-and-automatic-line-ends) for details.
+:::
 
 ### Example
 
@@ -88,6 +102,7 @@ const data = [
     // configuring shapes
     { "id": 1, "x": 200, "y": 0, "text": "Start", "type": "start" },
     { "id": 2, "x": 200, "y": 320, "text": "Call Client and \n set-up Appointment", "type": "process" },
+    { "id": 3, "x": 500, "y": 480, "text": "Send a Reminder", "type": "process" },
     // configuring lines
     {
         "type": "line",
@@ -97,6 +112,14 @@ const data = [
         "to": 2,
         "fromSide": "bottom",
         "toSide": "top",
+        "forwardArrow": "filled"
+    },
+    {
+        "type": "line",
+        "from": 2,
+        "to": 3,
+        "fromSide": "right", // the start of the line is fixed on the right side
+        "toSide": "auto", // the end of the line moves to the best side of the shape
         "forwardArrow": "filled"
     }
 ];
@@ -174,6 +197,7 @@ const dataset = {
 
 **Change log**:
 
+- The `"auto"` value of the `fromSide` and `toSide` properties of the `line` object was added in v6.2
 - The `links` type of connectors used in the PERT mode of Diagram was added in v6.1
 - The `title` property of the `line` object was deprecated in v6.0
 

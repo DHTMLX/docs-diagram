@@ -430,10 +430,11 @@ The following controls are specific to lines:
 
 - [**Line shape**](api/diagram_editor/editbar/complex_controls/lineshape.md) - sets the `connectType` property of a line
 - [**Pointer view**](api/diagram_editor/editbar/complex_controls/pointerview.md) - sets the `backArrow` and `forwardArrow` properties of a line
+- [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) - sets the `fromSide` and `toSide` properties of a line: an automatic side or a fixed one
 
 Check the example below:
 
-~~~jsx {6-15}
+~~~jsx {6-19}
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
     view: {
@@ -447,6 +448,10 @@ const editor = new dhx.DiagramEditor("editor_container", {
                     {
                         type: "pointerView",
                         label: "Line arrows"
+                    },
+                    {
+                        type: "lineEnds",
+                        label: "Line connection sides"
                     }
                 ]
             }
@@ -455,7 +460,7 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-In the above example, the Editbar renders the **Line shape** and **Pointer view** controls for all lines, so users can change the connection type and the arrows of a line.
+In the above example, the Editbar renders the **Line shape**, **Pointer view** and **Line ends** controls for all lines, so users can change the connection type, the arrows and the connection sides of a line.
 
 A line connects two shapes and gets its geometry from the [`from`, `to` and `points`](lines/configuration_properties.md) properties. That is why the controls that address the position and the size of an item, e.g. **Arrange** or **Size**, don't suit lines.
 
@@ -485,7 +490,7 @@ In the above example, the Editbar renders the **Border** control with the *Line 
 The text that a line displays belongs to a separate item, so you need to configure it via the [`$lineTitle`](#configuring-editbar-for-line-titles) group.
 :::
 
-**Related complex controls:** [Border](api/diagram_editor/editbar/complex_controls/border.md), [Line shape](api/diagram_editor/editbar/complex_controls/lineshape.md), [Pointer view](api/diagram_editor/editbar/complex_controls/pointerview.md)
+**Related complex controls:** [Border](api/diagram_editor/editbar/complex_controls/border.md), [Line ends](api/diagram_editor/editbar/complex_controls/lineends.md), [Line shape](api/diagram_editor/editbar/complex_controls/lineshape.md), [Pointer view](api/diagram_editor/editbar/complex_controls/pointerview.md)
 
 ### Configuring Editbar for line titles
 
