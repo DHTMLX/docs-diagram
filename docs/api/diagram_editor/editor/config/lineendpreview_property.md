@@ -1,7 +1,7 @@
 ---
 sidebar_label: lineEndPreview
 title: lineEndPreview Property of Editor
-description: You can learn about the lineEndPreview property of editor in the documentation of the DHTMLX JavaScript Diagram library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Diagram.
+description: Use the lineEndPreview property of the DHTMLX Diagram Editor to draw a line in its final look or as a straight segment while its end is dragged.
 ---
 
 # lineEndPreview
