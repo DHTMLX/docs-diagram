@@ -45,13 +45,13 @@ diagram.autoPlace({
 
 ### "direct" mode
 
-Connector lines with no arrows are aligned "from center to center"; they are straight and diagonal.
+Connector lines with no arrows are aligned "from center to center"; they are straight and diagonal. The method sets `connectType: "straight"` for all lines.
 
 ![](/img/direct_mode.png)
 
 ### "edges" mode
 
-Connector lines are aligned "from side to side".
+Connector lines are aligned "from side to side". A straight line with both ends at the centers of shapes, for example, after the `"direct"` mode, becomes an elbow line. Other lines keep their `connectType`.
 
 :::info
 To add arrows to the lines, specify `forwardArrow: "filled"` or `backArrow: "filled"` in the configuration of a [line object](lines/configuration_properties.md).

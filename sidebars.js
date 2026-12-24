@@ -231,6 +231,7 @@ module.exports = {
                     "api/diagram_editor/editor/config/hotkeys_property",
                     "api/diagram_editor/editor/config/itemsdraggable_property",
                     "api/diagram_editor/editor/config/lineconfig_property",
+                    "api/diagram_editor/editor/config/lineendpreview_property", // New
                     "api/diagram_editor/editor/config/magnetic_property",
                     "api/diagram_editor/editor/config/resizepoints_property", // New
                     "api/diagram_editor/editor/config/scale_property",

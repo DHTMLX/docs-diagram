@@ -28,16 +28,33 @@ Add the `Released on <Month day, year>` line here before the release.
     - the handles of a selected line show whether its ends are fixed (filled) or automatic (hollow)
     - a new [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) complex control of the Editbar sets the sides of a selected line
     - dragging a bend of a line fixes its automatic ends, so the line keeps the shape you give it
+- Diagram Editor. [Dragging line ends](/lines/#connecting-shapes-in-diagram-editor) in the default mode:
+    - a dragged line is drawn the way it will look after the drop, and the line is connected only on the drop
+    - a new [`lineEndPreview`](api/diagram_editor/editor/config/lineendpreview_property.md) property lets you draw the dragged line as a straight segment in large diagrams
+    - the connection points of all shapes are shown while a line end is dragged, and the end snaps to the nearest connection point
+    - a new line is added to the diagram only when its end is dropped on a shape
+    - the [handles](/lines/#line-end-handles) at the ends of a selected line show whether an end can be moved (green) or is locked (red)
+- Diagram / Diagram Editor. [Locking line ends](/lines/#locking-line-ends) in the default mode:
+    - new [`fromLocked` and `toLocked`](lines/configuration_properties.md#properties-specific-for-the-default-mode) properties of a line keep its ends from being moved to another shape in the editor
+    - the [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) control of the Editbar gets pin buttons that lock and unlock the line ends
 
 ### Updates
 
 - Diagram / Diagram Editor. The `fromSide` and `toSide` properties are no longer added to lines automatically when a diagram is rendered in the default mode. If a property isn't set, the diagram picks the side itself, and picks it again whenever the shapes move, but doesn't write it into the line. The [`serialize()`](api/data_collection/serialize_method.md) method returns such a line without this property
-- Diagram. The [`autoPlace()`](api/diagram/autoplace_method.md) method sets the `"center"` sides of lines to `"auto"` in the `"edges"` mode
+- Diagram. An elbow line with both ends at the centers of shapes is drawn with right-angle turns and goes around the shapes in its way, like the other elbow lines. To keep a diagonal segment between the centers, set `connectType: "straight"` for the line
+- Diagram. The [`autoPlace()`](api/diagram/autoplace_method.md) method sets `connectType: "straight"` for lines in the `"direct"` mode. In the `"edges"` mode, it sets the `"center"` sides of lines to `"auto"` and turns the straight lines between the centers of shapes into elbow lines
 - Diagram Editor. New `editbar` keys in the [locale](guides/localization.md): `lineEnds`, `sideAuto`, `sideBottom`, `sideCenter`, `sideLeft`, `sideRight`, `sideTop`
+- Diagram Editor. Each drag of a line end or a line bend is saved as a single step in the history of changes
 
 :::tip
 To keep the look of the lines and the data of the versions before v6.2, set `lineConfig: { lineRouting: "simple", lineSides: "sticky" }`.
 :::
+
+### Fixes
+
+- Diagram Editor. Fixed the issue where the **Undo** action brought back a line without ends after a new line was dropped on an empty place
+- Diagram Editor. Fixed the issue where the changes made by dragging a line bend weren't sent to the server by the `save()` method of the data collection
+- Diagram Editor. Fixed the issue where the bend handles of a short line covered the handles of its ends
 
 ## Version 6.1.8
 

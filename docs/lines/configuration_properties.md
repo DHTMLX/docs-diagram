@@ -55,6 +55,8 @@ const data = [
         backArrow?: string, // "filled" by default
         fromSide?: "auto" | "top" | "bottom" | "left" | "right" | "center", // "auto" by default
         toSide?: "auto" | "top" | "bottom" | "left" | "right" | "center", // "auto" by default
+        fromLocked?: boolean, // false by default
+        toLocked?: boolean, // false by default
         cornersRadius?: number,
         customGap?: number,
         points?: [
@@ -84,6 +86,8 @@ When preparing a data set for lines to load into the diagram in the default mode
     - `"center"` - the line is attached to the center of the shape
 
     If the property isn't set, the end of the line works as `"auto"`. To make the diagram pick a missing side only once and write it into the line, set the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) to `"sticky"`
+- `fromLocked` - (optional) defines whether the start of the line is locked in the editor, *false* by default. A locked start can't be dragged to another shape or connection point, and its side can't be changed in the Editbar. The start still follows its shape. Check [Locking line ends](/lines/#locking-line-ends) for details
+- `toLocked` - (optional) defines whether the end of the line is locked in the editor, *false* by default. A locked end can't be dragged to another shape or connection point, and its side can't be changed in the Editbar. The end still follows its shape. Check [Locking line ends](/lines/#locking-line-ends) for details
 - `cornersRadius` - (optional) the radius of rounding corners of a connector
 - `customGap` - (optional) sets the distance from the shape to the right-angled bend of a connector line
 - `points` - (optional) sets an array with point's objects for a line. Each object contains the following properties:
@@ -197,6 +201,7 @@ const dataset = {
 
 **Change log**:
 
+- The `fromLocked` and `toLocked` properties of the `line` object were added in v6.2
 - The `"auto"` value of the `fromSide` and `toSide` properties of the `line` object was added in v6.2
 - The `links` type of connectors used in the PERT mode of Diagram was added in v6.1
 - The `title` property of the `line` object was deprecated in v6.0

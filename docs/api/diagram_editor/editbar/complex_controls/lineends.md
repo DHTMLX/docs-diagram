@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Line ends
 
-@short: The complex control for displaying and managing the sides of shapes that the ends of a connector are attached to
+@short: The complex control for displaying and managing the sides of shapes that the ends of a connector are attached to, and for locking the ends
 
 <img
   src={useBaseUrl('/img/editbar-complex-controls/lineends.png')}
@@ -19,13 +19,15 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The **Line ends** control is available only for the `line` element in the *default* mode of the Diagram editor.
 :::
 
-The control contains two lists: for the start and for the end of a line. Each list offers the following options:
+The control contains two rows: for the start and for the end of a line. Each row has a list of sides and a pin button. The list offers the following options:
 
 - **Auto** - the editor picks the best side of the shape on every render, so the end of the line follows the shape when it moves
 - **Top**, **Right**, **Bottom**, **Left** - the end of the line is fixed on the selected side of the shape
-- **Center** - shown only for a line end that already has the `"center"` side
+- **Center** - shown only for a line end that already has the `"center"` side. A custom side of a line end is shown in the list by its id in the same way
 
 Selecting an option sets the `fromSide` or `toSide` property of the [line object](lines/configuration_properties.md#properties-specific-for-the-default-mode) and rebuilds the path of the line, so the custom points of the line are removed.
+
+The pin button locks the end of the line: it sets the `fromLocked` or `toLocked` property of the [line object](lines/configuration_properties.md#properties-specific-for-the-default-mode) and disables the list of sides next to it. A locked end can't be dragged to another shape or connection point. Check [Locking line ends](/lines/#locking-line-ends) for details.
 
 ## Usage
 
@@ -43,7 +45,7 @@ Selecting an option sets the `fromSide` or `toSide` property of the [line object
 
     label?: string, // "Line ends" by default
     labelAlignment?: "left" | "right" | "center", // "left" by default
-    align?: "start" | "center" | "end" | "between" | "around" | "evenly", // "between" by default
+    align?: "start" | "center" | "end" | "between" | "around" | "evenly", // "start" by default
     compact?: boolean, // false by default
 
     // Service properties
@@ -64,7 +66,7 @@ Selecting an option sets the `fromSide` or `toSide` property of the [line object
 - `padding` - (optional) sets the padding for the content inside the control group. *"0 16px"* by default
 - `label` - (optional) specifies a label for the control. *"Line ends"* by default
 - `labelAlignment` - (optional) defines the position of the label. `"left"` by default
-- `align` - (optional) sets the alignment of controls inside the control group. `"between"` by default
+- `align` - (optional) sets the alignment of controls inside the control group. `"start"` by default
 - `compact` - (optional) specifies the compact mode, removes indents and frame. *false* by default
 
 ### Service properties
@@ -72,10 +74,12 @@ Selecting an option sets the `fromSide` or `toSide` property of the [line object
 - `$properties` - (optional) allows you to override values of [basic controls](api/diagram_editor/editbar/basic_controls_overview.md) within a complex control. You can configure the following elements of the **Line ends** control based on the basic controls:
     - `fromSide` - ([combo](api/diagram_editor/editbar/basic_controls/combo.md)) sets the side of the shape that the line starts from
     - `toSide` - ([combo](api/diagram_editor/editbar/basic_controls/combo.md)) sets the side of the shape that the line ends at
+    - `fromLocked` - ([toggle](api/diagram_editor/editbar/basic_controls/toggle.md)) locks the start of the line
+    - `toLocked` - ([toggle](api/diagram_editor/editbar/basic_controls/toggle.md)) locks the end of the line
 
 ## Example
 
-~~~jsx {6-14}
+~~~jsx {6-15}
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
     view: {
@@ -86,7 +90,8 @@ const editor = new dhx.DiagramEditor("editor_container", {
                         type: "lineEnds",
                         label: "Connection sides",
                         $properties: {
-                            toSide: { disabled: true }
+                            toSide: { disabled: true },
+                            toLocked: { hidden: true }
                         }
                     }
                 ]
