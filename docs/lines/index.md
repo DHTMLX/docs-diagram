@@ -12,7 +12,7 @@ The look and feel of the lines which connect shapes is defined by the mode you i
 
 ### Lines in the default mode
 
-In the default mode of Diagram, various shapes can be connected by ["straight" (by default) or "elbow"](lines/configuration_properties.md) lines in the necessary sequence to make up a scheme of a particular process.
+In the default mode of Diagram, various shapes can be connected by ["elbow" (by default) or "straight"](lines/configuration_properties.md) lines in the necessary sequence to make up a scheme of a particular process.
 
 Elbow lines [go around the shapes](#routing-lines-around-shapes) in their way, and their ends can [follow the shapes automatically](#fixed-and-automatic-line-ends) when the shapes move.
 
@@ -137,9 +137,7 @@ The value of the `connectType` parameter is applied, if the [line object](lines/
 
 In the default mode of Diagram, an elbow line that would cross a shape goes around it. While searching for a path, the diagram also keeps a line from running over other lines and crossing them, and leads the lines that start from the same shape through one shared trunk. The path is rebuilt each time the shapes move, so the diagram stays readable while you change it.
 
-:::caution TODO: screenshot
-Two shapes connected by an elbow line, with a third shape placed between them. The line leaves the first shape, goes around the shape in the middle and enters the second shape. Save as `/img/lines/routing_around_shapes.png`.
-:::
+![An elbow line going around a shape](/img/lines/routing_around_shapes.png)
 
 The routing is enabled by default. To keep the path with a single turn, as in the versions before v6.2, set the `lineRouting` parameter of the [`lineConfig`](api/diagram/lineconfig_property.md) property to `"simple"`:
 
@@ -199,9 +197,7 @@ In the default mode of Diagram Editor, the place where you drop the end of a lin
 - drop the end on a **connection point** to fix it on that side of the shape
 - drop the end on the **body of a shape** to make it automatic. The whole shape is highlighted while the end is over it
 
-:::caution TODO: screenshot
-The editor while the end of a new line is dragged over the middle of a shape: the whole shape is outlined, no connection point is highlighted. Save as `/img/lines/connect_to_shape_body.png`.
-:::
+![Connecting a line to the body of a shape](/img/lines/connect_to_shape_body.png)
 
 While you drag the end of a new or an existing line, the editor shows the connection points of all shapes, and the end snaps to the nearest connection point when the pointer comes close to it. The line is drawn the way it will look after the drop, so you can see its path before you release the pointer. The line is connected only on the drop:
 
@@ -224,8 +220,10 @@ The handles at the ends of a selected line show the state of each end:
 - a **green filled** handle marks an end fixed on a side of the shape that can be moved
 - a **red** handle marks a [locked](#locking-line-ends) end. It can't be moved, and the pointer turns into the *not-allowed* cursor over it
 
+![A selected line with a fixed start and an automatic end](/img/lines/line_end_handles.png)
+
 :::caution TODO: screenshot
-A selected line with a fixed start (green filled handle) and a locked automatic end (red handle). Save as `/img/lines/line_end_handles.png`.
+Retake the image above: a selected line with a fixed start (green filled handle) and a locked automatic end (red handle). Save as `/img/lines/line_end_handles.png`.
 :::
 
 You can also set the ends of a selected line in the Editbar via the [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) control. A new side rebuilds the path of the line.

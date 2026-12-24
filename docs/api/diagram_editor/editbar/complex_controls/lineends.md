@@ -1,16 +1,19 @@
 ---
 sidebar_label: Line ends
 title: Editbar Complex Controls - Line ends
-description: You can explore the Line ends control of Editbar in the documentation of the DHTMLX JavaScript Diagram library. Browse developer guides and API reference, try out code examples and live demos, and download a free 30-day evaluation version of DHTMLX Suite.
+description: Use the Line ends control of the DHTMLX Diagram Editor Editbar to choose which side of a shape each end of a line connects to, or let the editor pick it.
 ---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Line ends
 
 @short: The complex control for displaying and managing the sides of shapes that the ends of a connector are attached to, and for locking the ends
 
-:::caution TODO: screenshot
-The **Line ends** control in the Editbar of a selected line: the "Line ends" label and two rows, each with a list and a pin button. The start side is set to **Right**, the end side is set to **Auto** and its pin button is pressed, so the end list is disabled. Save as `/img/editbar-complex-controls/lineends.png` (300 px wide, as the other controls) and insert it here with `<img src={useBaseUrl('/img/editbar-complex-controls/lineends.png')} alt="Line ends control" width='300'/>`.
-:::
+<img
+  src={useBaseUrl('/img/editbar-complex-controls/lineends.png')}
+  alt="Line ends control" width='330'
+/>
 
 :::info
 The **Line ends** control is available only for the `line` element in the *default* mode of the Diagram editor.

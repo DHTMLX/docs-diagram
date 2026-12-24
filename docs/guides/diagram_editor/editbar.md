@@ -426,10 +426,6 @@ The `$line` group allows configuring Editbar controls for all elements with the 
 
 ![Default Editbar for lines](/img/editbar-guide/editbar_line.png)
 
-:::caution TODO: screenshot
-Replace `/img/editbar-guide/editbar_line.png` with the default Editbar of a selected line that shows the **Line style**, **Line shape**, **Pointer view** and **Line ends** controls.
-:::
-
 The following controls are specific to lines:
 
 - [**Line shape**](api/diagram_editor/editbar/complex_controls/lineshape.md) - sets the `connectType` property of a line
