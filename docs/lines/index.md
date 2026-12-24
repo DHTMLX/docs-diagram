@@ -204,9 +204,7 @@ While you drag the end of a new or an existing line, the editor shows the connec
 - a new line is added to the diagram only if you drop its end on a shape. If you drop it on an empty place, no line is added
 - an existing line keeps its connection if you drop its end on an empty place
 
-:::caution TODO: screenshot
-The editor while the end of an existing line is dragged near a shape: the connection points of all shapes are shown, the end has snapped to the nearest connection point and the line is drawn around a shape in its way. Save as `/img/lines/drag_line_end.png`.
-:::
+![Dragging the end of a line to a connection point of a shape](/img/lines/drag_line_end.png)
 
 :::tip
 In large diagrams, you can draw the dragged line as a straight segment from its other end to the pointer. Set the [`lineEndPreview`](api/diagram_editor/editor/config/lineendpreview_property.md) property to `"straight"` for that.
@@ -220,11 +218,7 @@ The handles at the ends of a selected line show the state of each end:
 - a **green filled** handle marks an end fixed on a side of the shape that can be moved
 - a **red** handle marks a [locked](#locking-line-ends) end. It can't be moved, and the pointer turns into the *not-allowed* cursor over it
 
-![A selected line with a fixed start and an automatic end](/img/lines/line_end_handles.png)
-
-:::caution TODO: screenshot
-Retake the image above: a selected line with a fixed start (green filled handle) and a locked automatic end (red handle). Save as `/img/lines/line_end_handles.png`.
-:::
+![A selected line with a fixed start and a locked automatic end](/img/lines/line_end_handles.png)
 
 You can also set the ends of a selected line in the Editbar via the [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) control. A new side rebuilds the path of the line.
 
