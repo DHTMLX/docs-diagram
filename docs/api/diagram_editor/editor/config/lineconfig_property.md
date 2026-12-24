@@ -38,8 +38,8 @@ The `lineConfig` object contains the following parameters:
 - `lineGap` - (optional) sets the distance to the right-angled bend of a connector line
 - `connectType` - (optional) sets the connection type of the lines: `"elbow"` | `"straight"` | `"curved"` (the `"curved"` type is used only in the mindmap Diagram mode). The value is applied, if the line object doesn't contain the `"connectType"` property
 - `lineRouting` - (optional) defines how elbow lines are laid out:
-    - `"avoidShapes"` - (default) a line that would cross a shape goes around it
-    - `"simple"` - a line keeps the path with a single turn, as in the versions before v6.2
+    - `"avoidShapes"` - (default) a line that would cross a shape goes around it. Lines also avoid running over each other, and the lines that start from the same shape share one trunk
+    - `"simple"` - a line keeps the path with a single turn and may cross other shapes, as in the versions before v6.2
 - `lineSides` - (optional) defines how a line end without a side works:
     - `"auto"` - (default) the editor picks the best side of the shape on every render. A line end dropped on the body of a shape also gets the `"auto"` side
     - `"sticky"` - the editor picks the side once and writes it into the line, as in the versions before v6.2. A line end can be connected only by dropping it on a connection point
@@ -68,15 +68,14 @@ The `connectType` parameter has the following default values:
 
 ### Example
 
-~~~jsx {2-9}
+~~~jsx {2-8}
 const editor = new dhx.DiagramEditor("editor_container", {
     type: "default",
     lineConfig: {
         lineType: "dash",
         lineDirection: "backArrow",
         arrowsHidden: true,
-        lineGap: 50,
-        connectType: "straight"
+        lineGap: 50
     },
     // other config parameters
 });
@@ -95,4 +94,8 @@ The result of applying the `lineGap` property is shown in the image below:
 
 **Related sample**: [Diagram editor. Setting the default line (connector) type. Try connecting shape A to shape B](https://snippet.dhtmlx.com/22abzn5m)
 
-**Related article**: [Connecting shapes in Diagram Editor](/lines/#connecting-shapes-in-diagram-editor)
+**Related articles**:
+
+- [Connecting shapes in Diagram Editor](/lines/#connecting-shapes-in-diagram-editor)
+- [Routing lines around shapes](/lines/#routing-lines-around-shapes)
+- [Fixed and automatic line ends](/lines/#fixed-and-automatic-line-ends)

@@ -53,10 +53,6 @@ Connector lines with no arrows are aligned "from center to center"; they are str
 
 Connector lines are aligned "from side to side".
 
-:::note
-If `fromSide` and `toSide` are set on a link, the autoplacement algorithm will preserve those values but will not use them during placement calculation. The key properties that define links are `from` and `to`. The `"center"` sides get the `"auto"` value, so the diagram picks the [best sides](/lines/#fixed-and-automatic-line-ends) after the shapes are arranged. If the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) is set to `"sticky"`, the `"center"` sides are removed and calculated once.
-:::
-
 :::info
 To add arrows to the lines, specify `forwardArrow: "filled"` or `backArrow: "filled"` in the configuration of a [line object](lines/configuration_properties.md).
 :::
@@ -69,6 +65,15 @@ The connector lines in the `"edges"` mode can be:
   - or 90-degree curved (if you set `connectType: "elbow"` property of a [line object](lines/configuration_properties.md))
 
 ![](/img/edges_mode.png)
+
+### Sides of lines after autoplacement
+
+The `autoPlace()` method can change the `fromSide` and `toSide` properties of a [line object](lines/configuration_properties.md#properties-specific-for-the-default-mode), which define the sides of the shapes that the line connects. The result depends on the mode:
+
+- in the `"direct"` mode, both properties are set to `"center"`, so the line connects the centers of the shapes
+- in the `"edges"` mode, the specified sides are preserved, but they aren't used to calculate the placement of shapes. If a property is set to `"center"`, its value is replaced with `"auto"`, and the diagram picks the [best side](/lines/#fixed-and-automatic-line-ends) after the shapes are arranged
+
+If the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) is set to `"sticky"`, the `"center"` value is removed in the `"edges"` mode instead, and the side is picked once.
 
 ## Modes of placement of shapes
 

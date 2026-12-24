@@ -19,19 +19,19 @@ Add the `Released on <Month day, year>` line here before the release.
 - Diagram / Diagram Editor. [Routing of lines around shapes](/lines/#routing-lines-around-shapes) in the default mode:
     - elbow lines go around the shapes in their way, avoid running over other lines, and the lines that start from the same shape share one trunk
     - the path is rebuilt each time the shapes move
-    - a new `lineRouting` parameter of the `lineConfig` property of [Diagram](api/diagram/lineconfig_property.md) and [Diagram Editor](api/diagram_editor/editor/config/lineconfig_property.md) lets you keep the path with a single turn (`"simple"`)
+    - a new `lineRouting` parameter of the `lineConfig` property of [Diagram](api/diagram/lineconfig_property.md) and [Diagram Editor](api/diagram_editor/editor/config/lineconfig_property.md) defines whether lines go around shapes (`"avoidShapes"`, by default) or keep the path with a single turn (`"simple"`)
 - Diagram / Diagram Editor. [Automatic line ends](/lines/#fixed-and-automatic-line-ends) in the default mode:
-    - a new `"auto"` value of the [`fromSide` and `toSide`](lines/configuration_properties.md#properties-specific-for-the-default-mode) properties of a line lets the diagram pick the best side of a shape on every render
+    - a new `"auto"` value of the [`fromSide` and `toSide`](lines/configuration_properties.md#properties-specific-for-the-default-mode) properties of a line lets the diagram pick the best side of a shape, and pick it again whenever the shapes move
     - a new `lineSides` parameter of the `lineConfig` property of [Diagram](api/diagram/lineconfig_property.md) and [Diagram Editor](api/diagram_editor/editor/config/lineconfig_property.md) defines how a line end without a side works: automatic (`"auto"`, by default) or with a side picked once (`"sticky"`)
 - Diagram Editor. [Connecting shapes](/lines/#connecting-shapes-in-diagram-editor) with fixed and automatic line ends:
-    - a line end dropped on the body of a shape becomes automatic, and the shape is highlighted while the end is over it
+    - a line end dropped on the body of a shape becomes automatic, and the shape is highlighted while the end is over it (unless the `lineSides` parameter is set to `"sticky"`)
     - the handles of a selected line show whether its ends are fixed (filled) or automatic (hollow)
     - a new [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) complex control of the Editbar sets the sides of a selected line
     - dragging a bend of a line fixes its automatic ends, so the line keeps the shape you give it
 
 ### Updates
 
-- Diagram. A line end without the `fromSide` or `toSide` property is automatic in the default mode: the diagram picks its side on every render and doesn't write the side into the line, so the [`serialize()`](api/data_collection/serialize_method.md) method returns such an end without a side
+- Diagram / Diagram Editor. The `fromSide` and `toSide` properties are no longer added to lines automatically when a diagram is rendered in the default mode. If a property isn't set, the diagram picks the side itself, and picks it again whenever the shapes move, but doesn't write it into the line. The [`serialize()`](api/data_collection/serialize_method.md) method returns such a line without this property
 - Diagram. The [`autoPlace()`](api/diagram/autoplace_method.md) method sets the `"center"` sides of lines to `"auto"` in the `"edges"` mode
 - Diagram Editor. New `editbar` keys in the [locale](guides/localization.md): `lineEnds`, `sideAuto`, `sideBottom`, `sideCenter`, `sideLeft`, `sideRight`, `sideTop`
 
