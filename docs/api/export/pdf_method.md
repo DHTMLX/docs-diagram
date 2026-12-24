@@ -27,7 +27,7 @@ A promise that resolves with the exported PDF file as a [Blob](https://developer
 ### Parameters
 
 - `config` - (optional) an object with export settings. You can specify the following settings for export to PDF:
-    - `url?: string` - (optional) the url of the service that executes export and returns an exported file. This setting is optional, you should use it only if you need to specify the path to your local export service. The default value is `https://export.dhtmlx.com/diagram/pdf/6.1.0`
+    - `url?: string` - (optional) the url of the service that executes export and returns an exported file. This setting is optional, you should use it only if you need to specify the path to your local export service. The default value is `https://export.dhtmlx.com/diagram/pdf/6.2.0`
     - `name?: string` - (optional) the name of the exported file
     - `pdf?: object` - (optional) the object of pdf options. Here you can specify the following properties:
         - `scale?: number` - (optional) the scale of the grid rendering (between *0.1* and *2*)
@@ -72,7 +72,7 @@ diagram.export.pdf()
 
 // export with config settings
 diagram.export.pdf({
-    url: "https://export.dhtmlx.com/diagram/pdf/6.1.0",
+    url: "https://export.dhtmlx.com/diagram/pdf/6.2.0",
     name:"result_pdf"
 })
     .then(() => console.log("success"))
@@ -108,7 +108,7 @@ Set a sufficient margin for correct display of `headerTemplate`/`footerTemplate`
 | `"A5"`      | (5.83in x 8.27in)  |
 | `"A6"`      | (4.13in x 5.83in)  |
 
-**Change log**: The `download` parameter is added, and the method returns the exported file as a Blob in v6.2
+**Change log**: The `download` parameter was added in v6.2. The method returns the exported file as a Blob since v6.2
 
 **Related article**:  [Exporting Diagram](guides/data_export.md)
 
@@ -117,7 +117,4 @@ Set a sufficient margin for correct display of `headerTemplate`/`footerTemplate`
 - [Diagram. Export. Export diagram](https://snippet.dhtmlx.com/ybpmz0zk)
 - [Diagram. Export. Bottom-left watermark](https://snippet.dhtmlx.com/d56spdsc)
 - [Diagram. Export. Repeating watermark](https://snippet.dhtmlx.com/emkea55j)
-
-:::caution TODO: sample link
-Add the link to the sample with the PDF preview before the download here.
-:::
+- [Diagram. Export. PDF preview before download](https://snippet.dhtmlx.com/5mswl4sx?mode=wide)

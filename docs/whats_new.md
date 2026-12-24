@@ -11,7 +11,7 @@ If you are updating Diagram from an older version, check [Migration to Newer Ver
 ## Version 6.2
 
 :::caution TODO: release date
-Add the "Released on <Month day, year>" line here before the release.
+Add the `Released on <Month day, year>` line here before the release.
 :::
 
 ### Updates
@@ -20,9 +20,8 @@ Add the "Released on <Month day, year>" line here before the release.
 
 ### New samples
 
-:::caution TODO: sample link
-Add the link to the sample with the PDF preview before the download here.
-:::
+- [Diagram. Export. PDF preview before download](https://snippet.dhtmlx.com/5mswl4sx?mode=wide)
+- [Diagram Editor. Export. PDF preview before download](https://snippet.dhtmlx.com/hzc74oaw?mode=wide)
 
 ## Version 6.1.8
 

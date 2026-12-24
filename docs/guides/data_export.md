@@ -19,7 +19,7 @@ Check the list of available settings:
 
 ## Getting the exported file without saving it
 
-The [pdf()](api/export/pdf_method.md) and [png()](api/export/png_method.md) methods return a promise that resolves with the exported file as a [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob). By default, the file is also saved. To get the file without saving it, set the `download` setting to `false`. This way you can show a preview of the file before the download or send the file to your server.
+The [pdf()](api/export/pdf_method.md) and [png()](api/export/png_method.md) methods return a promise that resolves with the exported file as a [Blob](https://developer.mozilla.org/en-US/docs/Web/API/Blob). By default, the file is also saved. To get the file without saving it, set the `download` setting to `false`. This way, you can show a preview of the file before the download or send the file to your server.
 
 The example below shows the exported PDF file in a modal dialog with the **Cancel** and **Download** buttons:
 
@@ -27,7 +27,7 @@ The example below shows the exported PDF file in a modal dialog with the **Cance
 <button type="button" id="preview">Preview PDF</button>
 
 <dialog id="pdf_preview">
-    <iframe title="PDF preview"></iframe>
+    <iframe title="PDF preview" width="800" height="600"></iframe>
     <button type="button" id="cancel">Cancel</button>
     <button type="button" id="download">Download</button>
 </dialog>
@@ -64,9 +64,7 @@ document.getElementById("download").addEventListener("click", downloadPdf);
 Some browsers can't show a PDF file on the page, for example, Chrome on Android. If the [`navigator.pdfViewerEnabled`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/pdfViewerEnabled) property is `false`, offer to download the file instead of showing it.
 :::
 
-:::caution TODO: sample link
-Add the link to the sample with the PDF preview before the download here.
-:::
+**Related sample**: [Diagram. Export. PDF preview before download](https://snippet.dhtmlx.com/5mswl4sx?mode=wide)
 
 ### Preview in Diagram Editor
 
@@ -109,11 +107,9 @@ const editor = new dhx.DiagramEditor("editor_container", {
 });
 ~~~
 
-The `showPreview()` function is the same as in the example above.
+The dialog, its buttons and the `showPreview()` function are the same as in the example above.
 
-:::caution TODO: sample link
-Add the link to the Diagram Editor sample with the PDF preview from the export menu here.
-:::
+**Related sample**: [Diagram Editor. Export. PDF preview before download](https://snippet.dhtmlx.com/hzc74oaw?mode=wide)
 
 ## Exporting styles
 
