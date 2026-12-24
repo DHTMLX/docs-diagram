@@ -72,13 +72,13 @@ diagram.autoPlace();
 
 ### "direct" mode
 
-Connector lines with no arrows are aligned "from center to center". They are straight and diagonal.
+Connector lines with no arrows are aligned "from center to center". They are straight and diagonal. Autoplacement sets `connectType: "straight"` for all lines.
 
 ![](/img/direct_mode.png)
 
 ### "edges" mode
 
-Connector lines are aligned "from side to side".
+Connector lines are aligned "from side to side". A straight line with both ends at the centers of shapes, for example, after the `"direct"` mode, becomes an elbow line. Other lines keep their `connectType`.
 
 :::note
 If `fromSide` and `toSide` are set on a link, the autoplacement algorithm will preserve those values but will not use them during placement calculation. The key properties that define links are `from` and `to`. The `"center"` sides get the `"auto"` value, so the diagram picks the [best sides](/lines/#fixed-and-automatic-line-ends) after the shapes are arranged. If the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) is set to `"sticky"`, the `"center"` sides are removed and calculated once.

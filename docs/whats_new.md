@@ -41,7 +41,8 @@ Add the "Released on <Month day, year>" line here before the release.
 ### Updates
 
 - Diagram. A line end without the `fromSide` or `toSide` property is automatic in the default mode: the diagram picks its side on every render and doesn't write the side into the line, so the [`serialize()`](api/data_collection/serialize_method.md) method returns such an end without a side
-- Diagram. The [`autoPlace()`](api/diagram/autoplace_method.md) method sets the `"center"` sides of lines to `"auto"` in the `"edges"` mode
+- Diagram. An elbow line with both ends at the centers of shapes is drawn with right-angle turns and goes around the shapes in its way, like the other elbow lines. To keep a diagonal segment between the centers, set `connectType: "straight"` for the line
+- Diagram. The [`autoPlace()`](api/diagram/autoplace_method.md) method sets `connectType: "straight"` for lines in the `"direct"` mode. In the `"edges"` mode, it sets the `"center"` sides of lines to `"auto"` and turns the straight lines between the centers of shapes into elbow lines
 - Diagram Editor. New `editbar` keys in the [locale](guides/localization.md): `lineEnds`, `sideAuto`, `sideBottom`, `sideCenter`, `sideLeft`, `sideRight`, `sideTop`
 - Diagram Editor. Each drag of a line end or a line bend is saved as a single step in the history of changes
 
