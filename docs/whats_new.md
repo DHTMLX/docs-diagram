@@ -28,6 +28,7 @@ Add the `Released on <Month day, year>` line here before the release.
     - the handles of a selected line show whether its ends are fixed (filled) or automatic (hollow)
     - a new [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) complex control of the Editbar sets the sides of a selected line
     - dragging a bend of a line fixes its automatic ends, so the line keeps the shape you give it
+- Diagram Editor. [Restricting connections](/lines/#restricting-connections) of lines to shapes and to their points via the new [`beforeLineConnect`](api/diagram_editor/editor/events/beforelineconnect_event.md) event, and handling new connections via the new [`afterLineConnect`](api/diagram_editor/editor/events/afterlineconnect_event.md) event
 
 ### Updates
 
