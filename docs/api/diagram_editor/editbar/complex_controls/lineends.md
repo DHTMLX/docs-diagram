@@ -27,6 +27,8 @@ The control contains two lists: for the start and for the end of a line. Each li
 
 Selecting an option sets the `fromSide` or `toSide` property of the [line object](lines/configuration_properties.md#properties-specific-for-the-default-mode) and rebuilds the path of the line, so the custom points of the line are removed.
 
+If the side is forbidden by the [`beforeLineConnect`](api/diagram_editor/editor/events/beforelineconnect_event.md) event, the list returns to the previous side.
+
 ## Usage
 
 ~~~jsx

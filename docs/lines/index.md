@@ -210,3 +210,21 @@ When you drag a bend of a line to shape it manually, the automatic ends of the l
 :::note
 If the `lineSides` parameter of the [`lineConfig`](api/diagram_editor/editor/config/lineconfig_property.md) property is set to `"sticky"`, a line end can be connected only by dropping it on a connection point.
 :::
+
+### Restricting connections
+
+To forbid connecting lines to some shapes or to some points of shapes, return `false` from the handler of the [`beforeLineConnect`](api/diagram_editor/editor/events/beforelineconnect_event.md) event. The event fires while the end of a line is dragged, so a forbidden connection point doesn't attract the end and a forbidden shape isn't highlighted. It also fires before shapes are connected via the toolbar of a shape or from the keyboard, and before a side is set in the **Line ends** control of the Editbar.
+
+~~~jsx {2-4,7-9}
+// lines can't be connected to the center point of shapes
+editor.events.on("beforeLineConnect", ({ side }) => {
+    if (side === "center") return false;
+});
+
+// lines can't end at the shapes with the custom "closed" property
+editor.events.on("beforeLineConnect", ({ end, shapeId }) => {
+    if (end === "to" && editor.diagram.data.getItem(shapeId).closed) return false;
+});
+~~~
+
+To react to a new connection, use the [`afterLineConnect`](api/diagram_editor/editor/events/afterlineconnect_event.md) event.

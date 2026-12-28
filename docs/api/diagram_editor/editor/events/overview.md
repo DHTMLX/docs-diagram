@@ -13,6 +13,7 @@ description: You can explore the Editor events in the documentation of the DHTML
 | [](api/diagram_editor/editor/events/afteritemmove_event.md)       | @getshort(api/diagram_editor/editor/events/afteritemmove_event.md)         |
 | [](api/diagram_editor/editor/events/afteritemresize_event.md)     | @getshort(api/diagram_editor/editor/events/afteritemresize_event.md)       |
 | [](api/diagram_editor/editor/events/afteritemrotate_event.md)     | @getshort(api/diagram_editor/editor/events/afteritemrotate_event.md)       |
+| [](api/diagram_editor/editor/events/afterlineconnect_event.md)    | @getshort(api/diagram_editor/editor/events/afterlineconnect_event.md)      |
 | [](api/diagram_editor/editor/events/afterlinetitlemove_event.md)  | @getshort(api/diagram_editor/editor/events/afterlinetitlemove_event.md)    |
 | [](api/diagram_editor/editor/events/aftershapeiconclick_event.md) | @getshort(api/diagram_editor/editor/events/aftershapeiconclick_event.md)   |
 | [](api/diagram_editor/editor/events/aftershapemove_event.md)      | @getshort(api/diagram_editor/editor/events/aftershapemove_event.md)        |
@@ -21,6 +22,7 @@ description: You can explore the Editor events in the documentation of the DHTML
 | [](api/diagram_editor/editor/events/beforeitemmove_event.md)      | @getshort(api/diagram_editor/editor/events/beforeitemmove_event.md)        |
 | [](api/diagram_editor/editor/events/beforeitemresize_event.md)    | @getshort(api/diagram_editor/editor/events/beforeitemresize_event.md)      |
 | [](api/diagram_editor/editor/events/beforeitemrotate_event.md)    | @getshort(api/diagram_editor/editor/events/beforeitemrotate_event.md)      |
+| [](api/diagram_editor/editor/events/beforelineconnect_event.md)   | @getshort(api/diagram_editor/editor/events/beforelineconnect_event.md)     |
 | [](api/diagram_editor/editor/events/beforelinetitlemove_event.md) | @getshort(api/diagram_editor/editor/events/beforelinetitlemove_event.md)   |
 | [](api/diagram_editor/editor/events/beforeshapeiconclick_event.md)| @getshort(api/diagram_editor/editor/events/beforeshapeiconclick_event.md)  |
 | [](api/diagram_editor/editor/events/beforeshapemove_event.md)     | @getshort(api/diagram_editor/editor/events/beforeshapemove_event.md)       |
