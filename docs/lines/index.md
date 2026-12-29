@@ -190,6 +190,26 @@ diagram.data.parse(data);
 A line with an automatic end builds its whole path automatically, so its [custom points](lines/configuration_properties.md#properties-specific-for-the-default-mode) aren't used. Fix both ends of the line to shape it by custom points.
 :::
 
+## Lines connected to the center of a shape
+
+In the default mode of Diagram, a line end can be attached to the center of a shape via the `"center"` value of the [`fromSide` or `toSide`](lines/configuration_properties.md#properties-specific-for-the-default-mode) property. The [`autoPlace()`](api/diagram/autoplace_method.md) method attaches lines this way in the `"direct"` mode.
+
+Such a line is drawn from the border of the shape: the line and its arrow start where the path of the line leaves the shape, so the arrow isn't hidden under the shape. The border follows the outline of the shape:
+
+- a flow chart shape uses the outline it is drawn with, for example, a circle or a diamond
+- a custom shape uses the [outline](shapes/custom_shape.md#outline-of-a-custom-shape) set in the [`addShape()`](api/diagram/addshape_method.md) method, or its rectangle if the outline isn't set
+- other shapes, groups and swimlanes use their rectangle
+
+The line stays attached to the center:
+
+- the `fromSide`, `toSide` and `points` properties of the line keep the center, and the [`serialize()`](api/data_collection/serialize_method.md) method returns the line unchanged
+- in Diagram Editor, the handles of a selected line stay at the center of the shape
+- a [line title](/line_titles/) keeps its position along the whole line between the centers
+
+:::note
+If the path of a line doesn't leave the shape, for example, when the connected shapes overlap, the line is drawn to the center. The same happens when the center lies on the outline of a shape, as in the `"collate"` and `"endpoint"` flow chart shapes, or outside the outline, as in the `"comment"` shape.
+:::
+
 ## Connecting shapes in Diagram Editor
 
 In the default mode of Diagram Editor, the place where you drop the end of a line defines the kind of the end:

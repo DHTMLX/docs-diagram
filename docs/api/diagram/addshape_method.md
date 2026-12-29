@@ -38,6 +38,11 @@ addShape(
         :::tip
         We recommend that you use different CSS classes for different custom shapes when initializing custom event handlers.
         :::
+    - [`outline: string | function`](shapes/custom_shape.md#outline-of-a-custom-shape) - (optional) the outline of the shape. A line [attached to the center](/lines/#lines-connected-to-the-center-of-a-shape) of the shape is drawn from the point where its path crosses the outline, so the arrow of the line stays visible. The value can be:
+        - the name of a [flow chart shape](shapes/default_shapes.md#shapes-in-the-default-mode), for example, `"circle"` or `"decision"`. The custom shape takes the outline of this shape at its own size
+        - a function that takes the configuration object of the shape as a parameter and returns the outline as SVG path data. The coordinates are relative to the top-left corner of the shape, from (0, 0) to (`width`, `height`), without the rotation of the shape
+
+        If the attribute isn't set, the name is unknown, or the path is empty or can't be read, the outline is the rectangle of the shape
 
 ### Example
 
@@ -136,7 +141,29 @@ editor.diagram.addShape("network", {
 });
 ~~~
 
-**Change log**: The `properties` attribute is removed in v6.0.
+The example below shows how you can set the outline of custom shapes, so that the lines attached to their centers start and end at the visible border of the shapes:
+
+~~~jsx {5,12-13} title="Setting the outline of a custom shape"
+// the shape takes the outline of the "circle" flow chart shape
+diagram.addShape("avatar", {
+    template: ({ text }) => `<div class="avatar">${text}</div>`,
+    defaults: { width: 100, height: 100, text: "AB" },
+    outline: "circle"
+});
+
+// the shape describes its outline as SVG path data
+diagram.addShape("choice", {
+    template: ({ text }) => `<div class="choice">${text}</div>`,
+    defaults: { width: 160, height: 100, text: "Choice" },
+    outline: ({ width, height }) =>
+        `M ${width / 2} 0 L ${width} ${height / 2} L ${width / 2} ${height} L 0 ${height / 2} Z`
+});
+~~~
+
+**Change log**:
+
+- The `outline` attribute is added in v6.2
+- The `properties` attribute is removed in v6.0
 
 **Related article**: [Custom Shape](shapes/custom_shape.md)
 
