@@ -72,7 +72,7 @@ diagram.autoPlace();
 
 ### "direct" mode
 
-Connector lines with no arrows are aligned "from center to center". They are straight and diagonal.
+Connector lines are aligned "from center to center". They are straight and diagonal. The lines and their arrows are [drawn from the borders of the shapes](/lines/#lines-connected-to-the-center-of-a-shape).
 
 ![](/img/direct_mode.png)
 

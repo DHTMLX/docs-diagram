@@ -75,13 +75,13 @@ When preparing a data set for lines to load into the diagram in the default mode
 - `fromSide` - (optional) the side of the shape that the line starts from. The possible values are:
     - `"auto"` - (default) the diagram picks the side that gives the shortest path with the fewest bends, and picks it again whenever the shapes move
     - `"top"`, `"bottom"`, `"left"`, `"right"` - the line always leaves the shape on the specified side
-    - `"center"` - the line is attached to the center of the shape
+    - `"center"` - the line is attached to the center of the shape and is [drawn from its border](/lines/#lines-connected-to-the-center-of-a-shape)
 
     If the property isn't set, the start of the line works as `"auto"`. To make the diagram pick a missing side only once and write it into the line, set the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) to `"sticky"`
 - `toSide` - (optional) the side of the shape that the line ends at. The possible values are:
     - `"auto"` - (default) the diagram picks the side that gives the shortest path with the fewest bends, and picks it again whenever the shapes move
     - `"top"`, `"bottom"`, `"left"`, `"right"` - the line always enters the shape on the specified side
-    - `"center"` - the line is attached to the center of the shape
+    - `"center"` - the line is attached to the center of the shape and is [drawn up to its border](/lines/#lines-connected-to-the-center-of-a-shape)
 
     If the property isn't set, the end of the line works as `"auto"`. To make the diagram pick a missing side only once and write it into the line, set the `lineSides` parameter of [`lineConfig`](api/diagram/lineconfig_property.md) to `"sticky"`
 - `cornersRadius` - (optional) the radius of rounding corners of a connector

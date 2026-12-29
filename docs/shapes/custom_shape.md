@@ -62,6 +62,45 @@ const networkDiagram = [
 To change the default values of the *text* and *ip* properties, we've specified the same properties with the new values in the configuration object of a shape.
 Thus, the *"Network Card"* text value will be replaced with the *"Remote expert desktop"* one and the *"138.68.41.78"* ip value will be replaced with *"192.168.32.2"*.
 
+## Outline of a custom shape
+
+A line can be [attached to the center of a shape](/lines/#lines-connected-to-the-center-of-a-shape). Such a line is drawn from the outline of the shape, so its arrow stays visible. By default, the outline of a custom shape is its rectangle. If the shape looks like a circle, a diamond or another figure, set its outline via the `outline` attribute of the [`addShape()`](api/diagram/addshape_method.md) method, and the lines will start and end at the visible border of the shape.
+
+The `outline` attribute takes one of the following values:
+
+- **the name of a flow chart shape**. The custom shape takes the outline of this shape at its own size:
+
+~~~jsx {4}
+diagram.addShape("avatar", {
+    template: ({ text }) => `<div class="avatar">${text}</div>`,
+    defaults: { width: 100, height: 100, text: "AB" },
+    outline: "circle"
+});
+~~~
+
+The available names are: `"circle"`, `"rectangle"`, `"triangle"`, `"start"`, `"end"`, `"process"`, `"output"`, `"decision"`, `"display"`, `"document"`, `"data"`, `"database"`, `"internal"`, `"offline"`, `"delay"`, `"page"`, `"input"`, `"operation"`, `"punchcard"`, `"subroutine"`, `"comment"`, `"storage"`, `"extract"`, `"collate"`, `"or"`, `"junction"`, `"keyring"`, `"tape"`, `"preparation"`, `"endpoint"`, `"roll"`.
+
+- **a function** that takes the configuration object of the shape as a parameter and returns the outline as SVG path data:
+
+~~~jsx {4-5}
+diagram.addShape("choice", {
+    template: ({ text }) => `<div class="choice">${text}</div>`,
+    defaults: { width: 160, height: 100, text: "Choice" },
+    outline: ({ width, height }) =>
+        `M ${width / 2} 0 L ${width} ${height / 2} L ${width / 2} ${height} L 0 ${height / 2} Z`
+});
+~~~
+
+The path returned by the function follows these rules:
+
+- the coordinates are relative to the top-left corner of the shape, so the path fits between (0, 0) and (`width`, `height`). Don't apply the rotation of the shape: the diagram rotates the outline together with the shape
+- the path can contain the `M`, `L`, `H`, `V`, `C`, `S`, `Q`, `T`, `A` and `Z` commands and their relative forms
+- the outline is the area that the path fills: each subpath is closed, and a point inside any subpath is inside the shape
+
+The function is called while the diagram is rendered, only for the shapes that have a line attached to their center, and no more than once per shape in each render. Keep the function fast and free of side effects.
+
+If the name is unknown, or the function returns an empty string or a path that can't be read, the outline is the rectangle of the shape.
+
 ## Event handlers for custom shapes
 
 You may need to add handlers to the events that occur when the user interacts with custom shapes. It can be done by adding event handlers to HTML elements of the template of a shape via the `eventHandlers` attribute of the [`addShape()`](api/diagram/addshape_method.md) method.

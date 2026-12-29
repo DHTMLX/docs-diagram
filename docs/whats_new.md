@@ -28,16 +28,22 @@ Add the `Released on <Month day, year>` line here before the release.
     - the handles of a selected line show whether its ends are fixed (filled) or automatic (hollow)
     - a new [**Line ends**](api/diagram_editor/editbar/complex_controls/lineends.md) complex control of the Editbar sets the sides of a selected line
     - dragging a bend of a line fixes its automatic ends, so the line keeps the shape you give it
+- Diagram. A new `outline` attribute of the [`addShape()`](api/diagram/addshape_method.md) method sets the [outline of a custom shape](shapes/custom_shape.md#outline-of-a-custom-shape): the name of a flow chart shape, such as `"circle"`, or a function that returns SVG path data. Lines attached to the center of the shape are drawn from this outline
 
 ### Updates
 
 - Diagram / Diagram Editor. The `fromSide` and `toSide` properties are no longer added to lines automatically when a diagram is rendered in the default mode. If a property isn't set, the diagram picks the side itself, and picks it again whenever the shapes move, but doesn't write it into the line. The [`serialize()`](api/data_collection/serialize_method.md) method returns such a line without this property
 - Diagram. The [`autoPlace()`](api/diagram/autoplace_method.md) method sets the `"center"` sides of lines to `"auto"` in the `"edges"` mode
+- Diagram / Diagram Editor. A line attached to the center of a shape in the default mode is [drawn from the border of the shape](/lines/#lines-connected-to-the-center-of-a-shape), so its arrow is no longer hidden under the shape. The data of the line doesn't change
 - Diagram Editor. New `editbar` keys in the [locale](guides/localization.md): `lineEnds`, `sideAuto`, `sideBottom`, `sideCenter`, `sideLeft`, `sideRight`, `sideTop`
 
 :::tip
 To keep the look of the lines and the data of the versions before v6.2, set `lineConfig: { lineRouting: "simple", lineSides: "sticky" }`.
 :::
+
+### Fixes
+
+- Diagram. Fixed the issue where the settings of lines in the [`defaults`](api/diagram/defaults_property.md) property, such as `strokeWidth`, `forwardArrow` and `backArrow`, were not applied
 
 ## Version 6.1.8
 
